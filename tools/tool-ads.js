@@ -2,22 +2,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 
-const slots = {
-  '/pdf/compress/ko/': '5292267734',
-  '/pdf/merge/ko/': '4454662935',
-  '/image/image-compress/ko/': '4454662935',
-  '/image/png-to-jpg/ko/': '4454662935',
-  '/guide/hwp-to-pdf.html': '4454662935',
-  '/guide/hwp-vs-hwpx.html': '4454662935',
-  '/guide/hwp-wont-open.html': '4454662935',
-  '/guide/open-hwp-on-mac.html': '4454662935',
-  '/guide/open-hwp-on-phone.html': '4454662935'
-};
+// The page rule and the labels live in the browser script so both sides use the same code.
+const { placement, copy } = require('../assets/tool-ads.js');
 const script = fs.readFileSync(path.join(__dirname, '../assets/tool-ads.js'), 'utf8').replace(/\r\n/g, '\n');
 const revision = createHash('sha256').update(script).digest('hex').slice(0, 10);
 const adCss = `
 .pb-tool-ad {
-  margin: clamp(1.75rem, 4vw, 3rem) auto 0;
+  margin: 3rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
@@ -45,14 +36,15 @@ const adCss = `
 `;
 
 function toolAds(pagePath, css) {
-  const slot = slots[pagePath];
-  if (!slot) return { css, adAfterHelp: '', pageScript: '', railProtection: '' };
+  const page = placement(pagePath);
+  if (!page) return { css, adAfterHelp: '', pageScript: '', railProtection: '' };
+  const label = copy[page.lang][0];
   return {
     css: css + adCss,
     adAfterHelp: `
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="${pagePath}" hidden aria-label="광고">
-    <p class="pb-tool-ad__label">광고</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="${slot}"></ins>
+  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="${pagePath}" hidden aria-label="${label}">
+    <p class="pb-tool-ad__label">${label}</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="${page.slot}"></ins>
   </section>`,
     pageScript: '\n<script src="/assets/tool-ads.js?v=' + revision + '" defer></script>',
     railProtection: ' google-side-rail-overlap="false"'
@@ -60,3 +52,5 @@ function toolAds(pagePath, css) {
 }
 
 module.exports = toolAds;
+module.exports.placement = placement;
+module.exports.copy = copy;

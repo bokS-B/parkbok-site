@@ -71,7 +71,7 @@
         ],
         [
           "Are my photos uploaded?",
-          "No. Everything happens on your device and nothing is sent to a server."
+          "No. Your photos are processed on your device and never sent to a server."
         ]
       ]
     },
@@ -335,7 +335,7 @@
         ],
         [
           "¿Se suben mis fotos?",
-          "No. Todo ocurre en tu dispositivo y nada se envía a un servidor."
+          "No. Tus fotos se procesan en tu dispositivo y nunca se envían a un servidor."
         ]
       ]
     },
@@ -401,7 +401,7 @@
         ],
         [
           "Minhas fotos são enviadas?",
-          "Não. Tudo acontece no seu dispositivo e nada vai para um servidor."
+          "Não. Suas fotos são processadas no seu dispositivo e nunca vão para um servidor."
         ]
       ]
     },
@@ -467,7 +467,7 @@
         ],
         [
           "Werden meine Fotos hochgeladen?",
-          "Nein. Alles passiert auf deinem Gerät, nichts wird an einen Server gesendet."
+          "Nein. Deine Fotos werden auf deinem Gerät verarbeitet und nie an einen Server gesendet."
         ]
       ]
     },
@@ -533,7 +533,7 @@
         ],
         [
           "Mes photos sont-elles envoyées ?",
-          "Non. Tout se passe sur votre appareil, rien n'est envoyé à un serveur."
+          "Non. Vos photos sont traitées sur votre appareil et ne partent jamais vers un serveur."
         ]
       ]
     }

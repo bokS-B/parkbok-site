@@ -8,9 +8,9 @@ const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'tools/build-sitemaps.js'), 'utf8');
 
 // Run the complete generator against one virtual page; never write public files or use Git.
-function includesHome(meta) {
+function generate(meta, main = '<main><h1>Fixture</h1></main>') {
   const files = new Map([
-    [path.join(root, 'index.html'), '<!doctype html><html><head><title>Fixture</title><meta name="description" content="Fixture"><link rel="canonical" href="https://parkbok.com/">' + meta + '</head><body><main><h1>Fixture</h1></main></body></html>'],
+    [path.join(root, 'index.html'), '<!doctype html><html><head><title>Fixture</title><meta name="description" content="Fixture"><link rel="canonical" href="https://parkbok.com/">' + meta + '</head><body>' + main + '</body></html>'],
     [path.join(root, 'src', 'sitemap-lastmod.json'), '{}'],
   ]);
   const writes = new Map();
@@ -31,8 +31,9 @@ function includesHome(meta) {
     process: { exit: code => { exitCode = code; } },
   });
   assert.equal(exitCode, 0);
-  return writes.get('sitemap-core.xml').includes('<loc>https://parkbok.com/</loc>');
+  return writes;
 }
+const includesHome = meta => generate(meta).get('sitemap-core.xml').includes('<loc>https://parkbok.com/</loc>');
 
 for (const [name, meta, included] of [
   ['no robots restriction', '', true],
@@ -55,3 +56,13 @@ for (const [name, meta, included] of [
 ]) {
   test('sitemap inclusion respects ' + name, () => assert.equal(includesHome(meta), included));
 }
+
+test('an ad slot is not page content, so adding or removing one keeps lastmod', () => {
+  const recorded = main => JSON.parse(generate('', main).get(path.join('src', 'sitemap-lastmod.json')))['/'].hash;
+  const plain = recorded('<main class="wrap">\n  <h1>Fixture</h1>\n  <details class="about"><p>Help</p></details>\n</main>');
+  const withAd = recorded('<main class="wrap" google-side-rail-overlap="false">\n  <h1>Fixture</h1>\n  <details class="about"><p>Help</p></details>\n' +
+    '  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/" hidden aria-label="Advertisements">\n    <p class="pb-tool-ad__label">Advertisements</p>\n' +
+    '    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>\n  </section>\n</main>');
+  assert.equal(withAd, plain);
+  assert.notEqual(recorded('<main class="wrap">\n  <h1>Fixture</h1>\n  <details class="about"><p>Changed help</p></details>\n</main>'), plain);
+});

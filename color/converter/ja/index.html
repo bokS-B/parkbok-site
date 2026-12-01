@@ -363,7 +363,34 @@ button.c-preview{cursor:pointer}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .swatches a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}
 .swatches a:hover{border-color:var(--ink)}
-.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}</style>
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
+.pb-tool-ad {
+  margin: 3rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"カラーコード変換","url":"https://parkbok.com/color/converter/ja/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"HEX・RGB・HSL・HSV・CMYK のカラーコードを無料でオンライン変換。値を貼り付けるか色を選ぶだけで、すべての形式をワンクリックでコピーし、明暗の段階・配色・文字コントラストも確認できます。ブラウザ内で処理します。"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://parkbok.com/"},{"@type":"ListItem","position":2,"name":"カラーツール","item":"https://parkbok.com/color/ja/"},{"@type":"ListItem","position":3,"name":"カラーコード変換","item":"https://parkbok.com/color/converter/ja/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"どんな形式を入力できますか？","acceptedAnswer":{"@type":"Answer","text":"HEX（#f53、#ff5733）、rgb()・rgba()、hsl()・hsla()、hsv()、cmyk()、255, 87, 51 のような数字だけ、そして tomato のような CSS 色名 148 種です。"}},{"@type":"Question","name":"色を共有するには？","acceptedAnswer":{"@type":"Answer","text":"ページのアドレスの末尾に色が付きます（例: #ff5733）。アドレスをコピーして送れば同じ色が開きます。"}}]}]</script>
 </head>
 <body class="page-color">
@@ -381,7 +408,7 @@ button.c-preview{cursor:pointer}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-<main class="wrap">
+<main class="wrap" google-side-rail-overlap="false">
   <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/">ホーム</a></li><li><a href="/color/ja/">カラーツール</a></li><li aria-current="page">カラーコード変換</li></ol></nav>
   <div class="tool-head"><h1>カラーコード変換</h1><p class="lead">好きな色を貼り付けると HEX・RGB・HSL・HSV・CMYK に</p></div>
   <section class="tool" id="app"></section>
@@ -389,9 +416,13 @@ button.c-preview{cursor:pointer}
   <nav class="chips next" aria-label="次のツール"><a class="chip" href="/color/picker/ja/">画像カラーピッカー</a><a class="chip" href="/color/palette/ja/">配色ジェネレーター</a><a class="chip" href="/color/contrast/ja/">コントラストチェック</a><a class="chip" href="/color/gradient/ja/">グラデーション生成</a></nav>
   <details class="about">
     <summary>仕組み</summary>
-    <p>すべての計算はブラウザ内で行われ、サーバーには何も送信されません。</p>
+    <p>色の計算と画像の処理はブラウザ内で行われ、画像はサーバーに送信されません。</p>
     <dl class="faq"><dt>どんな形式を入力できますか？</dt><dd>HEX（#f53、#ff5733）、rgb()・rgba()、hsl()・hsla()、hsv()、cmyk()、255, 87, 51 のような数字だけ、そして tomato のような CSS 色名 148 種です。</dd><dt>色を共有するには？</dt><dd>ページのアドレスの末尾に色が付きます（例: #ff5733）。アドレスをコピーして送れば同じ色が開きます。</dd></dl>
   </details>
+  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/color/converter/ja/" hidden aria-label="広告">
+    <p class="pb-tool-ad__label">広告</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">
@@ -413,9 +444,10 @@ PARKBOK Studioがお届けします。</p>
 
 </div></footer>
 <!-- /shell:footer -->
-<script>window.COLOR_STRINGS={"name":"日本語","dir":"ltr","language":"言語","hex":"HEX","rgb":"RGB","hsl":"HSL","hsv":"HSV","cmyk":"CMYK","copy":"コピー","copied":"コピーしました","preview":"プレビュー","cssName":"名前","nearest":"近い色名","exactName":"CSS 色名","contrast":"文字のコントラスト","whiteText":"白い文字","blackText":"黒い文字","sample":"サンプル文字","pass":"合格","fail":"不足","large":"大きな文字のみ","tints":"明るく","shades":"暗く","harmony":"配色","complementary":"補色","analogous":"類似色","triadic":"トライアド","tetradic":"テトラード","randomize":"ランダム","pick":"選ぶ","placeholder":"#ff5733 · rgb(255, 87, 51) · tomato","invalid":"色として読み取れません。#ff5733、rgb(…)、tomato のような形式で入力してください。","aboutTitle":"仕組み","aboutLine":"すべての計算はブラウザ内で行われ、サーバーには何も送信されません。","nextTools":"次のツール"};window.COLOR_TOOL={"id":"converter","lang":"ja","langUrls":{"en":"/color/converter/","ko":"/color/converter/ko/","zh":"/color/converter/zh/","ja":"/color/converter/ja/","es":"/color/converter/es/","pt":"/color/converter/pt/","de":"/color/converter/de/","fr":"/color/converter/fr/"},"next":[{"id":"picker","url":"/color/picker/ja/","h1":"画像カラーピッカー"},{"id":"palette","url":"/color/palette/ja/","h1":"配色ジェネレーター"},{"id":"contrast","url":"/color/contrast/ja/","h1":"コントラストチェック"},{"id":"gradient","url":"/color/gradient/ja/","h1":"グラデーション生成"}],"strings":{"title":"カラーコード変換 – HEX RGB HSL HSV CMYK 無料オンライン","h1":"カラーコード変換","line":"好きな色を貼り付けると HEX・RGB・HSL・HSV・CMYK に","description":"HEX・RGB・HSL・HSV・CMYK のカラーコードを無料でオンライン変換。値を貼り付けるか色を選ぶだけで、すべての形式をワンクリックでコピーし、明暗の段階・配色・文字コントラストも確認できます。ブラウザ内で処理します。","faq":[["どんな形式を入力できますか？","HEX（#f53、#ff5733）、rgb()・rgba()、hsl()・hsla()、hsv()、cmyk()、255, 87, 51 のような数字だけ、そして tomato のような CSS 色名 148 種です。"],["色を共有するには？","ページのアドレスの末尾に色が付きます（例: #ff5733）。アドレスをコピーして送れば同じ色が開きます。"]]}};</script>
+<script>window.COLOR_STRINGS={"name":"日本語","dir":"ltr","language":"言語","hex":"HEX","rgb":"RGB","hsl":"HSL","hsv":"HSV","cmyk":"CMYK","copy":"コピー","copied":"コピーしました","preview":"プレビュー","cssName":"名前","nearest":"近い色名","exactName":"CSS 色名","contrast":"文字のコントラスト","whiteText":"白い文字","blackText":"黒い文字","sample":"サンプル文字","pass":"合格","fail":"不足","large":"大きな文字のみ","tints":"明るく","shades":"暗く","harmony":"配色","complementary":"補色","analogous":"類似色","triadic":"トライアド","tetradic":"テトラード","randomize":"ランダム","pick":"選ぶ","placeholder":"#ff5733 · rgb(255, 87, 51) · tomato","invalid":"色として読み取れません。#ff5733、rgb(…)、tomato のような形式で入力してください。","aboutTitle":"仕組み","aboutLine":"色の計算と画像の処理はブラウザ内で行われ、画像はサーバーに送信されません。","nextTools":"次のツール"};window.COLOR_TOOL={"id":"converter","lang":"ja","langUrls":{"en":"/color/converter/","ko":"/color/converter/ko/","zh":"/color/converter/zh/","ja":"/color/converter/ja/","es":"/color/converter/es/","pt":"/color/converter/pt/","de":"/color/converter/de/","fr":"/color/converter/fr/"},"next":[{"id":"picker","url":"/color/picker/ja/","h1":"画像カラーピッカー"},{"id":"palette","url":"/color/palette/ja/","h1":"配色ジェネレーター"},{"id":"contrast","url":"/color/contrast/ja/","h1":"コントラストチェック"},{"id":"gradient","url":"/color/gradient/ja/","h1":"グラデーション生成"}],"strings":{"title":"カラーコード変換 – HEX RGB HSL HSV CMYK 無料オンライン","h1":"カラーコード変換","line":"好きな色を貼り付けると HEX・RGB・HSL・HSV・CMYK に","description":"HEX・RGB・HSL・HSV・CMYK のカラーコードを無料でオンライン変換。値を貼り付けるか色を選ぶだけで、すべての形式をワンクリックでコピーし、明暗の段階・配色・文字コントラストも確認できます。ブラウザ内で処理します。","faq":[["どんな形式を入力できますか？","HEX（#f53、#ff5733）、rgb()・rgba()、hsl()・hsla()、hsv()、cmyk()、255, 87, 51 のような数字だけ、そして tomato のような CSS 色名 148 種です。"],["色を共有するには？","ページのアドレスの末尾に色が付きます（例: #ff5733）。アドレスをコピーして送れば同じ色が開きます。"]]}};</script>
 <script src="/color/color.js" defer></script>
 <script src="/color/color-ui.js" defer></script>
 <script src="/color/tools/converter.js" defer></script>
+<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
 </body>
 </html>

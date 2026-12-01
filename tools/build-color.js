@@ -4,6 +4,7 @@
 const fs = require('fs'), path = require('path');
 require('./build-palette-assets');
 const shell = require('./shell');
+const toolAds = require('./tool-ads');
 const root = path.resolve(__dirname, '..'), src = path.join(root, 'color', 'src');
 const S = JSON.parse(fs.readFileSync(path.join(src, 'strings.json'), 'utf8'));
 const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
@@ -112,7 +113,7 @@ for (const tl of tools) for (const lang of langs) {
     const T = tstr(target, lang), destination = url(lang, target.id), canonical = SITE + destination;
     const redirect = '<meta name="robots" content="noindex,follow">\n<script>location.replace(' + safeJson(destination) + '+location.search+location.hash)</script>';
     const alias = toolTpl.replace('</head>', redirect + '\n</head>').replace('<section class="tool" id="app"></section>', '<section class="tool" id="app"><a class="btn" href="' + destination + '">' + esc(T.h1) + '</a></section>');
-    finish(alias, lang, tl.id, { crumbs: '', colors: '', lang: HTMLLANG[lang] || lang, dir: S[lang].dir || 'ltr', title: esc(T.title), description: esc(T.description), canonical, hreflangs: hreflangs(target.id), h1: esc(T.h1), line: esc(T.line), nextTools: esc(S[lang].nextTools), nextChips: '', about: '', css, jsonld: '[]', toolId: tl.id, toolAssets: '', strings: safeJson(common(lang)), tool: safeJson({id: tl.id, lang, langUrls: langUrls(tl.id), strings: {}, next: []}) });
+    finish(alias, lang, tl.id, { crumbs: '', colors: '', lang: HTMLLANG[lang] || lang, dir: S[lang].dir || 'ltr', title: esc(T.title), description: esc(T.description), canonical, hreflangs: hreflangs(target.id), h1: esc(T.h1), line: esc(T.line), nextTools: esc(S[lang].nextTools), nextChips: '', about: '', ...toolAds(url(lang, tl.id), css), jsonld: '[]', toolId: tl.id, toolAssets: '', strings: safeJson(common(lang)), tool: safeJson({id: tl.id, lang, langUrls: langUrls(tl.id), strings: {}, next: []}) });
     count++; continue; // Preserve old URLs; only the destination belongs in the sitemap.
   }
   // pageH1 changes the tool page without renaming existing home and related-tool cards.
@@ -133,7 +134,7 @@ for (const tl of tools) for (const lang of langs) {
   if (faqArr.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqArr.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) });
   const vars = { crumbs: crumbs.html, lang: HTMLLANG[lang] || lang, dir: C.dir || 'ltr', title: esc(T.title), description: esc(T.description), canonical, hreflangs: hreflangs(tl.id),
     sample: tl.id === 'picker' && T.sampleButton ? `<div class="pk-sample" id="pk-sample"><img src="/color/assets/picker-sunset.svg" width="144" height="96" alt="${esc(T.sampleAlt)}"><div class="pk-sample-copy"><strong>${esc(T.sampleTitle)}</strong><p>${esc(T.sampleLine)}</p><div class="pk-sample-options"><button type="button" class="btn ghost sm" id="pk-try-sample">${esc(T.sampleButton)}</button><button type="button" class="btn ghost sm" data-sample="/color/assets/picker-earthrise.jpg">${esc(T.samplePhoto)}</button><button type="button" class="btn ghost sm" data-sample="/color/assets/picker-logo.svg">${esc(T.sampleLogo)}</button></div><p class="pk-sample-credit">${esc(T.samplePhoto)}: <a href="https://images.nasa.gov/details/as08-14-2383" target="_blank" rel="noopener">NASA / Apollo 8</a></p></div></div>` : '',
-    h1: esc(pageH1), line: esc(T.line), nextTools: esc(C.nextTools), nextChips, about: pickerHowTo(tl.id, lang, T) + about, css, jsonld: safeJson(jsonld), toolId: tl.id,
+    h1: esc(pageH1), line: esc(T.line), nextTools: esc(C.nextTools), nextChips, about: pickerHowTo(tl.id, lang, T) + about, ...toolAds(url(lang, tl.id), css), jsonld: safeJson(jsonld), toolId: tl.id,
     strings: safeJson(common(lang)), toolAssets: tl.id === 'palette' ? '<link rel="stylesheet" href="/color/palette-studio.css">\n' + ['palette-data','palette-core','palette-strings','palette-template-style','palette-templates'].map(n => '<script src="/color/'+n+'.js" defer></script>').join('\n')+'\n' : '', tool: safeJson({ id: tl.id, lang, langUrls: langUrls(tl.id), next, strings: T }) };
   urls.push(finish(toolTpl, lang, tl.id, vars)); count++;
 }

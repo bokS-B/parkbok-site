@@ -620,8 +620,6 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-
-
 <main class="wrap">
   <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li aria-current="page">이미지 도구</li></ol></nav>
   <div class="tool-head"><h1>이미지 도구</h1><p class="lead">이미지를 넣고 변환·압축·자르기 등 원하는 작업을 골라 결과를 내려받으세요.</p></div>
@@ -654,6 +652,5 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 <!-- /shell:footer -->
 <script>window.IMGT_STRINGS={"name":"한국어","dir":"ltr","selectImages":"이미지 선택","dropText":"또는 여기에 끌어다 놓기 · 붙여넣기도 됩니다","addMore":"더 추가","remove":"삭제","filesCount":"이미지 {n}장","fileCount":"이미지 1장","processing":"처리 중…","done":"완료","download":"내려받기","downloadAll":"ZIP 내려받기","startOver":"다시 시작","errorType":"{type} 이미지만 넣을 수 있습니다.","errorBroken":"파일이 손상되었거나 지원하는 이미지가 아닙니다.","errorEmpty":"이미지를 {n}장 이상 넣어 주세요.","errorHeic":"이 HEIC 파일을 열지 못했습니다.","errorGeneric":"처리에 실패했습니다. 다른 이미지로 다시 시도해 주세요.","before":"원본","after":"결과","saved":"{p}% 절감","quality":"품질","width":"가로","height":"세로","keepRatio":"비율 유지","images":"{n}장","imageN":"{n}번째","selected":"{n}장 선택","moreImages":"+{n}장 더 (미리보기 없음)","selectAll":"전체 선택","clearAll":"모두 지우기","moveLeft":"왼쪽으로","moveRight":"오른쪽으로","moveUp":"위로","moveDown":"아래로","rotate":"회전","delete":"삭제","restore":"되돌리기","dragHint":"이미지 위를 드래그해 영역을 정하세요","regions":"영역 {n}개","reset":"초기화","drawHere":"여기에 그리세요","upload":"PNG 올리기","clear":"지우기","language":"언어","loadingLib":"불러오는 중…","preview":"미리보기","compressUploadHint":"JPG · PNG · WebP · 여러 장 선택 가능 · 내 기기에서 처리","localProcessingHint":"이미지는 내 기기 안에서만 처리합니다.","targetSummary":"이미지당 목표: {target}","removeFileLabel":"{name} 삭제","moveFileUpLabel":"{name} 위로 이동","moveFileDownLabel":"{name} 아래로 이동","downloadFileLabel":"{name} 내려받기","targetFilePassed":"목표 용량 충족","targetFileExceeded":"목표 용량 초과","targetFileNotRequested":"용량 제한 없음","aboutLine":"이미지는 내 기기 안에서만 처리되며 서버로 전송되지 않습니다.","aboutTitle":"사용 방법","nextTools":"다음 도구"};window.IMGT_TOOL={"id":"hub","lang":"ko","langUrls":{"en":"/image/","ko":"/image/ko/","zh":"/image/zh/","ja":"/image/ja/","es":"/image/es/","pt":"/image/pt/","de":"/image/de/","fr":"/image/fr/"},"strings":{},"next":[]};</script>
 <script src="/image/img-tools.js?v=acf530fe83" defer></script>
-
 </body>
 </html>

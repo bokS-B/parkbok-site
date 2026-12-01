@@ -36,7 +36,7 @@
         ["How do I put it into a Word, Google Docs or e-contract file?", "Insert the PNG as a picture and set text wrapping to “In front of text” so it can sit over your name. Most e-signature and contract services accept a PNG seal or signature upload; a 300 or 500 px square is a convenient size."],
         ["Can it remove the background of a signature?", "Yes. Choose Dark ink for a black or blue pen signature, or Pick a color and click the ink in the preview."],
         ["Is a stamp image legally the same as my seal?", "This tool only edits an image. Whether a stamp image is accepted depends on the document and the other party. Keep the file private, never send a registered seal image to strangers, and use an official e-signature or certificate service where one is required."],
-        ["Are my images uploaded?", "No. Everything is processed on your device in your browser and nothing is sent to a server."]
+        ["Are my images uploaded?", "No. Your images are processed on your device in your browser and never sent to a server."]
       ]
     },
     "ko": {
@@ -154,7 +154,7 @@
         ["¿Cómo hago una imagen de sello transparente?", "Estampa el sello en papel blanco y fotografíalo o escanéalo con luz uniforme. Añade la imagen, elige Sello rojo, ajusta el umbral mirando la vista previa y descarga el PNG. El papel queda transparente."],
         ["¿Cómo lo pongo en Word o en un contrato electrónico?", "Inserta el PNG como imagen y ajusta el texto a “Delante del texto” para colocarlo sobre tu nombre. La mayoría de servicios de firma electrónica aceptan subir un PNG; 300 o 500 px cuadrados es un tamaño cómodo."],
         ["¿Qué precauciones debo tener?", "Esta herramienta solo edita imágenes. Que una imagen de sello sea válida depende del documento y de la otra parte. Guarda el archivo en privado y usa un servicio oficial de firma electrónica cuando se exija."],
-        ["¿Se suben mis imágenes?", "No. Todo se procesa en tu dispositivo con el navegador y nada se envía a un servidor."]
+        ["¿Se suben mis imágenes?", "No. Tus imágenes se procesan en tu dispositivo con el navegador y nunca se envían a un servidor."]
       ]
     },
     "pt": {
@@ -183,7 +183,7 @@
         ["Como faço uma imagem de carimbo transparente?", "Carimbe em papel branco e fotografe ou digitalize com luz uniforme. Adicione a imagem, escolha Carimbo vermelho, ajuste o limite olhando a prévia e baixe o PNG. O papel fica transparente."],
         ["Como coloco no Word ou num contrato eletrônico?", "Insira o PNG como imagem e defina a quebra de texto como “Na frente do texto” para colocá-lo sobre o seu nome. A maioria dos serviços de assinatura eletrônica aceita PNG; 300 ou 500 px quadrados é um tamanho prático."],
         ["Que cuidados devo ter?", "Esta ferramenta só edita imagens. A validade de uma imagem de carimbo depende do documento e da outra parte. Guarde o arquivo com segurança e use um serviço oficial de assinatura eletrônica quando exigido."],
-        ["Minhas imagens são enviadas?", "Não. Tudo é processado no seu dispositivo pelo navegador e nada vai para um servidor."]
+        ["Minhas imagens são enviadas?", "Não. Suas imagens são processadas no seu dispositivo pelo navegador e nunca vão para um servidor."]
       ]
     },
     "de": {
@@ -212,7 +212,7 @@
         ["Wie erstelle ich ein transparentes Stempelbild?", "Stemple auf weißes Papier und fotografiere oder scanne es bei gleichmäßigem Licht. Bild hinzufügen, Roter Stempel wählen, den Schwellenwert anhand der Vorschau einstellen und das PNG laden. Das Papier wird transparent."],
         ["Wie füge ich es in Word oder einen E-Vertrag ein?", "Das PNG als Bild einfügen und den Textumbruch auf „Vor den Text“ stellen, um es über den Namen zu legen. Die meisten E-Signatur-Dienste akzeptieren PNG; 300 oder 500 px im Quadrat ist eine praktische Größe."],
         ["Worauf sollte ich achten?", "Das Werkzeug bearbeitet nur Bilder. Ob ein Stempelbild gültig ist, hängt vom Dokument und vom Gegenüber ab. Bewahre die Datei sicher auf und nutze einen offiziellen E-Signatur-Dienst, wo er verlangt wird."],
-        ["Werden meine Bilder hochgeladen?", "Nein. Alles wird auf deinem Gerät im Browser verarbeitet und nie an einen Server gesendet."]
+        ["Werden meine Bilder hochgeladen?", "Nein. Deine Bilder werden auf deinem Gerät im Browser verarbeitet und nie an einen Server gesendet."]
       ]
     },
     "fr": {
@@ -241,7 +241,7 @@
         ["Comment obtenir un tampon transparent ?", "Tamponnez sur du papier blanc et photographiez ou scannez sous une lumière uniforme. Ajoutez l’image, choisissez Tampon rouge, réglez le seuil en regardant l’aperçu et téléchargez le PNG. Le papier devient transparent."],
         ["Comment l’insérer dans Word ou un contrat électronique ?", "Insérez le PNG comme image et réglez l’habillage sur « Devant le texte » pour le poser sur votre nom. La plupart des services de signature électronique acceptent un PNG ; un carré de 300 ou 500 px est pratique."],
         ["Quelles précautions prendre ?", "Cet outil ne fait que modifier une image. La validité d’une image de tampon dépend du document et de l’autre partie. Gardez le fichier en lieu sûr et utilisez un service officiel de signature électronique lorsqu’il est exigé."],
-        ["Mes images sont-elles envoyées ?", "Non. Tout est traité sur votre appareil par le navigateur et rien n’est envoyé à un serveur."]
+        ["Mes images sont-elles envoyées ?", "Non. Vos images sont traitées sur votre appareil par le navigateur et ne partent jamais vers un serveur."]
       ]
     }
   }

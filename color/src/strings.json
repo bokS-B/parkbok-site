@@ -41,7 +41,7 @@
       "colorsLine": "HEX, RGB, CMYK, matching palettes and usage notes for each color."
     },
     "aboutTitle": "How it works",
-    "aboutLine": "Everything is calculated in your browser. Nothing is sent to a server.",
+    "aboutLine": "Colors are calculated in your browser, and images you open are never uploaded to a server.",
     "nextTools": "Next tools"
   },
   "ko": {
@@ -86,7 +86,7 @@
       "colorsLine": "색상별 HEX·RGB·CMYK 값, 어울리는 팔레트, 활용 메모 (영어 페이지)"
     },
     "aboutTitle": "어떻게 동작하나요",
-    "aboutLine": "모든 계산은 브라우저 안에서 이루어지며 서버로 아무것도 보내지 않습니다.",
+    "aboutLine": "색상 계산과 이미지 처리는 브라우저 안에서 이루어지며 이미지는 서버로 전송되지 않습니다.",
     "nextTools": "다음 도구"
   },
   "zh": {
@@ -131,7 +131,7 @@
       "colorsLine": "每种颜色的 HEX、RGB、CMYK 值、搭配色板和用法说明（英文页面）"
     },
     "aboutTitle": "工作原理",
-    "aboutLine": "所有计算都在您的浏览器中完成，不会向服务器发送任何内容。",
+    "aboutLine": "颜色计算和图片处理都在您的浏览器中完成，图片不会上传到任何服务器。",
     "nextTools": "更多工具"
   },
   "ja": {
@@ -176,7 +176,7 @@
       "colorsLine": "各色の HEX・RGB・CMYK 値、合う配色、使い方のメモ（英語ページ）"
     },
     "aboutTitle": "仕組み",
-    "aboutLine": "すべての計算はブラウザ内で行われ、サーバーには何も送信されません。",
+    "aboutLine": "色の計算と画像の処理はブラウザ内で行われ、画像はサーバーに送信されません。",
     "nextTools": "次のツール"
   },
   "es": {
@@ -221,7 +221,7 @@
       "colorsLine": "HEX, RGB, CMYK, paletas que combinan y notas de uso de cada color (en inglés)."
     },
     "aboutTitle": "Cómo funciona",
-    "aboutLine": "Todo se calcula en tu navegador. No se envía nada a ningún servidor.",
+    "aboutLine": "Los colores se calculan en tu navegador y tus imágenes nunca se suben a un servidor.",
     "nextTools": "Más herramientas"
   },
   "pt": {
@@ -266,7 +266,7 @@
       "colorsLine": "HEX, RGB, CMYK, paletas que combinam e notas de uso de cada cor (em inglês)."
     },
     "aboutTitle": "Como funciona",
-    "aboutLine": "Tudo é calculado no seu navegador. Nada é enviado a um servidor.",
+    "aboutLine": "As cores são calculadas no seu navegador e suas imagens nunca são enviadas a um servidor.",
     "nextTools": "Mais ferramentas"
   },
   "de": {
@@ -311,7 +311,7 @@
       "colorsLine": "HEX, RGB, CMYK, passende Paletten und Hinweise zur Verwendung jeder Farbe (auf Englisch)."
     },
     "aboutTitle": "So funktioniert es",
-    "aboutLine": "Alles wird in deinem Browser berechnet. Nichts wird an einen Server gesendet.",
+    "aboutLine": "Farben werden in deinem Browser berechnet, und deine Bilder werden nie auf einen Server hochgeladen.",
     "nextTools": "Weitere Werkzeuge"
   },
   "fr": {
@@ -356,7 +356,7 @@
       "colorsLine": "HEX, RGB, CMJN, palettes assorties et conseils d’usage pour chaque couleur (en anglais)."
     },
     "aboutTitle": "Comment ça marche",
-    "aboutLine": "Tout est calculé dans votre navigateur. Rien n'est envoyé à un serveur.",
+    "aboutLine": "Les couleurs sont calculées dans votre navigateur et vos images ne sont jamais envoyées à un serveur.",
     "nextTools": "Autres outils"
   }
 }

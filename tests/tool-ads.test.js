@@ -5,6 +5,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../assets/tool-ads.js'), 'utf8');
+const toolAds = require('../tools/tool-ads');
 const page = 'https://parkbok.com/pdf/compress/ko/';
 const client = 'ca-pub-1415309581345613';
 const slot = '5292267734';
@@ -120,48 +121,216 @@ test('uses the official loader only for the exact production page and ad unit', 
   assertPaused(app);
 });
 
-test('generated ads appear once below content on selected Korean tools and HWP guides', () => {
-  const placements = [
-    ['/pdf/compress/ko/', '5292267734'],
-    ['/pdf/merge/ko/', '4454662935'],
-    ['/image/image-compress/ko/', '4454662935'],
-    ['/image/png-to-jpg/ko/', '4454662935'],
-    ['/guide/hwp-to-pdf.html', '4454662935'],
-    ['/guide/hwp-vs-hwpx.html', '4454662935'],
-    ['/guide/hwp-wont-open.html', '4454662935'],
-    ['/guide/open-hwp-on-mac.html', '4454662935'],
-    ['/guide/open-hwp-on-phone.html', '4454662935']
-  ];
-  function html(route) {
-    const file = route.endsWith('/') ? route + 'index.html' : route;
-    return fs.readFileSync(path.join(__dirname, '..', file.slice(1)), 'utf8');
+const pdfTools = ['compress', 'crop', 'extract-pages', 'jpg-to-pdf', 'merge', 'organize', 'page-numbers', 'pdf-to-jpg',
+  'remove-pages', 'rotate', 'scan', 'sign', 'split', 'watermark'];
+const imageTools = ['blur', 'exif', 'favicon', 'heic-to-jpg', 'image-compress', 'image-crop', 'image-resize', 'image-rotate',
+  'image-watermark', 'jpg-to-png', 'jpg-to-webp', 'meme', 'passport-photo', 'png-to-jpg', 'product-image-size',
+  'signature-resize', 'stamp-background', 'svg-to-png', 'webp-to-jpg'];
+const colorTools = ['converter', 'palette', 'picker'];
+const guides = ['hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'open-hwp-on-mac', 'open-hwp-on-phone'];
+const pageLanguages = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr'];
+const adLabels = { en: 'Advertisements', ko: '광고', zh: '广告', ja: '広告', es: 'Publicidad', pt: 'Publicidade', de: 'Anzeige', fr: 'Publicité' };
+const sharedSlot = '4454662935';
+const publicDirs = ['color', 'guide', 'hwp', 'photo-select', 'image', 'pdf', 'text', 'en', 'ja', 'zh', 'es', 'pt', 'de', 'fr'];
+
+function html(route) {
+  const file = route.endsWith('/') ? route + 'index.html' : route;
+  return fs.readFileSync(path.join(__dirname, '..', file.slice(1)), 'utf8');
+}
+
+// Every public HTML page as a site route: the tree tools/package-site.py publishes.
+function publicRoutes() {
+  const routes = [];
+  (function walk(dir, prefix) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || entry.name === 'src') continue;
+      if (entry.isDirectory()) {
+        if (prefix || publicDirs.includes(entry.name)) walk(path.join(dir, entry.name), prefix + entry.name + '/');
+      } else if (entry.name.endsWith('.html')) {
+        routes.push('/' + prefix + (entry.name === 'index.html' ? '' : entry.name));
+      }
+    }
+  })(path.join(__dirname, '..'), '');
+  return routes;
+}
+
+test('the page rule selects PDF and image tools, three colour tools and five HWP guides in every language', () => {
+  const expected = new Map();
+  for (const [section, tools] of [['pdf', pdfTools], ['image', imageTools], ['color', colorTools]]) {
+    for (const tool of tools) for (const lang of pageLanguages) {
+      expected.set('/' + section + '/' + tool + '/' + (lang === 'en' ? '' : lang + '/'), lang);
+    }
   }
-  for (const [route, adSlot] of placements) {
+  for (const guide of guides) expected.set('/guide/' + guide + '.html', 'ko');
+  assert.equal(expected.size, 14 * 8 + 19 * 8 + 3 * 8 + 5);
+
+  for (const [route, lang] of expected) {
+    const slot = route === '/pdf/compress/ko/' ? '5292267734' : sharedSlot;
+    assert.deepEqual(toolAds.placement(route), { lang, slot }, route);
+  }
+  // No new ad unit: only the two existing slot ids are ever used.
+  assert.deepEqual([...new Set([...expected.keys()].map(route => toolAds.placement(route).slot))].sort(), [sharedSlot, '5292267734']);
+
+  for (const route of ['/', '/en/', '/de/', '/index.html', '/about.html', '/privacy.html', '/terms.html',
+    '/pdf/', '/pdf/ko/', '/pdf/de/', '/image/', '/image/ja/', '/color/', '/color/ko/', '/pdf/index.html',
+    '/pdf/split', '/pdf/split/index.html', '/pdf/split/pt/index.html', '/pdf/split/en/', '/pdf/split/xx/', '/pdf/split/pt/extra/',
+    '/pdf/tools/', '/image/src/', '/image/assets/', '/PDF/split/', '//pdf/split/', '/pdf//',
+    // The lists are closed: a slug that is not a listed tool is never an ad page, whatever it looks like.
+    '/pdf/en/', '/image/en/', '/color/en/', '/pdf/hex/', '/image/wheel/', '/pdf/photo-select/', '/pdf/new-tool/', '/image/new-tool/de/',
+    '/pdf/picker/', '/image/split/', '/color/compress/ko/',
+    '/color/hex/', '/color/hex/ff5733/', '/color/hex/ko/', '/color/gradient/', '/color/contrast/ko/', '/color/random/', '/color/random/ko/',
+    '/hwp', '/hwp/', '/hwp/index.html', '/hwp/ko/', '/text/', '/text/char-count.html', '/text/remove-line-breaks.html',
+    '/wheel/', '/wheel/ko/', '/games/', '/games/2048/', '/photo-select/', '/guide/', '/guide/index.html',
+    '/guide/photo-signature-size-india.html', '/guide/hwp-to-pdf', '/guide/hwp-to-pdf.html/', '/guide/ko/hwp-to-pdf.html']) {
+    assert.equal(toolAds.placement(route), null, route);
+  }
+});
+
+test('generated pages carry exactly one unit below the content only where the rule allows it', () => {
+  const counts = {};
+  const tools = { pdf: new Set(), image: new Set(), color: new Set(), guide: new Set() };
+  let other = 0;
+  for (const route of publicRoutes()) {
     const markup = html(route);
-    if (route.startsWith('/guide/')) {
-      assert.match(markup, /<\/article>[\s\S]*?<!-- guide-ad -->\s*<section class="pb-tool-ad"/);
-      assert.doesNotMatch(markup, /<div class="ad"><\/div>/);
-    } else assert.match(markup, /<\/details>\s*<section class="pb-tool-ad"/);
-    assert.equal(markup.match(/data-ad-slot=/g)?.length, 1);
-    assert.ok(markup.includes('data-ad-slot="' + adSlot + '"'));
-    assert.ok(markup.includes('data-page-path="' + route + '"'));
-    assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">/);
-    assert.match(markup, /<script src="\/assets\/tool-ads\.js\?v=[\da-f]{10}" defer>/);
-    assertPaused(setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot }));
+    const page = toolAds.placement(route);
+    const units = markup.match(/data-ad-slot=/g)?.length || 0;
+    if (!page) {
+      assert.equal(units, 0, route);
+      assert.doesNotMatch(markup, /\/assets\/tool-ads\.js|class="pb-tool-ad"|adsbygoogle|google-side-rail-overlap/, route);
+      other++;
+      continue;
+    }
+    const [, section, name] = route.match(/^\/(pdf|image|color|guide)\/([a-z0-9-]+)/);
+    tools[section].add(name);
+    counts[section + ':' + page.lang] = (counts[section + ':' + page.lang] || 0) + 1;
+    assert.equal(units, 1, route);
+    assert.equal(markup.match(/class="pb-tool-ad"/g).length, 1, route);
+    assert.equal(markup.match(/<ins class="adsbygoogle"/g).length, 1, route);
+    assert.equal(markup.match(/\/assets\/tool-ads\.js/g).length, 1, route);
+    assert.ok(markup.includes('data-ad-slot="' + page.slot + '"'), route);
+    assert.ok(markup.includes('<section class="pb-tool-ad" id="pb-tool-ad" data-page-path="' + route + '" hidden aria-label="' +
+      adLabels[page.lang] + '">\n    <p class="pb-tool-ad__label">' + adLabels[page.lang] + '</p>'), route);
+    assert.ok(markup.includes('<html lang="' + (page.lang === 'zh' ? 'zh-Hans' : page.lang) + '"'), route);
+    assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">/, route);
+    assert.match(markup, /<script src="\/assets\/tool-ads\.js\?v=[\da-f]{10}" defer>/, route);
+    // The unit is the last block of <main>: after the help section, never between the tool's own controls.
+    if (section === 'guide') {
+      assert.match(markup, /<\/article>[\s\S]*?<!-- guide-ad -->\s*<section class="pb-tool-ad"/, route);
+      assert.doesNotMatch(markup, /<div class="ad"><\/div>/, route);
+    } else if (name === 'palette') {
+      // The palette studio has no help section; its unit follows the related-tool links.
+      assert.match(markup, /<nav class="chips next"[^>]*>.*<\/nav>\s*<section class="pb-tool-ad"/, route);
+    } else assert.match(markup, /<\/details>\s*<section class="pb-tool-ad"/, route);
+    assert.match(markup, /<section class="pb-tool-ad"[^>]*>\s*<p[^>]*>[^<]*<\/p>\s*<ins[^>]*><\/ins>\s*<\/section>\s*(?:<script[^>]*><\/script>\s*<!-- \/guide-ad -->\s*)?<\/main>/, route);
+    // The browser script makes the same decision as the generator and starts paused.
+    assertPaused(setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot: page.slot }));
   }
-  for (const route of ['/', '/color/palette/ko/', '/guide/', '/guide/photo-signature-size-india.html',
-    '/hwp/', '/pdf/merge/', '/pdf/split/ko/', '/image/image-resize/ko/']) {
-    assert.doesNotMatch(html(route), /data-ad-slot=|\/assets\/tool-ads\.js/);
+
+  // These lists repeat the closed lists in assets/tool-ads.js on purpose. Putting a unit on a tool, or taking it off,
+  // means changing both and ADSENSE_READINESS_CHECKLIST.md together.
+  assert.deepEqual([...tools.pdf].sort(), pdfTools);
+  assert.deepEqual([...tools.image].sort(), imageTools);
+  assert.deepEqual([...tools.color].sort(), colorTools);
+  assert.deepEqual([...tools.guide].sort(), guides);
+  const expected = { 'guide:ko': 5 };
+  for (const lang of pageLanguages) Object.assign(expected, { ['pdf:' + lang]: 14, ['image:' + lang]: 19, ['color:' + lang]: 3 });
+  assert.deepEqual(Object.fromEntries(Object.entries(counts).sort()), Object.fromEntries(Object.entries(expected).sort()));
+  assert.ok(other > 4000, 'pages without ads were scanned: ' + other);
+
+  for (const route of ['/', '/en/', '/pdf/', '/pdf/ko/', '/image/', '/image/de/', '/color/', '/color/ko/', '/color/gradient/',
+    '/color/contrast/ko/', '/color/random/', '/color/hex/000000/', '/guide/', '/guide/photo-signature-size-india.html',
+    '/hwp/', '/text/', '/text/char-count.html', '/photo-select/', '/about.html', '/privacy.html', '/terms.html']) {
+    assert.doesNotMatch(html(route), /data-ad-slot=|\/assets\/tool-ads\.js/, route);
   }
   assert.doesNotMatch(html('/hwp/'), /google-adsense-account|adsbygoogle|googlesyndication\.com|fundingchoicesmessages\.google\.com/);
 });
 
-test('cannot load ads on the HWP editor or other guides even if a slot is present', () => {
-  for (const route of ['/hwp', '/hwp/', '/hwp/index.html', '/guide/', '/guide/photo-signature-size-india.html']) {
-    const app = setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot: '4454662935' });
-    assert.equal(app.scripts.length, 0);
-    assert.equal(app.window.adsbygoogle.length, 0);
+// On production these pages load Google's ad script and consent tag before any choice is made, so their
+// copy may promise that files stay on the device ("nothing is uploaded"), never that nothing at all is
+// sent to a server. The patterns cover title, description, body, structured data and embedded strings.
+const blanketClaims = [/nothing is (?:ever )?(?:sent|transmitted)/i, /아무것도 (?:보내|전송)/, /发送任何内容/, /何も送信/,
+  /no se envía nada|nada se envía/i, /nada (?:é enviado a|vai para) um servidor/i,
+  /nichts wird an|alles (?:wird|passiert)[^.<]*server/i, /rien n(?:['’]|&#39;|&#x27;)est envoyé à un serveur/i];
+
+test('ad pages never claim that nothing at all is sent from the browser', () => {
+  let scanned = 0;
+  for (const route of publicRoutes()) {
+    if (!toolAds.placement(route)) continue;
+    const markup = html(route);
+    for (const claim of blanketClaims) assert.equal(claim.exec(markup)?.[0], undefined, route + ' ' + claim);
+    scanned++;
   }
+  assert.equal(scanned, 293);
+});
+
+test('holding a language back removes only that language from the rule', () => {
+  const marker = 'const heldLanguages = [];';
+  assert.equal(source.split(marker).length, 2);
+  function rule(held) {
+    const module = { exports: {} };
+    vm.runInNewContext(source.replace(marker, 'const heldLanguages = ' + JSON.stringify(held) + ';'), { module });
+    return module.exports.placement;
+  }
+  const german = rule(['de']);
+  for (const route of ['/pdf/split/de/', '/image/image-compress/de/', '/color/picker/de/']) assert.equal(german(route), null, route);
+  for (const route of ['/pdf/split/', '/pdf/split/fr/', '/color/picker/ko/', '/guide/hwp-to-pdf.html']) {
+    assert.equal(german(route).slot, sharedSlot, route);
+  }
+  const defaults = rule(['en', 'ko']);
+  for (const route of ['/pdf/split/', '/color/picker/', '/pdf/compress/ko/', '/guide/hwp-to-pdf.html']) {
+    assert.equal(defaults(route), null, route);
+  }
+  assert.equal(defaults('/pdf/split/ja/').lang, 'ja');
+});
+
+test('cannot load ads on hubs, the HWP editor or other excluded pages even if a slot is present', () => {
+  for (const route of ['/', '/en/', '/pdf/', '/pdf/ko/', '/image/', '/image/de/', '/color/', '/color/ko/',
+    '/color/hex/', '/color/hex/ff5733/', '/color/gradient/', '/color/contrast/ko/', '/color/random/',
+    '/hwp', '/hwp/', '/hwp/index.html', '/text/', '/text/char-count.html', '/wheel/', '/games/', '/photo-select/',
+    '/about.html', '/privacy.html', '/terms.html', '/guide/', '/guide/photo-signature-size-india.html',
+    '/pdf/split/pt/index.html', '/pdf/split/en/', '/pdf/en/', '/image/en/', '/pdf/hex/', '/image/wheel/', '/pdf/new-tool/']) {
+    const app = setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot: sharedSlot });
+    assert.equal(app.scripts.length, 0, route);
+    assert.equal(app.window.adsbygoogle.length, 0, route);
+  }
+});
+
+test('eligible foreign-language pages still refuse other hosts, frames and internal visits', () => {
+  for (const route of ['/pdf/split/pt/', '/image/image-compress/de/', '/color/picker/', '/pdf/watermark/ja/']) {
+    const url = 'https://parkbok.com' + route;
+    const page = { pagePath: route, adSlot: sharedSlot };
+    assert.equal(setup({ url, ...page }).scripts.length, 1, route);
+    for (const blocked of [
+      { url: 'http://parkbok.com' + route }, { url: 'https://www.parkbok.com' + route },
+      { url: 'https://parkbok.pages.dev' + route }, { url: 'http://localhost:8881' + route },
+      { url: 'http://127.0.0.1:8881' + route }, { url, embedded: true }, { url: url + '?pb_internal=1' },
+      { url, internal: '1' }, { url, storageBlocked: true }, { url: url + '?fc=alwaysshow&fctype=gdpr' },
+      { url, pagePath: '/pdf/compress/ko/' }, { url, sectionCount: 2 }, { url, unitCount: 0 }
+    ]) {
+      const app = setup({ ...page, ...blocked });
+      assert.equal(app.scripts.length, 0, route + ' ' + JSON.stringify(blocked));
+      assert.equal(app.window.adsbygoogle.length, 0, route + ' ' + JSON.stringify(blocked));
+    }
+  }
+});
+
+test('the footer privacy control uses the language of the page', () => {
+  const labels = { en: 'Ad privacy settings', ko: '광고 개인정보 설정', zh: '广告隐私设置', ja: '広告のプライバシー設定',
+    es: 'Ajustes de privacidad de anuncios', pt: 'Configurações de privacidade de anúncios',
+    de: 'Datenschutzeinstellungen für Werbung', fr: 'Réglages de confidentialité des publicités' };
+  assert.deepEqual(Object.keys(toolAds.copy).sort(), Object.keys(labels).sort());
+  for (const lang of pageLanguages) {
+    assert.deepEqual(toolAds.copy[lang], [adLabels[lang], labels[lang]]);
+    const route = '/pdf/split/' + (lang === 'en' ? '' : lang + '/');
+    const app = setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot: sharedSlot });
+    app.signal('CONSENT_API_READY');
+    assert.equal(app.footer.children.length, 1);
+    assert.equal(app.footer.children[0].textContent, labels[lang]);
+    assert.equal(app.footer.children[0].hidden, true);
+  }
+  const guide = setup({ url: 'https://parkbok.com/guide/hwp-to-pdf.html', pagePath: '/guide/hwp-to-pdf.html', adSlot: sharedSlot });
+  guide.signal('CONSENT_API_READY');
+  assert.equal(guide.footer.children[0].textContent, '광고 개인정보 설정');
 });
 
 test('queues one slot while paused and resumes only after the loader and CMP are ready', () => {

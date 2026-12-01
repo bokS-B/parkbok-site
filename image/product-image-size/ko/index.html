@@ -602,7 +602,34 @@ body[data-image-tool="image-compress"] .target-select{display:none}
  body[data-image-tool="image-compress"] .compress-sample p{display:none}
  body[data-image-tool="image-compress"] .compress-sample button{width:auto}
  body[data-image-tool="image-compress"]:not(.has-input) .stage-out .actions{display:none}
-}</style>
+}
+.pb-tool-ad {
+  margin: 3rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑몰 상품 이미지 규격","url":"https://parkbok.com/image/product-image-size/ko/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"스마트스토어 대표이미지 사이즈(1000×1000), 쿠팡 상품 이미지 사이즈(대표 1000×1000 흰 배경, 상세 가로 780px), 상세페이지 가로 사이즈 860px 등 쇼핑몰 권장 규격으로 상품 사진을 여러 장 한 번에 맞춥니다. 흰 여백 맞춤·잘라 채우기, JPG 품질·용량 상한, ZIP 저장. 무료, 브라우저에서만 처리하며 업로드하지 않습니다."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://parkbok.com/"},{"@type":"ListItem","position":2,"name":"이미지 도구","item":"https://parkbok.com/image/ko/"},{"@type":"ListItem","position":3,"name":"쇼핑몰 상품 이미지 규격","item":"https://parkbok.com/image/product-image-size/ko/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"스마트스토어 대표이미지 사이즈는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"스마트스토어 대표이미지·추가이미지는 1000×1000px 정사각형이 일반적으로 권장되는 크기입니다. 정사각형이 아닌 사진은 ‘전체 보이기’로 흰 여백을 넣으면 상품이 잘리지 않습니다. 기준은 바뀔 수 있으니 스마트스토어센터 상품 등록 화면의 안내를 확인하세요."}},{"@type":"Question","name":"쿠팡 상품 이미지 사이즈는요?","acceptedAnswer":{"@type":"Answer","text":"쿠팡 대표이미지는 1000×1000px 정사각형·흰 배경이 일반적으로 안내되는 권장 기준이고, 상세이미지는 가로 780px이 흔히 권장됩니다. 쿠팡 대표이미지 프리셋은 배경을 흰색으로 고정합니다. 최신 기준은 쿠팡 Wing 판매자 가이드에서 확인하세요."}},{"@type":"Question","name":"상세페이지 가로 사이즈는 몇 px이 좋나요?","acceptedAnswer":{"@type":"Answer","text":"국내 쇼핑몰 상세페이지는 가로 860px을 많이 쓰고, 쿠팡은 780px을 권장하는 경우가 많습니다. 세로는 원본 비율대로 정해집니다. 세로가 아주 긴 상세이미지는 업로드 제한에 걸릴 수 있으니 여러 장으로 나눠 올리세요."}},{"@type":"Question","name":"11번가·G마켓·옥션은 어떤 크기로 하나요?","acceptedAnswer":{"@type":"Answer","text":"오픈마켓 대표이미지는 정사각형을 요구하는 경우가 많아 1000×1000px 정사각형으로 맞추면 대부분 무리 없이 쓸 수 있습니다. 최소·최대 크기와 용량 제한은 마켓마다 다르고 바뀔 수 있으니 각 판매자센터(11번가 셀러오피스, ESM PLUS)에서 확인하세요."}},{"@type":"Question","name":"용량 제한이 있으면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"JPG로 저장하면서 이미지당 용량 상한(KB)을 입력하면 품질을 낮춰 맞춥니다. 맞추지 못한 파일은 초과로 표시됩니다."}},{"@type":"Question","name":"이미지가 업로드되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 이미지는 내 기기의 브라우저 안에서 처리되며 서버로 전송되지 않습니다."}}]}]</script>
 </head>
 <body class="page-image" data-image-tool="product-image-size">
@@ -620,8 +647,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-
-<main class="wrap image-workspace">
+<main class="wrap image-workspace" google-side-rail-overlap="false">
   <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/image/ko/">이미지 도구</a></li><li aria-current="page">쇼핑몰 상품 이미지 규격</li></ol></nav>
   <div class="tool-head"><h1>쇼핑몰 상품 이미지 규격</h1><p class="lead">상품 사진을 스마트스토어·쿠팡·11번가·G마켓 권장 크기로 한 번에 맞춰 내려받으세요.</p></div>
   <div class="image-workbench">
@@ -651,6 +677,10 @@ body[data-image-tool="image-compress"] .target-select{display:none}
     <p>이미지는 내 기기 안에서만 처리되며 서버로 전송되지 않습니다.</p>
     <dl class="faq"><dt>스마트스토어 대표이미지 사이즈는 얼마인가요?</dt><dd>스마트스토어 대표이미지·추가이미지는 1000×1000px 정사각형이 일반적으로 권장되는 크기입니다. 정사각형이 아닌 사진은 ‘전체 보이기’로 흰 여백을 넣으면 상품이 잘리지 않습니다. 기준은 바뀔 수 있으니 스마트스토어센터 상품 등록 화면의 안내를 확인하세요.</dd><dt>쿠팡 상품 이미지 사이즈는요?</dt><dd>쿠팡 대표이미지는 1000×1000px 정사각형·흰 배경이 일반적으로 안내되는 권장 기준이고, 상세이미지는 가로 780px이 흔히 권장됩니다. 쿠팡 대표이미지 프리셋은 배경을 흰색으로 고정합니다. 최신 기준은 쿠팡 Wing 판매자 가이드에서 확인하세요.</dd><dt>상세페이지 가로 사이즈는 몇 px이 좋나요?</dt><dd>국내 쇼핑몰 상세페이지는 가로 860px을 많이 쓰고, 쿠팡은 780px을 권장하는 경우가 많습니다. 세로는 원본 비율대로 정해집니다. 세로가 아주 긴 상세이미지는 업로드 제한에 걸릴 수 있으니 여러 장으로 나눠 올리세요.</dd><dt>11번가·G마켓·옥션은 어떤 크기로 하나요?</dt><dd>오픈마켓 대표이미지는 정사각형을 요구하는 경우가 많아 1000×1000px 정사각형으로 맞추면 대부분 무리 없이 쓸 수 있습니다. 최소·최대 크기와 용량 제한은 마켓마다 다르고 바뀔 수 있으니 각 판매자센터(11번가 셀러오피스, ESM PLUS)에서 확인하세요.</dd><dt>용량 제한이 있으면 어떻게 하나요?</dt><dd>JPG로 저장하면서 이미지당 용량 상한(KB)을 입력하면 품질을 낮춰 맞춥니다. 맞추지 못한 파일은 초과로 표시됩니다.</dd><dt>이미지가 업로드되나요?</dt><dd>아니요. 모든 이미지는 내 기기의 브라우저 안에서 처리되며 서버로 전송되지 않습니다.</dd></dl>
   </details>
+  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/image/product-image-size/ko/" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">
@@ -676,7 +706,6 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 <script src="/image/img-tools.js?v=acf530fe83" defer></script>
 
 <script src="/image/tools/product-image-size.js?v=1f06eea92b" defer></script>
-
-
+<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
 </body>
 </html>

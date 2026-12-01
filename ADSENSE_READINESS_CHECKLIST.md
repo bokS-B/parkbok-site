@@ -167,3 +167,81 @@ Google의 인증 메시지 제공은 [공식 CMP 안내](https://support.google.
 - 사용자가 할 조작: 현재 없음. 심사 결과를 기다리며, 실제 광고 개시 때 위 별도 단계 진행.
 
 참고: [Google 기본 동의 모드](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=ko), [GA4 구성 값](https://developers.google.com/analytics/devguides/collection/ga4/reference/config?hl=ko). 한컴독스 관련 문구는 해당 가이드에 공식 출처와 확인일을 적었다.
+
+## 광고 대상 확장 — 2026-12-01
+
+요청: 사용자가 광고 대상 확대를 승인(“넓혀”). 작업 폴더 `parkbok-ads-expand`(브랜치 `claude/ads-expand`, 기준 `7b1f2bd68`). **이 절을 쓴 시점에는 커밋·push·배포를 하지 않았다.** 운영 사이트는 배포 전까지 기존 9개 페이지 그대로다. 이 절은 구현 뒤 검수 지적을 반영한 최종 상태다(아래 ‘검수 지적 처리’).
+
+### 범위 (ADS-LAUNCH-02: 대상은 닫힌 목록과 테스트 목록으로 명시)
+
+| 구역 | 대상 | 페이지 수 |
+|---|---|---|
+| PDF 도구 | 도구 14개 × 8개 언어(en ko zh ja es pt de fr)의 도구 페이지 | 112 |
+| 이미지 도구 | 도구 19개 × 8개 언어의 도구 페이지 | 152 |
+| 색상 도구 | picker·palette·converter × 8개 언어 | 24 |
+| 한글 파일 가이드 | 기존 5편 그대로 | 5 |
+| 합계 | 이전 9개 → | **293** |
+
+- 제외 유지(광고 코드 0): 홈 8, PDF·이미지·색상 허브 각 8, `hwp/`, `text/` 9, `color/hex/` 4,595, `color/gradient`·`color/contrast`·`color/random`(리디렉션 별칭), `photo-select/`, `about`·`privacy`·`terms`, `guide/` 목록과 `photo-signature-size-india`. `wheel/`·`games/`는 이 기준 커밋에 페이지가 없고, 판정 규칙에서도 대상이 아니다.
+- 근거: 오케스트레이터가 전달한 검색 노출(28일) — `/color/picker/` 360, `/pdf/split/pt/` 242, `/pdf/remove-pages/es/` 190, `/image/image-compress/de/` 120, `/image/passport-photo/` 116, `/image/image-compress/pt/` 102, `/pdf/split/ja/` 95, `/pdf/remove-pages/` 89, `/pdf/rotate/es/` 78, `/image/image-crop/pt/` 76, `/pdf/watermark/ja/` 73, `/image/product-image-size/ko/` 64. 전달받은 설명은 “광고는 한국어 9개 페이지뿐인데 검색 노출은 외국어 도구 페이지에서 나온다”였다. **이 수치는 이 작업에서 Search Console로 다시 조회하지 않았다.**
+- 새 AdSense 광고 단위는 만들지 않았다. `/pdf/compress/ko/`만 기존 `5292267734`, 나머지 292개는 기존 공용 `4454662935`를 쓴다. 계정·자동 광고·CMP 설정은 건드리지 않았다.
+
+### 구현
+
+- [x] ADS-EXP-01 대상 판정을 9개 주소 나열에서 규칙으로 변경. `assets/tool-ads.js`의 `placement(pathname)` 하나가 구역(pdf·image·color)·도구 id·언어로 판정하고 `{lang, slot}` 또는 `null`을 돌려준다. `tools/tool-ads.js`(생성기)는 이 파일을 `require`해서 같은 함수를 쓰므로 생성기와 브라우저 판정이 갈라질 수 없다. **규칙은 닫힌 목록이다**: `sectionTools`에 PDF 14개·이미지 19개·색상 3개의 도구 id가 적혀 있고, 목록에 없는 슬러그(`/pdf/en/`, `/pdf/hex/`, `/image/wheel/`, 새 도구 등)는 광고 대상이 아니다. 그 밖의 명시 항목: 가이드 5편 목록, `/pdf/compress/ko/` 전용 슬롯, 언어 보류 목록 `heldLanguages`(현재 비어 있음).
+- [x] ADS-EXP-02 새 도구에는 광고가 붙지 않는다(목록에 없으면 `null`). 광고를 넣거나 빼려면 `assets/tool-ads.js`의 `sectionTools`, `tests/tool-ads.test.js`의 같은 목록, 이 문서를 함께 고친다. 테스트는 광고가 실린 도구 id 목록(PDF 14·이미지 19·색상 3·가이드 5)과 언어별 개수를 고정하므로 한쪽만 고치면 실패한다. 특정 언어만 보류하려면 `heldLanguages`에 언어 코드를 넣고(영어는 `'en'`) 다시 빌드한다 — 이때도 언어별 개수 테스트가 실패하므로 테스트와 이 문서를 함께 고친다.
+- [x] ADS-EXP-03 문구 현지화. 광고 라벨·`aria-label`: en Advertisements, ko 광고, zh 广告, ja 広告, es Publicidad, pt Publicidade, de Anzeige, fr Publicité. 영어는 검수 지적에 따라 복수형으로 맞췄다(AdSense 도움말이 허용 라벨로 드는 표기라는 지적이며, 이 작업에서 도움말을 다시 열어 확인하지는 않았다). 푸터 버튼: en Ad privacy settings, ko 광고 개인정보 설정, zh 广告隐私设置, ja 広告のプライバシー設定, es Ajustes de privacidad de anuncios, pt Configurações de privacidade de anúncios, de Datenschutzeinstellungen für Werbung, fr Réglages de confidentialité des publicités. 언어는 주소의 언어 구간으로 정한다(가이드는 ko).
+- [x] ADS-EXP-04 색상 템플릿(`color/src/template.html`, `tools/build-color.js`)에 PDF·이미지와 같은 자리(`<main>`의 마지막 블록)를 추가. picker·converter는 도움말(`details.about`) 바로 아래. **palette는 도움말 구역이 없어(`showAbout: false`) ‘다음 도구’ 링크 아래에 놓인다** — 도구 조작부·내보내기 버튼과는 링크 줄로 분리된다. `random` 별칭과 gradient·contrast에는 넣지 않았다.
+- [x] ADS-EXP-05 `hidden` 시작, `google-side-rail-overlap="false"`, 페이지당 `ins` 1개는 그대로. PDF·이미지 템플릿은 수정하지 않았다(기존 `{{adAfterHelp}}` 자리 사용). `.pb-tool-ad`의 위 여백만 `clamp(1.75rem, 4vw, 3rem)` → `3rem`(모든 폭에서 48px)으로 넓혔다. 기존 9개 페이지에도 같은 CSS가 적용된다.
+- [x] ADS-EXP-06 `privacy.html` 한국어 ‘광고(Google AdSense)’ 항목과 영어 요약의 대상 설명을 새 범위로 갱신하고, 푸터 버튼이 페이지 언어로 표시된다는 점을 추가. 최근 변경일을 2026-12-01로 적었다 — **실제 배포일이 다르면 배포 전에 이 날짜를 배포일로 고친다.** 동의 전 미게재·지역별 동의·철회 방법·HWP 화면 무광고 문장은 그대로다. 방침 본문은 한국어와 영어 요약뿐이다(다른 6개 언어 요약 없음, 별도 작업).
+- [x] ADS-EXP-07 `tools/build-sitemaps.js`의 본문 해시에서 광고 자리(`pb-tool-ad` 구역, `main`의 보호 속성, 가이드 주석)를 제외. 이유: 그대로 두면 본문이 안 바뀐 284개 URL의 lastmod가 오늘로 바뀐다. 해시 정의가 바뀐 기존 광고 9개 페이지는 `src/sitemap-lastmod.json`의 해시만 갱신하고 날짜는 기존 값을 1회 수동 유지했다(본문 변경 없음).
+- [x] ADS-EXP-08 광고 대상 페이지의 ‘아무것도 서버로 보내지 않는다’ 류 포괄 문장을 파일 범위로 좁혔다. 운영 호스트의 광고 대상 페이지는 선택 전에도 AdSense 태그와 Google 동의 관리 도구를 불러 페이지 주소·IP가 Google에 전달되므로 포괄 문장은 사실과 어긋난다. 고친 곳: (1) `color/src/strings.json`의 공통 `aboutLine` 8개 언어 — en “Colors are calculated in your browser, and images you open are never uploaded to a server.”, ko “색상 계산과 이미지 처리는 브라우저 안에서 이루어지며 이미지는 서버로 전송되지 않습니다.” 등. 이 문장은 색상 허브·gradient·contrast에도 쓰인다. (2) `pdf/src/tools/jpg-to-pdf.json`·`pdf/src/tools/scan.json`·`image/src/tools/stamp-background.json`의 업로드 FAQ 답변 중 en·es·pt·de·fr 15개 — 예: “No. Your photos are processed on your device and never sent to a server.” ko·zh·ja 답변은 ‘처리는 기기 안에서 이루어지며 전송되지 않는다’로 처리 범위에 한정돼 있어 그대로 뒀다. `tests/tool-ads.test.js`의 ‘ad pages never claim that nothing at all is sent from the browser’ 테스트가 광고 대상 293쪽의 HTML 전체(제목·설명·본문·구조화 데이터·내장 문자열)에서 이런 문장을 금지한다.
+  - **남긴 것(사용자 판단)**: 검색 설명(meta description)의 ‘업로드 없음’ 문구 — en “nothing is uploaded”, de “nichts wird hochgeladen”, es “no se sube nada”, pt “nada é enviado”, fr “rien n'est envoyé”(광고 대상 약 120쪽) — 는 사용자 파일의 업로드를 가리키는 표현으로 보고 고치지 않았다. pt·fr 표현은 ‘아무것도 전송되지 않는다’로도 읽힐 수 있다. 바꾸면 해당 URL의 검색 설명과 lastmod가 바뀐다.
+  - 이 문구 수정으로 본문이 실제로 바뀐 55개 URL의 sitemap lastmod가 2026-12-01이 됐다: 색상 허브 8, picker 8, converter 8, gradient 8, contrast 8, `pdf/jpg-to-pdf`·`pdf/scan`·`image/stamp-background`의 en·es·pt·de·fr 각 5. `privacy.html`까지 합쳐 기준 커밋 대비 lastmod가 바뀐 URL은 56개다. 광고 자리만 추가된 나머지 URL의 날짜는 그대로다.
+
+### 유지한 안전장치 (동의·일시중지·호스트·iframe·내부 방문 로직은 한 줄도 바꾸지 않음, 테스트로 재확인)
+
+- 페이지당 수동 단위 1개, 도움말(또는 본문) 아래. `pauseAdRequests=1`로 시작하고 Google CMP 값이 GRANTED(GDPR 비적용 지역은 NOT_APPLICABLE)일 때만 재개.
+- `https://parkbok.com` 이외 호스트(http, www, pages.dev, localhost, 127.0.0.1), iframe, `pb_internal` 방문, 저장소 차단, 외부 강제 CMP 주소에서는 로더를 만들지 않는다. `data-page-path`가 주소와 다르거나 구역·단위 수가 1이 아니면 중단.
+- 브라우저 쪽 관문: 대상 판정이 닫힌 목록이라, 목록에 없는 주소에는 광고 구역이 HTML에 있어도 로더를 만들지 않는다(`/pdf/en/`, `/image/en/`, `/pdf/hex/`, `/image/wheel/`, `/pdf/new-tool/` 테스트 포함).
+- `hwp/`에는 소유권 메타를 포함한 광고 코드가 없다(check-shell의 ‘HWP 화면 광고 코드’·‘동의 전 직접 Google 로더’ 검사 그대로 통과). 사이트 전체 자동 로더 없음: 패키지된 HTML 4,960개 중 `adsbygoogle.js`를 정적으로 포함한 페이지 0.
+- 기존 설계 그대로인 점(검수에서 재확인): 광고 대상 페이지는 동의 여부와 무관하게 `adsbygoogle.js`를 먼저 불러오고 **광고 요청만** 일시중지한다. 이 선로딩이 이번 확장으로 de·fr·es·pt 페이지의 유럽 방문자에게도 일어난다. `privacy.html`의 광고 항목이 이 동작을 설명한다.
+
+### 검수 지적 처리 (2026-12-01)
+
+| 지적 | 재현 | 처리 |
+|---|---|---|
+| 색상 도구 16쪽 도움말의 ‘서버로 아무것도 보내지 않는다’ 문장(중) | 재현됨. 같은 종류의 문장을 PDF 2개·이미지 1개 도구의 FAQ(en·es·pt·de·fr 15쪽)에서 추가로 찾음 | 수정 — ADS-EXP-08, 재발 방지 테스트 추가 |
+| 유럽 언어 페이지 확대와 CMP-EU-01~05 미완료(중) | 코드 결함 아님. 위 CMP-EU 표의 2026-11-04 기록과 일치. 이번에도 유럽 접속 시험은 하지 않음 | 코드로는 언어 보류 스위치 `heldLanguages`만 추가(비어 있음, 테스트 포함). 배포 직후 절차는 아래 ADS-EXP-LIVE-02 |
+| pdf·image가 ‘모든 슬러그 허용’(하) | 재현됨: 수정 전 `placement('/pdf/en/')`이 광고 대상으로 판정 | 수정 — 닫힌 목록(ADS-EXP-01) |
+| 광고 위 여백이 좁음, 375 폭에서 28px(하) | 수정 전 CSS 값과 일치 | 수정 — 모든 폭 48px(ADS-EXP-05) |
+| 영어 라벨 단수형(하) | 사실 | 수정 — Advertisements |
+| privacy.html 변경일·다국어 요약(하) | 사실 | 날짜는 배포일과 맞출 것(ADS-EXP-06). 다국어 요약은 하지 않음 |
+| 패키징 중 `_build/pages`를 작업 폴더로 삼은 서버와 충돌(환경) | 코드 문제 아님 | 이번 확인은 `python -m http.server 8884 --directory <_build/pages>`를 다른 폴더에서 띄워 진행했고 패키징과 겹치지 않았다 |
+| 광고와 무관한 생성물 변경의 보고 범위(보고 정확도) | 재현됨 | 아래 ‘함께 들어가는 무관한 변경’에 기록 |
+| 좁은 폭에서 자리 크기(320px 폭 288×100, 1024px 폭 961×280)(기존 설계) | 다시 측정하지 않음 | 변경 없음. ADS-EXP-LIVE-01에 충전율 확인 추가 |
+| palette는 링크 줄 바로 아래(정보) | 사실 | 그대로 둠. 여백은 48px로 넓어짐. 빼려면 `sectionTools.color`에서 palette 제거 |
+| i18n(결함 없음) | — | 조치 없음 |
+
+### 검증 결과 (2026-12-01, 검수 반영 후, 로컬 Windows, Node 24.14.0 · Python 3.12.10)
+
+- [x] ADS-EXP-QA-01 `node tools/build-all.js`: PDF 120·이미지 160·색상 56·HEX 4,595쪽 생성, 사이트맵 533 URL, 공통 셸 365개 실패 0. 다시 실행해도 작업 트리 차이가 같다(멱등).
+- [x] ADS-EXP-QA-02 `node --test tests/*.test.js tests/*.test.cjs`: 402개 통과·실패 0. 광고 테스트 16개(기준 커밋 11개 → 구현 14개 → 검수 반영 16개: 포괄 문장 금지, 언어 보류 스위치), 사이트맵 테스트 1개 추가.
+- [x] ADS-EXP-QA-03 `python -m unittest discover -s tests -p "test_*.py"`: 15개 통과.
+- [x] ADS-EXP-QA-04 `python tools/package-site.py`: 5,090개 파일, 서비스 533, 로컬 참조 283,415건 검사 통과.
+- [x] ADS-EXP-QA-05 패키지(`_build/pages`) 집계: HTML 4,960개 중 광고 포함 293개 — PDF 도구 112/112, 이미지 도구 152/152, 색상 도구 24/48, 가이드 5/7. 언어별: en·zh·ja·es·pt·de·fr 각 36(PDF 14+이미지 19+색상 3), ko 41(가이드 5 포함). 홈 8·허브 24·hwp 1·text 9·color/hex 4,595·photo-select 1·루트 3쪽은 0. 슬롯 `4454662935` 292쪽, `5292267734` 1쪽. 단위 수와 스크립트 수가 다른 페이지 0, 규칙 판정과 실제 광고 유무가 다른 페이지 0, 포괄 문장이 남은 광고 페이지 0, 영어 라벨 Advertisements 36쪽(단수형 0), 새 여백 CSS 293쪽.
+- [x] ADS-EXP-QA-06 앱 내장 브라우저, `_build/pages`를 `127.0.0.1:8884`로 열어 확인(검수 반영 후): `/image/image-compress/de/`(375), `/color/palette/ko/`(375), `/color/picker/`(1280, 기존 첫 방문 언어 이동으로 `/color/picker/ko/`로 열림), `/pdf/scan/fr/`(1280), `/pdf/split/`(영어, 창 기본 폭) — 다섯 쪽 모두 광고 구역 `hidden`, Google 스크립트 0, 콘솔 메시지 0(두 차례 조회). 앞의 세 쪽에서는 `display:none`·`main`의 마지막 요소·iframe 0·가로 넘침 0도, `/pdf/scan/fr/`를 뺀 네 쪽에서는 `adsbygoogle` 미정의도 확인. 라벨 Anzeige / 광고 / Publicité / Advertisements. 새 도움말 문장이 화면에 나오는 것을 picker(ko)와 scan(fr)에서 확인. 확인 후 서버를 종료했고 8884 포트가 비어 있음을 확인했다. 구현 단계에서는 `/pdf/split/pt/`, `/image/image-compress/de/`, `/color/picker/`, `/pdf/compress/ko/`를 375·1280 폭에서 확인했다(그때는 여백·라벨 수정 전).
+- [x] ADS-EXP-QA-07 자리 확인(진단): 브라우저에서 `hidden`만 임시로 풀어 빈 상자 위치를 봤다. 검수 반영 후 — image-compress(de) 375 폭: 도움말 접기 버튼 48px 아래에 320×133. palette(ko) 375 폭: 링크 줄 48px 아래에 320×133. picker(ko) 1280 폭: 펼친 도움말 48px 아래에 970×321. 가로 넘침 0. **실제 광고가 채워진 화면이 아니다.**
+
+### 미검증 (완료로 표시하지 않음)
+
+- [ ] ADS-EXP-LIVE-01 배포 후 운영 호스트에서 새 대상 페이지의 실제 광고 요청·게재·미충전 시 숨김, 광고가 채워졌을 때의 레이아웃 이동(데스크톱 280px·모바일 100px 자리), ‘다시 시작’·도움말 접기 직후의 광고 위치. 로컬은 설계상 미게재라 확인할 수 없다. 320~359px·1024~1047px 폭에서는 자리가 명목 크기보다 작다는 검수 측정(288×100, 961×280)이 있으므로 AdSense 페이지 URL 보고서에서 충전율을 보고 낮으면 별도 작업으로 크기 규칙을 조정한다.
+- [ ] ADS-EXP-LIVE-02 EEA·영국·스위스 방문자. 위 CMP-EU-01~05(2026-11-04)는 독일 접속에서 Google 동의 창·철회 창이 표시되지 않은 채 미완료이고 이번에도 재검증하지 않았다. 창이 뜨지 않으면 이 지역에서는 광고를 요청하지 않으므로(안전한 쪽으로 실패) 수익이 없고, `privacy.html`의 ‘푸터의 광고 개인정보 설정에서 선택을 확인·철회할 수 있다’는 문장이 실제로 동작하는지도 확인되지 않은 상태다. **배포 직후 유럽 접속으로 CMP-EU-01~05를 다시 수행한다. 그때도 동의 창·철회 창이 뜨지 않으면 원인을 찾을 때까지 de·fr·es·pt를 보류할지 사용자가 정한다**(보류 방법: `heldLanguages`에 해당 언어 코드, 다시 빌드, 테스트 개수와 이 문서 갱신).
+- [ ] ADS-EXP-LIVE-03 외국어 라벨·푸터 버튼 문구, 이번에 고친 외국어 도움말·FAQ 문장의 원어민 검수. 넓은 화면의 오른쪽 자동 광고가 새 페이지(특히 palette 스튜디오, 이미지 작업 화면)에서 어떻게 보이는지.
+- [ ] ADS-EXP-LIVE-04 공용 슬롯 하나를 292쪽이 함께 쓰므로 AdSense 광고 단위 보고서로는 페이지를 구분할 수 없다. 성과 비교는 페이지(URL) 보고서로 해야 한다.
+
+### 함께 들어가는 무관한 변경 (광고 변경이 아님)
+
+- 빌드를 다시 돌리면서 이미지 페이지 160쪽 전부(허브 8 + 도구 152)에서 빈 줄 3개씩, 모두 480줄이 사라졌다. 기준 커밋의 저장본이 생성기 출력과 달랐던 것이다.
+- `image/image-compress/` 8쪽의 `<script src="/image/tools/image-compress.js?v=ec36ac8a34">`가 `?v=935b360f35`로 바뀐다. `image/tools/image-compress.js`는 수정하지 않았다. 현재 파일(LF)의 해시가 `935b360f35`, 같은 내용을 CRLF로 바꾼 해시가 `ec36ac8a34`로, 기준 커밋의 저장본이 CRLF 체크아웃에서 만들어진 값이었다. CI(Linux, LF)가 만드는 값과 같아진 것이며 동작과 lastmod에는 영향이 없다.
+- 되돌리기 기준: `7b1f2bd68`. 범위만 줄이려면 `assets/tool-ads.js`의 `sectionTools`(도구 단위)·`heldLanguages`(언어 단위)를 고치고 다시 빌드한 뒤 테스트 목록과 이 문서를 맞춘다.

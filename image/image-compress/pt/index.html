@@ -602,7 +602,34 @@ body[data-image-tool="image-compress"] .target-select{display:none}
  body[data-image-tool="image-compress"] .compress-sample p{display:none}
  body[data-image-tool="image-compress"] .compress-sample button{width:auto}
  body[data-image-tool="image-compress"]:not(.has-input) .stage-out .actions{display:none}
-}</style>
+}
+.pb-tool-ad {
+  margin: 3rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Comprimir imagem","url":"https://parkbok.com/image/image-compress/pt/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"pt","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Comprima JPG, PNG ou WebP no navegador. Escolha o nível e um limite opcional em KB por arquivo, depois compare o tamanho real. O alvo pode não ser atingido; nenhum arquivo é enviado."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://parkbok.com/"},{"@type":"ListItem","position":2,"name":"Ferramentas de imagem","item":"https://parkbok.com/image/pt/"},{"@type":"ListItem","position":3,"name":"Comprimir imagem","item":"https://parkbok.com/image/image-compress/pt/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A imagem vai ficar pior?","acceptedAnswer":{"@type":"Answer","text":"A qualidade e o tamanho dependem da imagem, nível e formato. Um alvo em KB pode reduzir mais a qualidade JPG/WebP, sem garantia de atingir o limite. Automático preserva PNG transparente; JPG preenche a transparência com branco."}},{"@type":"Question","name":"Minhas imagens são enviadas?","acceptedAnswer":{"@type":"Answer","text":"Não. Cada imagem é comprimida no seu dispositivo pelo navegador e nunca vai para um servidor."}}]}]</script>
 </head>
 <body class="page-image" data-image-tool="image-compress">
@@ -620,8 +647,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-
-<main class="wrap image-workspace">
+<main class="wrap image-workspace" google-side-rail-overlap="false">
   <nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="/">Início</a></li><li><a href="/image/pt/">Ferramentas de imagem</a></li><li aria-current="page">Comprimir imagem</li></ol></nav>
   <div class="tool-head"><h1>Comprimir imagem</h1><p class="lead">Escolha um tamanho alvo, comprima e confira o tamanho real dos resultados.</p></div>
   <div class="image-workbench">
@@ -652,6 +678,10 @@ body[data-image-tool="image-compress"] .target-select{display:none}
     <p>Suas imagens são processadas no seu dispositivo e nunca são enviadas a um servidor.</p>
     <dl class="faq"><dt>A imagem vai ficar pior?</dt><dd>A qualidade e o tamanho dependem da imagem, nível e formato. Um alvo em KB pode reduzir mais a qualidade JPG/WebP, sem garantia de atingir o limite. Automático preserva PNG transparente; JPG preenche a transparência com branco.</dd><dt>Minhas imagens são enviadas?</dt><dd>Não. Cada imagem é comprimida no seu dispositivo pelo navegador e nunca vai para um servidor.</dd></dl>
   </details>
+  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/image/image-compress/pt/" hidden aria-label="Publicidade">
+    <p class="pb-tool-ad__label">Publicidade</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">
@@ -676,8 +706,7 @@ Feitas pelo PARKBOK Studio.</p>
 <script>window.IMGT_STRINGS={"name":"Português","dir":"ltr","selectImages":"Escolher imagens","dropText":"ou arraste as imagens para cá · colar também funciona","addMore":"Adicionar mais","remove":"Remover","filesCount":"{n} imagens","fileCount":"1 imagem","processing":"Processando…","done":"Pronto","download":"Baixar","downloadAll":"Baixar ZIP","startOver":"Recomeçar","errorType":"Só são aceitas imagens {type}.","errorBroken":"O arquivo está danificado ou não é uma imagem compatível.","errorEmpty":"Escolha pelo menos {n} imagem(ns).","errorHeic":"Não foi possível abrir este arquivo HEIC.","errorGeneric":"Algo deu errado. Tente com outra imagem.","before":"Original","after":"Resultado","saved":"economia de {p}%","quality":"Qualidade","width":"Largura","height":"Altura","keepRatio":"Manter proporção","images":"{n} imagens","imageN":"Imagem {n}","selected":"{n} selecionadas","moreImages":"+{n} imagens (sem prévia)","selectAll":"Selecionar tudo","clearAll":"Limpar tudo","moveLeft":"Mover para a esquerda","moveRight":"Mover para a direita","moveUp":"Subir","moveDown":"Descer","rotate":"Girar","delete":"Excluir","restore":"Restaurar","dragHint":"Arraste sobre a imagem para escolher uma área","regions":"{n} áreas","reset":"Redefinir","drawHere":"Desenhe aqui","upload":"Enviar PNG","clear":"Apagar","language":"Idioma","loadingLib":"Carregando…","preview":"Prévia","compressUploadHint":"JPG · PNG · WebP · Várias imagens de uma vez · Processamento no seu dispositivo","localProcessingHint":"As imagens são processadas apenas no seu dispositivo.","targetSummary":"Meta por imagem: {target}","removeFileLabel":"Remover {name}","moveFileUpLabel":"Mover {name} para cima","moveFileDownLabel":"Mover {name} para baixo","downloadFileLabel":"Baixar {name}","targetFilePassed":"Dentro da meta","targetFileExceeded":"Acima da meta","targetFileNotRequested":"Sem limite de tamanho","aboutLine":"Suas imagens são processadas no seu dispositivo e nunca são enviadas a um servidor.","aboutTitle":"Como funciona","nextTools":"Próximas ferramentas"};window.IMGT_TOOL={"id":"image-compress","lang":"pt","langUrls":{"en":"/image/image-compress/","ko":"/image/image-compress/ko/","zh":"/image/image-compress/zh/","ja":"/image/image-compress/ja/","es":"/image/image-compress/es/","pt":"/image/image-compress/pt/","de":"/image/image-compress/de/","fr":"/image/image-compress/fr/"},"next":[{"id":"signature-resize","url":"/image/signature-resize/pt/","h1":"Redimensionar assinatura"},{"id":"image-resize","url":"/image/image-resize/pt/","h1":"Redimensionar imagem"},{"id":"png-to-jpg","url":"/image/png-to-jpg/pt/","h1":"PNG para JPG"},{"id":"jpg-to-webp","url":"/image/jpg-to-webp/pt/","h1":"JPG para WebP"},{"id":"product-image-size","url":"/image/product-image-size/pt/","h1":"Tamanho de imagem para marketplaces coreanos"}],"strings":{"title":"Comprimir imagem – Reduzir o tamanho de JPG, PNG e WebP grátis online","h1":"Comprimir imagem","line":"Escolha um tamanho alvo, comprima e confira o tamanho real dos resultados.","description":"Comprima JPG, PNG ou WebP no navegador. Escolha o nível e um limite opcional em KB por arquivo, depois compare o tamanho real. O alvo pode não ser atingido; nenhum arquivo é enviado.","buttonText":"Escolher imagens","runText":"Comprimir","resultName":"imagens-comprimidas","noteSize":"","noteKept":"Em {n} imagens, o original não era maior que o resultado comprimido e foi mantido.","noteKeptAll":"O original não era maior que o resultado comprimido e foi mantido.","errorTooBig":"A imagem é grande demais para processar (mais de 16384 px).","options":{"level":{"label":"Compressão","help":"Média serve para fotos na web. Alta gera o menor arquivo e limita o lado maior a 1600 px.","choices":{"low":"Baixa","medium":"Média","high":"Alta"}},"format":{"label":"Formato de saída","help":"Automático preserva PNGs transparentes e WebP; PNGs sem transparência viram JPG. No modo Automático, o original é mantido se seu tamanho for menor ou igual ao resultado comprimido. Ao escolher JPG, as áreas transparentes ficam brancas.","choices":{"keep":"Automático (preservar transparência)","jpg":"JPG","webp":"WebP"}},"maxKb":{"label":"Tamanho máximo por imagem","help":"Escolha uma meta por imagem. 0 = sem limite · 1 KB = 1000 bytes. Resultados acima da meta são sinalizados."},"reduce":{"label":"Reduzir dimensões para atingir o limite","help":"Mantém a proporção. Desative se o formulário exigir pixels fixos. Apenas com limite de KB."}},"faq":[["A imagem vai ficar pior?","A qualidade e o tamanho dependem da imagem, nível e formato. Um alvo em KB pode reduzir mais a qualidade JPG/WebP, sem garantia de atingir o limite. Automático preserva PNG transparente; JPG preenche a transparência com branco."],["Minhas imagens são enviadas?","Não. Cada imagem é comprimida no seu dispositivo pelo navegador e nunca vai para um servidor."]],"targetLimit":"Por arquivo: ≤{kb} KB ({limit} B).","targetExceeded":"Acima do limite: {n}/{total}","downloadTargetOver":"Baixar mesmo assim","needsRerun":"Configurações alteradas. Execute novamente.","errorTarget":"Digite um número inteiro de 0 a 51200 KB.","targetActual":"{w} × {h} px · {bytes} B.","groups":{"advanced":"Formato e qualidade"},"sampleTitle":"Teste antes de escolher uma foto","sampleLine":"Comprima o exemplo e compare bytes e pixels reais.","sampleButton":"Testar exemplo","sampleAlt":"Ilustração de pôr do sol da PARKBOK","compareBefore":"Original","compareAfter":"Comprimida","compareMeta":"{w} × {h} px · {bytes} B","compareHint":"Confira a nitidez e o tamanho mínimo exigido. A meta em KB é um limite máximo, não uma faixa garantida.","targetUnlimited":"Sem limite de tamanho","targetCustom":"Tamanho personalizado","advancedSettings":"Configurações avançadas","adjustTarget":"Ajustar meta","downloadOverLimit":"Baixar mesmo acima do limite","resultSummaryPassed":"Imagens dentro da meta: {n}","resultSummaryFailed":"Acima da meta: {n} de {total}","resultSummaryNoLimit":"Imagens prontas: {n}","resultDetails":"Detalhes do arquivo","resetNotice":"A seleção de imagens e as configurações foram redefinidas.","undoReset":"Desfazer redefinição","resetRestored":"As imagens e configurações foram restauradas. Execute novamente.","cardLine":"JPG, PNG e WebP mais leves"}};</script>
 <script src="/image/img-tools.js?v=acf530fe83" defer></script>
 <script src="/image/target-size.js?v=fede06be2c" defer></script>
-<script src="/image/tools/image-compress.js?v=ec36ac8a34" defer></script>
-
-
+<script src="/image/tools/image-compress.js?v=935b360f35" defer></script>
+<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
 </body>
 </html>

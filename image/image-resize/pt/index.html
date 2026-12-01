@@ -602,7 +602,34 @@ body[data-image-tool="image-compress"] .target-select{display:none}
  body[data-image-tool="image-compress"] .compress-sample p{display:none}
  body[data-image-tool="image-compress"] .compress-sample button{width:auto}
  body[data-image-tool="image-compress"]:not(.has-input) .stage-out .actions{display:none}
-}</style>
+}
+.pb-tool-ad {
+  margin: 3rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Redimensionar imagem","url":"https://parkbok.com/image/image-resize/pt/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"pt","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Redimensione imagens grátis e online. Adicione JPG, PNG, WebP ou HEIC, defina uma porcentagem ou a largura e altura exatas e baixe as imagens. Funciona no navegador: nada é enviado."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://parkbok.com/"},{"@type":"ListItem","position":2,"name":"Ferramentas de imagem","item":"https://parkbok.com/image/pt/"},{"@type":"ListItem","position":3,"name":"Redimensionar imagem","item":"https://parkbok.com/image/image-resize/pt/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A imagem vai ficar borrada?","acceptedAnswer":{"@type":"Answer","text":"A redução é feita em etapas para as fotos continuarem nítidas. Ampliar acima de 100% não cria detalhes, então uma ampliação grande fica mais suave."}},{"@type":"Question","name":"Minhas imagens são enviadas?","acceptedAnswer":{"@type":"Answer","text":"Não. Cada imagem é processada no seu dispositivo pelo navegador e nunca vai para um servidor."}}]}]</script>
 </head>
 <body class="page-image" data-image-tool="image-resize">
@@ -620,8 +647,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-
-<main class="wrap image-workspace">
+<main class="wrap image-workspace" google-side-rail-overlap="false">
   <nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="/">Início</a></li><li><a href="/image/pt/">Ferramentas de imagem</a></li><li aria-current="page">Redimensionar imagem</li></ol></nav>
   <div class="tool-head"><h1>Redimensionar imagem</h1><p class="lead">Novo tamanho em pixels ou %</p></div>
   <div class="image-workbench">
@@ -651,6 +677,10 @@ body[data-image-tool="image-compress"] .target-select{display:none}
     <p>Suas imagens são processadas no seu dispositivo e nunca são enviadas a um servidor.</p>
     <dl class="faq"><dt>A imagem vai ficar borrada?</dt><dd>A redução é feita em etapas para as fotos continuarem nítidas. Ampliar acima de 100% não cria detalhes, então uma ampliação grande fica mais suave.</dd><dt>Minhas imagens são enviadas?</dt><dd>Não. Cada imagem é processada no seu dispositivo pelo navegador e nunca vai para um servidor.</dd></dl>
   </details>
+  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/image/image-resize/pt/" hidden aria-label="Publicidade">
+    <p class="pb-tool-ad__label">Publicidade</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">
@@ -676,7 +706,6 @@ Feitas pelo PARKBOK Studio.</p>
 <script src="/image/img-tools.js?v=acf530fe83" defer></script>
 
 <script src="/image/tools/image-resize.js?v=ddd4545591" defer></script>
-
-
+<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
 </body>
 </html>

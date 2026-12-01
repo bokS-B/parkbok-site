@@ -7,6 +7,7 @@
 //   sitemap-colors.xml   = 큐레이션된 /color/hex/ 페이지(color/src/curated-colors.json)
 // lastmod 는 본문이 바뀐 날만 갱신한다: src/sitemap-lastmod.json 에 URL 별 본문 해시와 날짜를 두고, 해시가 같으면 날짜를 유지한다.
 //   본문 = 제목 + 설명 + <main>(없으면 <body>) 에서 script·style·nav 를 뺀 텍스트. 공통 셸·내비게이션 링크만 바뀐 경우는 lastmod 를 건드리지 않는다.
+//   광고 자리(tools/tool-ads.js 가 넣는 pb-tool-ad 구역과 main 의 보호 속성)도 본문이 아니다. 광고 대상 페이지가 바뀌어도 lastmod 는 그대로 둔다.
 //   기록이 없는 URL 은 그 파일의 마지막 커밋 날짜(본문이 커밋본과 다르면 오늘)로 시작한다.
 // robots.txt 도 다시 쓴다. 사이트맵 URL 중 다른 페이지에서 링크되지 않는 고아 페이지가 있으면 실패(종료코드 1)한다.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -35,7 +36,8 @@ const urlOf = rel => '/' + rel.replace(/(^|\/)index\.html$/, '$1');
 const attr = (s, re) => { const m = s.match(re); return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : ''; };
 function content(s){
   const body = (s.match(/<main[\s>][\s\S]*<\/main>/) || s.match(/<body[\s\S]*<\/body>/) || [s])[0];
-  return body.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<nav[\s\S]*?<\/nav>/g, '').replace(/\s+/g, ' ').trim();
+  return body.replace(/ google-side-rail-overlap="false"/g, '').replace(/<!-- \/?guide-ad -->/g, '').replace(/<section class="pb-tool-ad"[\s\S]*?<\/section>/g, '')
+    .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<nav[\s\S]*?<\/nav>/g, '').replace(/\s+/g, ' ').trim();
 }
 const hashOf = s => crypto.createHash('sha256').update(attr(s, /<title>([^<]*)<\/title>/) + '\n' + attr(s, /<meta name="description" content="([^"]*)"/) + '\n' + content(s)).digest('hex').slice(0, 16);
 

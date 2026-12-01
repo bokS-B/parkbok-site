@@ -1,12 +1,59 @@
-// Manual AdSense placement for selected Korean tools and help articles.
+// Manual AdSense placement: one unit below the help section of selected tool pages and HWP help articles.
 (function () {
   'use strict';
 
-  if (location.origin !== 'https://parkbok.com' || window.top !== window ||
-      !['/pdf/compress/ko/', '/pdf/merge/ko/', '/image/image-compress/ko/',
-        '/image/png-to-jpg/ko/', '/guide/hwp-to-pdf.html', '/guide/hwp-vs-hwpx.html',
-        '/guide/hwp-wont-open.html', '/guide/open-hwp-on-mac.html',
-        '/guide/open-hwp-on-phone.html'].includes(location.pathname)) return;
+  // Ad pages are chosen by this one rule. tools/tool-ads.js requires this file, so the
+  // page generator and the browser cannot disagree about which paths carry the unit.
+  const languages = ['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr']; // English pages have no language segment.
+  // Closed lists: a tool page carries the unit only when its id is named here.
+  // A new tool gets no ad until it is added; removing an id takes the unit off that tool.
+  const sectionTools = {
+    pdf: ['compress', 'crop', 'extract-pages', 'jpg-to-pdf', 'merge', 'organize', 'page-numbers', 'pdf-to-jpg',
+      'remove-pages', 'rotate', 'scan', 'sign', 'split', 'watermark'],
+    image: ['blur', 'exif', 'favicon', 'heic-to-jpg', 'image-compress', 'image-crop', 'image-resize', 'image-rotate',
+      'image-watermark', 'jpg-to-png', 'jpg-to-webp', 'meme', 'passport-photo', 'png-to-jpg', 'product-image-size',
+      'signature-resize', 'stamp-background', 'svg-to-png', 'webp-to-jpg'],
+    color: ['picker', 'palette', 'converter']
+  };
+  // Page languages held back from ads, e.g. ['de', 'fr']; 'en' names the pages without a language segment.
+  const heldLanguages = [];
+  const guides = ['hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'open-hwp-on-mac', 'open-hwp-on-phone'];
+  const sharedSlot = '4454662935';
+  const ownSlots = { '/pdf/compress/ko/': '5292267734' };
+  // [ad label, footer control for reviewing the advertising choice]
+  const copy = {
+    en: ['Advertisements', 'Ad privacy settings'],
+    ko: ['광고', '광고 개인정보 설정'],
+    zh: ['广告', '广告隐私设置'],
+    ja: ['広告', '広告のプライバシー設定'],
+    es: ['Publicidad', 'Ajustes de privacidad de anuncios'],
+    pt: ['Publicidade', 'Configurações de privacidade de anúncios'],
+    de: ['Anzeige', 'Datenschutzeinstellungen für Werbung'],
+    fr: ['Publicité', 'Réglages de confidentialité des publicités']
+  };
+
+  // Returns { lang, slot } for an ad page, or null. Hubs (/pdf/, /pdf/ko/), /hwp/, /text/,
+  // /color/hex/, the home pages and every path outside the rule return null.
+  function placement(pathname) {
+    const guide = /^\/guide\/([a-z0-9-]+)\.html$/.exec(pathname);
+    if (guide) {
+      return guides.includes(guide[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathname] || sharedSlot } : null;
+    }
+    const page = /^\/(pdf|image|color)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:([a-z]{2})\/)?$/.exec(String(pathname));
+    if (!page) return null;
+    const section = page[1], tool = page[2], lang = page[3] || 'en';
+    if (page[3] && !languages.includes(lang)) return null;
+    if (!sectionTools[section].includes(tool) || heldLanguages.includes(lang)) return null;
+    return { lang, slot: ownSlots[pathname] || sharedSlot };
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { placement, copy };
+    return;
+  }
+
+  const page = placement(location.pathname);
+  if (location.origin !== 'https://parkbok.com' || window.top !== window || !page) return;
 
   const client = 'ca-pub-1415309581345613';
   const loaderId = 'pb-tool-ads-loader';
@@ -102,7 +149,7 @@
     control.type = 'button';
     control.className = 'pb-statistics-settings';
     control.id = controlId;
-    control.textContent = '광고 개인정보 설정';
+    control.textContent = copy[page.lang][1];
     control.hidden = true;
     control.style.display = 'none';
     control.addEventListener('click', function () {

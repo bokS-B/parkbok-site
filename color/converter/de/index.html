@@ -363,7 +363,34 @@ button.c-preview{cursor:pointer}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .swatches a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}
 .swatches a:hover{border-color:var(--ink)}
-.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}</style>
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
+.pb-tool-ad {
+  margin: 3rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Farbumrechner","url":"https://parkbok.com/color/converter/de/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Farben kostenlos online zwischen HEX, RGB, HSL, HSV und CMYK umrechnen. Wert einfügen oder Farbe wählen, jedes Format mit einem Klick kopieren und Aufhellungen, Abdunklungen, Harmonien und Textkontrast sehen. Läuft im Browser."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://parkbok.com/"},{"@type":"ListItem","position":2,"name":"Farb-Werkzeuge","item":"https://parkbok.com/color/de/"},{"@type":"ListItem","position":3,"name":"Farbumrechner","item":"https://parkbok.com/color/converter/de/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche Formate kann ich einfügen?","acceptedAnswer":{"@type":"Answer","text":"HEX (#f53, #ff5733), rgb() und rgba(), hsl() und hsla(), hsv(), cmyk(), bloße Zahlen wie 255, 87, 51 und die 148 CSS-Farbnamen wie tomato."}},{"@type":"Question","name":"Wie teile ich eine Farbe?","acceptedAnswer":{"@type":"Answer","text":"Die Seitenadresse endet mit der Farbe, zum Beispiel #ff5733. Adresse kopieren – bei jedem öffnet sich dieselbe Farbe."}}]}]</script>
 </head>
 <body class="page-color">
@@ -381,7 +408,7 @@ button.c-preview{cursor:pointer}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-<main class="wrap">
+<main class="wrap" google-side-rail-overlap="false">
   <nav class="crumbs" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li><li><a href="/color/de/">Farb-Werkzeuge</a></li><li aria-current="page">Farbumrechner</li></ol></nav>
   <div class="tool-head"><h1>Farbumrechner</h1><p class="lead">Beliebige Farbe einfügen, HEX, RGB, HSL, HSV und CMYK erhalten</p></div>
   <section class="tool" id="app"></section>
@@ -389,9 +416,13 @@ button.c-preview{cursor:pointer}
   <nav class="chips next" aria-label="Weitere Werkzeuge"><a class="chip" href="/color/picker/de/">Farbe aus Bild auslesen</a><a class="chip" href="/color/palette/de/">Farbpaletten-Generator</a><a class="chip" href="/color/contrast/de/">Kontrast-Checker</a><a class="chip" href="/color/gradient/de/">Verlauf-Generator</a></nav>
   <details class="about">
     <summary>So funktioniert es</summary>
-    <p>Alles wird in deinem Browser berechnet. Nichts wird an einen Server gesendet.</p>
+    <p>Farben werden in deinem Browser berechnet, und deine Bilder werden nie auf einen Server hochgeladen.</p>
     <dl class="faq"><dt>Welche Formate kann ich einfügen?</dt><dd>HEX (#f53, #ff5733), rgb() und rgba(), hsl() und hsla(), hsv(), cmyk(), bloße Zahlen wie 255, 87, 51 und die 148 CSS-Farbnamen wie tomato.</dd><dt>Wie teile ich eine Farbe?</dt><dd>Die Seitenadresse endet mit der Farbe, zum Beispiel #ff5733. Adresse kopieren – bei jedem öffnet sich dieselbe Farbe.</dd></dl>
   </details>
+  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/color/converter/de/" hidden aria-label="Anzeige">
+    <p class="pb-tool-ad__label">Anzeige</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">
@@ -413,9 +444,10 @@ Von PARKBOK Studio.</p>
 
 </div></footer>
 <!-- /shell:footer -->
-<script>window.COLOR_STRINGS={"name":"Deutsch","dir":"ltr","language":"Sprache","hex":"HEX","rgb":"RGB","hsl":"HSL","hsv":"HSV","cmyk":"CMYK","copy":"Kopieren","copied":"Kopiert","preview":"Vorschau","cssName":"Name","nearest":"Nächster Name","exactName":"CSS-Name","contrast":"Textkontrast","whiteText":"Weißer Text","blackText":"Schwarzer Text","sample":"Beispieltext","pass":"Bestanden","fail":"Zu gering","large":"Nur großer Text","tints":"Heller","shades":"Dunkler","harmony":"Harmonien","complementary":"Komplementär","analogous":"Analog","triadic":"Triade","tetradic":"Tetrade","randomize":"Zufall","pick":"Wählen","placeholder":"#ff5733 · rgb(255, 87, 51) · tomato","invalid":"Keine Farbe. Versuche #ff5733, rgb(…) oder einen Namen wie tomato.","aboutTitle":"So funktioniert es","aboutLine":"Alles wird in deinem Browser berechnet. Nichts wird an einen Server gesendet.","nextTools":"Weitere Werkzeuge"};window.COLOR_TOOL={"id":"converter","lang":"de","langUrls":{"en":"/color/converter/","ko":"/color/converter/ko/","zh":"/color/converter/zh/","ja":"/color/converter/ja/","es":"/color/converter/es/","pt":"/color/converter/pt/","de":"/color/converter/de/","fr":"/color/converter/fr/"},"next":[{"id":"picker","url":"/color/picker/de/","h1":"Farbe aus Bild auslesen"},{"id":"palette","url":"/color/palette/de/","h1":"Farbpaletten-Generator"},{"id":"contrast","url":"/color/contrast/de/","h1":"Kontrast-Checker"},{"id":"gradient","url":"/color/gradient/de/","h1":"Verlauf-Generator"}],"strings":{"title":"Farbumrechner – HEX in RGB, HSL, HSV, CMYK online kostenlos","h1":"Farbumrechner","line":"Beliebige Farbe einfügen, HEX, RGB, HSL, HSV und CMYK erhalten","description":"Farben kostenlos online zwischen HEX, RGB, HSL, HSV und CMYK umrechnen. Wert einfügen oder Farbe wählen, jedes Format mit einem Klick kopieren und Aufhellungen, Abdunklungen, Harmonien und Textkontrast sehen. Läuft im Browser.","faq":[["Welche Formate kann ich einfügen?","HEX (#f53, #ff5733), rgb() und rgba(), hsl() und hsla(), hsv(), cmyk(), bloße Zahlen wie 255, 87, 51 und die 148 CSS-Farbnamen wie tomato."],["Wie teile ich eine Farbe?","Die Seitenadresse endet mit der Farbe, zum Beispiel #ff5733. Adresse kopieren – bei jedem öffnet sich dieselbe Farbe."]]}};</script>
+<script>window.COLOR_STRINGS={"name":"Deutsch","dir":"ltr","language":"Sprache","hex":"HEX","rgb":"RGB","hsl":"HSL","hsv":"HSV","cmyk":"CMYK","copy":"Kopieren","copied":"Kopiert","preview":"Vorschau","cssName":"Name","nearest":"Nächster Name","exactName":"CSS-Name","contrast":"Textkontrast","whiteText":"Weißer Text","blackText":"Schwarzer Text","sample":"Beispieltext","pass":"Bestanden","fail":"Zu gering","large":"Nur großer Text","tints":"Heller","shades":"Dunkler","harmony":"Harmonien","complementary":"Komplementär","analogous":"Analog","triadic":"Triade","tetradic":"Tetrade","randomize":"Zufall","pick":"Wählen","placeholder":"#ff5733 · rgb(255, 87, 51) · tomato","invalid":"Keine Farbe. Versuche #ff5733, rgb(…) oder einen Namen wie tomato.","aboutTitle":"So funktioniert es","aboutLine":"Farben werden in deinem Browser berechnet, und deine Bilder werden nie auf einen Server hochgeladen.","nextTools":"Weitere Werkzeuge"};window.COLOR_TOOL={"id":"converter","lang":"de","langUrls":{"en":"/color/converter/","ko":"/color/converter/ko/","zh":"/color/converter/zh/","ja":"/color/converter/ja/","es":"/color/converter/es/","pt":"/color/converter/pt/","de":"/color/converter/de/","fr":"/color/converter/fr/"},"next":[{"id":"picker","url":"/color/picker/de/","h1":"Farbe aus Bild auslesen"},{"id":"palette","url":"/color/palette/de/","h1":"Farbpaletten-Generator"},{"id":"contrast","url":"/color/contrast/de/","h1":"Kontrast-Checker"},{"id":"gradient","url":"/color/gradient/de/","h1":"Verlauf-Generator"}],"strings":{"title":"Farbumrechner – HEX in RGB, HSL, HSV, CMYK online kostenlos","h1":"Farbumrechner","line":"Beliebige Farbe einfügen, HEX, RGB, HSL, HSV und CMYK erhalten","description":"Farben kostenlos online zwischen HEX, RGB, HSL, HSV und CMYK umrechnen. Wert einfügen oder Farbe wählen, jedes Format mit einem Klick kopieren und Aufhellungen, Abdunklungen, Harmonien und Textkontrast sehen. Läuft im Browser.","faq":[["Welche Formate kann ich einfügen?","HEX (#f53, #ff5733), rgb() und rgba(), hsl() und hsla(), hsv(), cmyk(), bloße Zahlen wie 255, 87, 51 und die 148 CSS-Farbnamen wie tomato."],["Wie teile ich eine Farbe?","Die Seitenadresse endet mit der Farbe, zum Beispiel #ff5733. Adresse kopieren – bei jedem öffnet sich dieselbe Farbe."]]}};</script>
 <script src="/color/color.js" defer></script>
 <script src="/color/color-ui.js" defer></script>
 <script src="/color/tools/converter.js" defer></script>
+<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
 </body>
 </html>
