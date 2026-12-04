@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>구글 포토 테이크아웃 JSON 촬영일 검사 | 박복</title>
-<meta name="description" content="구글 포토 테이크아웃 ZIP을 함께 넣고 JSON 촬영일 누락, 업로드 날짜만 있는 파일, 서로 다른 촬영일이 붙은 파일을 확인하세요.">
+<title>구글 포토 테이크아웃 촬영일 확인·복구 | 박복</title>
+<meta name="description" content="구글 포토 테이크아웃 ZIP의 JSON·JPEG EXIF 촬영일을 대조하고, 날짜가 없는 JPEG는 브라우저에서 사본으로 복구하세요.">
 <link rel="canonical" href="https://parkbok.com/text/takeout-date-check.html">
-<meta property="og:title" content="구글 포토 테이크아웃 촬영일 검사">
-<meta property="og:description" content="사진 백업을 복구하기 전에 ZIP 속 JSON의 촬영일과 누락을 확인하세요.">
+<meta property="og:title" content="구글 포토 테이크아웃 촬영일 확인·복구">
+<meta property="og:description" content="ZIP의 JSON과 JPEG EXIF 날짜를 대조하고, 날짜가 없는 JPEG만 사본으로 복구하세요.">
 <meta property="og:url" content="https://parkbok.com/text/takeout-date-check.html">
 <style>#takeout-download[hidden]{display:none}</style>
 <script src="/assets/vendor/jszip.min.js" defer></script>
@@ -300,19 +300,22 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap dispatch">
-<h1>구글 포토 테이크아웃 촬영일 검사</h1>
-<p class="lead">복구하기 전에 어떤 사진의 JSON에 촬영일이 빠졌거나 겹치는지 확인하세요.</p>
+<h1>구글 포토 테이크아웃 촬영일 확인·복구</h1>
+<p class="lead">JSON 촬영일과 JPEG 안의 날짜를 비교하고, 촬영일이 빠진 JPEG는 사본으로 복구하세요.</p>
 <section class="dispatch-panel" aria-label="테이크아웃 검사">
 <label for="takeout-files">테이크아웃 ZIP 선택</label>
 <input id="takeout-files" type="file" multiple accept=".zip">
 <p>분할 ZIP은 한 번에 선택하세요. 최대 10개, 총 250MB · 기기 안에서만 처리</p>
+<div class="dispatch-timezone"><label for="takeout-timezone">복구 시간대</label><select id="takeout-timezone"><option value="+09:00">한국 시간 (UTC+09:00)</option><option value="+00:00">UTC (00:00)</option></select></div>
+<p>원본 ZIP과 사진은 바뀌지 않아요. 날짜가 없는 JPEG만 선택한 시간대로 사본을 저장할 수 있어요.</p>
 <strong id="takeout-status" role="status">검사할 ZIP을 선택하세요.</strong>
 <p id="takeout-summary"></p>
 <ul id="takeout-issues"></ul>
+<ul id="takeout-repairable" class="takeout-repair-list" aria-label="촬영일 복구 가능한 JPEG"></ul>
 <button id="takeout-download" class="btn" type="button" hidden>전체 검사 결과 CSV</button>
 </section>
 <details><summary>어떤 날짜를 검사하나요?</summary>
-<p>ZIP의 같은 폴더에 있는 사진·영상과 테이크아웃 JSON을 대조합니다. JSON의 촬영일을 한국 시간으로 표시하고 업로드 날짜는 따로 알려줍니다. 사진 내부 EXIF와 파일 수정일은 검사 범위 밖입니다.</p>
+<p>ZIP 속 파일과 JSON을 같은 폴더 기준으로 대조합니다. Google 포토 JSON 촬영일과 JPEG의 EXIF 촬영일을 나란히 확인해요. JSON 날짜가 없다고 사진 자체의 촬영일도 없는 것은 아니므로, JPEG EXIF가 남아 있으면 따로 표시합니다. 날짜가 비어 있는 JPEG만 JSON 날짜를 EXIF에 기록한 새 사본을 받을 수 있어요. 사본에는 선택한 시간대가 함께 기록되고, 원본은 바뀌지 않습니다. 사진 내용은 서버로 전송하지 않아요. PNG·HEIC·동영상의 EXIF 날짜 복구는 지원하지 않습니다.</p>
 </details>
 </main>
 <!-- shell:footer -->

@@ -1320,10 +1320,10 @@
     "url": "/text/takeout-date-check.html",
     "icon": "exif",
     "name": {
-      "ko": "구글 포토 테이크아웃 촬영일 검사"
+      "ko": "구글 포토 테이크아웃 촬영일 확인·복구"
     },
     "line": {
-      "ko": "사진 ZIP의 JSON 촬영일 누락과 충돌 찾기"
+      "ko": "JSON·JPEG 날짜 비교, 촬영일 없는 JPEG 복구"
     },
     "langs": [
       "ko"
