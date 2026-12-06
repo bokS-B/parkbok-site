@@ -128,6 +128,8 @@ function clean(src){
     .replace(/<!-- head:common -->[\s\S]*?<!-- \/head:common -->\n?/g, '')
     .replace(/<!-- head:ga -->[\s\S]*?<!-- \/head:ga -->\n?/g, '')
     .replace(/<!-- shell:head-common -->[\s\S]*?<!-- \/shell:head-common -->\n?/g, '')
+    .replace(/<!-- page-ad-top -->[\s\S]*?<!-- \/page-ad-top -->(?:\r?\n)?/g, '')
+    .replace(/<!-- page-ad-mid -->[\s\S]*?<!-- \/page-ad-mid -->(?:\r?\n)?/g, '')
     .replace(/<!-- guide-ad -->[\s\S]*?<!-- \/guide-ad -->(?:\r?\n)?/g, '')
     .replace(/ google-side-rail-overlap="false"/g, '')
     .replace(/<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>\n?/g, '')
@@ -182,8 +184,20 @@ for (const p of pages) {
     s = s.replace(/<\/head>/, () => '<style id="page-css">\n' + ads.css.trim() + '\n</style>\n</head>');
   }
   if (ads.adAfterHelp) {
-    s = s.replace(/<main\b([^>]*)>/, (m, attrs) => attrs.includes('google-side-rail-overlap') ? m : '<main' + attrs + ads.railProtection + '>')
-      .replace(/<div class="ad"><\/div>\r?\n?/, '')
+    s = s.replace(/<main\b([^>]*)>/, (m, attrs) => {
+      const open = attrs.includes('google-side-rail-overlap') ? m : '<main' + attrs + ads.railProtection + '>';
+      return open + '\n<!-- page-ad-top -->' + ads.adTop + '\n<!-- /page-ad-top -->';
+    });
+    if (rel.startsWith('guide/')) {
+      s = s.replace(/<article\b[\s\S]*?<\/article>/, (art) => {
+        let h2Count = 0;
+        return art.replace(/<h2\b/g, (m) => ++h2Count === 2 ? '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m : m);
+      });
+    } else {
+      s = s.replace(/<main\b[\s\S]*?<\/main>/, (mn) =>
+        mn.replace(/<details\b/, (m) => '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m));
+    }
+    s = s.replace(/<div class="ad"><\/div>\r?\n?/, '')
       .replace('</main>', () =>
         '<!-- guide-ad -->' + ads.adAfterHelp + ads.pageScript + '\n<!-- /guide-ad -->\n</main>');
   }

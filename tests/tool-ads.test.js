@@ -35,20 +35,21 @@ function setup({ url = page, internal = null, storageBlocked = false, adSlot = s
   const body = element();
   const footer = element();
   const unit = { dataset: { adClient: client, adSlot } };
-  const section = {
-    id: 'pb-tool-ad',
+  const sections = Array.from({ length: sectionCount }, (_, idx) => ({
+    id: idx === sectionCount - 1 ? 'pb-tool-ad' : 'pb-tool-ad-' + idx,
     hidden: true,
     dataset: { pagePath },
     style: { cssText: 'margin-block: 2.5rem;' },
     querySelectorAll(selector) { return selector === 'ins.adsbygoogle' ? Array(unitCount).fill(unit) : []; }
-  };
+  }));
+  const section = sections[sections.length - 1] || null;
   const document = {
     head,
     body,
     createElement: element,
-    getElementById(id) { return [section, ...head.children, ...footer.children].find(node => node.id === id); },
+    getElementById(id) { return [...sections, ...head.children, ...footer.children].find(node => node.id === id); },
     querySelector(selector) { return selector === '.foot-links' ? footer : null; },
-    querySelectorAll(selector) { return selector === '#pb-tool-ad' ? Array(sectionCount).fill(section) : []; }
+    querySelectorAll(selector) { return selector === 'section.pb-tool-ad' || selector === '#pb-tool-ad' ? sections : []; }
   };
   const localStorage = {
     getItem(key) {
@@ -92,7 +93,7 @@ function setup({ url = page, internal = null, storageBlocked = false, adSlot = s
     for (const entry of [...window.googlefc.callbackQueue]) entry[key]?.();
   }
   return {
-    context, window, section, scripts: head.children, loader: head.children[0], footer, queuedPauses, body,
+    context, window, section, sections, scripts: head.children, loader: head.children[0], footer, queuedPauses, body,
     runTimers() { for (const callback of timers.splice(0)) callback(); },
     signal, setConsent(next) { values = next; },
     reportTcf(...args) { reportTcf(...args); },
@@ -101,9 +102,9 @@ function setup({ url = page, internal = null, storageBlocked = false, adSlot = s
 }
 
 function assertPaused(app) {
-  assert.ok(app.section.hidden || app.section.style.visibility === 'hidden');
+  for (const s of app.sections) assert.ok(s.hidden || s.style.visibility === 'hidden');
   assert.equal(app.window.adsbygoogle.pauseAdRequests, 1);
-  assert.deepEqual(app.queuedPauses, [1]);
+  assert.deepEqual(app.queuedPauses, Array(app.sections.length).fill(1));
 }
 
 test('uses the official loader only for the exact production page and ad unit', () => {
@@ -195,7 +196,7 @@ test('the page rule selects PDF and image tools, three colour tools, guides, sel
   }
 });
 
-test('generated pages carry exactly one unit below the content only where the rule allows it', () => {
+test('generated pages carry three OP.GG-style units only where the rule allows it', () => {
   const counts = {};
   const tools = { pdf: new Set(), image: new Set(), color: new Set(), guide: new Set(), seller: new Set(), text: new Set() };
   let other = 0;
@@ -205,37 +206,44 @@ test('generated pages carry exactly one unit below the content only where the ru
     const units = markup.match(/data-ad-slot=/g)?.length || 0;
     if (!page) {
       assert.equal(units, 0, route);
-      assert.doesNotMatch(markup, /\/assets\/tool-ads\.js|class="pb-tool-ad"|adsbygoogle|google-side-rail-overlap/, route);
+      assert.doesNotMatch(markup, /\/assets\/tool-ads\.js|class="pb-tool-ad|adsbygoogle|google-side-rail-overlap/, route);
       other++;
       continue;
     }
     const [, section, name] = route.match(/^\/(pdf|image|color|guide|seller|text)\/([a-z0-9-]+)/);
     tools[section].add(name);
     counts[section + ':' + page.lang] = (counts[section + ':' + page.lang] || 0) + 1;
-    assert.equal(units, 1, route);
-    assert.equal(markup.match(/class="pb-tool-ad"/g).length, 1, route);
-    assert.equal(markup.match(/<ins class="adsbygoogle"/g).length, 1, route);
+    assert.equal(units, 3, route);
+    assert.equal(markup.match(/class="pb-tool-ad\b/g).length, 3, route);
+    assert.equal(markup.match(/<ins class="adsbygoogle"/g).length, 3, route);
     assert.equal(markup.match(/\/assets\/tool-ads\.js/g).length, 1, route);
-    assert.ok(markup.includes('data-ad-slot="' + page.slot + '"'), route);
-    assert.ok(markup.includes('<section class="pb-tool-ad" id="pb-tool-ad" data-page-path="' + route + '" hidden aria-label="' +
-      adLabels[page.lang] + '">\n    <p class="pb-tool-ad__label">' + adLabels[page.lang] + '</p>'), route);
+    assert.equal(markup.match(new RegExp('data-ad-slot="' + page.slot + '"', 'g')).length, 3, route);
+    for (const [pos, id] of [['top', 'pb-tool-ad-top'], ['mid', 'pb-tool-ad-mid'], ['bottom', 'pb-tool-ad']]) {
+      assert.ok(markup.includes('<section class="pb-tool-ad pb-tool-ad--' + pos + '" id="' + id + '" data-page-path="' + route +
+        '" data-ad-pos="' + pos + '" hidden aria-label="' + adLabels[page.lang] + '">\n    <p class="pb-tool-ad__label">' + adLabels[page.lang] + '</p>'), route + ' ' + pos);
+    }
     assert.ok(markup.includes('<html lang="' + (page.lang === 'zh' ? 'zh-Hans' : page.lang) + '"'), route);
-    assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">/, route);
+    assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*(?:<!-- page-ad-top -->\s*)?<section class="pb-tool-ad pb-tool-ad--top"/, route);
     assert.match(markup, /<script src="\/assets\/tool-ads\.js\?v=[\da-f]{10}" defer>/, route);
-    // The unit is the last block of <main>: after the help section, never between the tool's own controls.
+    // Mid unit stays outside input/options/output controls, and bottom unit is last inside <main>.
+    assert.doesNotMatch(markup, /<div class="ad"><\/div>/, route);
     if (section === 'guide') {
-      assert.match(markup, /<\/article>[\s\S]*?<!-- guide-ad -->\s*<section class="pb-tool-ad"/, route);
-      assert.doesNotMatch(markup, /<div class="ad"><\/div>/, route);
+      assert.match(markup, /<h1[\s\S]*?<h2[\s\S]*?<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"[\s\S]*?<h2/, route);
+      assert.match(markup, /<\/article>[\s\S]*?<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
     } else if (section === 'seller' || section === 'text') {
-      assert.match(markup, /<\/details>\s*<!-- guide-ad -->\s*<section class="pb-tool-ad"/, route);
-      assert.doesNotMatch(markup, /<div class="ad"><\/div>/, route);
+      assert.match(markup, /<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"[\s\S]*?<details\b/, route);
+      assert.match(markup, /<\/details>\s*<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
     } else if (name === 'palette') {
-      // The palette studio has no help section; its unit follows the related-tool links.
-      assert.match(markup, /<nav class="chips next"[^>]*>.*<\/nav>\s*<section class="pb-tool-ad"/, route);
-    } else assert.match(markup, /<\/details>\s*<section class="pb-tool-ad"/, route);
-    assert.match(markup, /<section class="pb-tool-ad"[^>]*>\s*<p[^>]*>[^<]*<\/p>\s*<ins[^>]*><\/ins>\s*<\/section>\s*(?:<script[^>]*><\/script>\s*<!-- \/guide-ad -->\s*)?<\/main>/, route);
-    // The browser script makes the same decision as the generator and starts paused.
-    assertPaused(setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot: page.slot }));
+      // The palette studio has no help section; its bottom unit follows the related-tool links.
+      assert.match(markup, /id="pb-tool-ad-mid"[\s\S]*?<nav class="chips next"/, route);
+      assert.match(markup, /<nav class="chips next"[^>]*>.*<\/nav>\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
+    } else {
+      assert.match(markup, /id="pb-tool-ad-mid"[\s\S]*?<nav class="chips next"/, route);
+      assert.match(markup, /<\/details>\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
+    }
+    assert.match(markup, /<section class="pb-tool-ad pb-tool-ad--bottom"[^>]*>\s*<p[^>]*>[^<]*<\/p>\s*<ins[^>]*><\/ins>\s*<\/section>\s*(?:<script[^>]*><\/script>\s*<!-- \/guide-ad -->\s*)?<\/main>/, route);
+    // The browser script makes the same decision as the generator and starts all 3 slots paused.
+    assertPaused(setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot: page.slot, sectionCount: 3 }));
   }
 
   // These lists repeat the closed lists in assets/tool-ads.js on purpose. Putting a unit on a tool, or taking it off,
@@ -319,7 +327,7 @@ test('eligible foreign-language pages still refuse other hosts, frames and inter
       { url: 'https://parkbok.pages.dev' + route }, { url: 'http://localhost:8881' + route },
       { url: 'http://127.0.0.1:8881' + route }, { url, embedded: true }, { url: url + '?pb_internal=1' },
       { url, internal: '1' }, { url, storageBlocked: true }, { url: url + '?fc=alwaysshow&fctype=gdpr' },
-      { url, pagePath: '/pdf/compress/ko/' }, { url, sectionCount: 2 }, { url, unitCount: 0 }
+      { url, pagePath: '/pdf/compress/ko/' }, { url, sectionCount: 4 }, { url, unitCount: 0 }
     ]) {
       const app = setup({ ...page, ...blocked });
       assert.equal(app.scripts.length, 0, route + ' ' + JSON.stringify(blocked));
@@ -500,12 +508,23 @@ test('stops an existing request state on consent denial or CMP reopening', () =>
 });
 
 
-test('only matching approved paths, a top-level window and exactly one valid unit can load', () => {
+test('only matching approved paths, a top-level window and 1 to 3 valid units can load', () => {
   const imageUrl = 'https://parkbok.com/image/image-compress/ko/';
   assert.equal(setup({ url:imageUrl, pagePath:'/image/image-compress/ko/', adSlot:'1234567890' }).scripts.length, 1);
+  const three = setup({ url:imageUrl, pagePath:'/image/image-compress/ko/', adSlot:'1234567890', sectionCount: 3 });
+  assert.equal(three.scripts.length, 1);
+  assert.equal(three.window.adsbygoogle.length, 3);
+  assertPaused(three);
+  three.signal('CONSENT_API_READY');
+  three.reportTcf({ gdprApplies: false, eventStatus: 'tcloaded' }, true);
+  three.setConsent(consent(3, 3, 3));
+  three.loader.fire('load');
+  three.signal('CONSENT_MODE_DATA_READY');
+  assert.equal(three.window.adsbygoogle.pauseAdRequests, 0);
+  for (const s of three.sections) assert.equal(s.hidden, false);
   for (const cfg of [
     {url:imageUrl}, {url:'https://parkbok.com/other/', pagePath:'/other/'},
-    {pagePath:'/image/image-compress/ko/'}, {embedded:true}, {sectionCount:0}, {sectionCount:2},
+    {pagePath:'/image/image-compress/ko/'}, {embedded:true}, {sectionCount:0}, {sectionCount:4},
     {unitCount:0}, {unitCount:2}, {adSlot:'123456789'}, {adSlot:'12345678901'}, {adSlot:'123456789x'}
   ]) assert.equal(setup(cfg).scripts.length, 0, JSON.stringify(cfg));
 });

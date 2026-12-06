@@ -12,68 +12,68 @@
   "lastmod": "2026-12-01"
  },
  "/color/contrast/": {
-  "hash": "45a11c97a8280600",
-  "lastmod": "2026-12-01"
+  "hash": "e829b3dfc13e4727",
+  "lastmod": "2026-12-06"
  },
  "/color/contrast/de/": {
-  "hash": "957f422f05a78e55",
-  "lastmod": "2026-12-01"
+  "hash": "bccc8210e4d5a6ea",
+  "lastmod": "2026-12-06"
  },
  "/color/contrast/es/": {
-  "hash": "d164ca53faba1870",
-  "lastmod": "2026-12-01"
+  "hash": "e42617b137aa8774",
+  "lastmod": "2026-12-06"
  },
  "/color/contrast/fr/": {
-  "hash": "a8f772433f809172",
-  "lastmod": "2026-12-01"
+  "hash": "c1ba4028088d4340",
+  "lastmod": "2026-12-06"
  },
  "/color/contrast/ja/": {
-  "hash": "9f04ae25fb9b38f0",
-  "lastmod": "2026-12-01"
+  "hash": "99381bd41fb9c428",
+  "lastmod": "2026-12-06"
  },
  "/color/contrast/ko/": {
-  "hash": "b5287807dc270cf3",
-  "lastmod": "2026-12-01"
+  "hash": "ed4351eac0184be2",
+  "lastmod": "2026-12-06"
  },
  "/color/contrast/pt/": {
-  "hash": "4907bb72b451f34c",
-  "lastmod": "2026-12-01"
+  "hash": "887b7608b41c3515",
+  "lastmod": "2026-12-06"
  },
  "/color/contrast/zh/": {
-  "hash": "ac54aab57fa7b3e2",
-  "lastmod": "2026-12-01"
+  "hash": "c65d150fa014d281",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/": {
-  "hash": "ef3b09d2fae4dbca",
-  "lastmod": "2026-12-01"
+  "hash": "d87132b35d3cb861",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/de/": {
-  "hash": "576216966b6dc140",
-  "lastmod": "2026-12-01"
+  "hash": "e1ac53ff4e390d4d",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/es/": {
-  "hash": "ea638cfd49c03ade",
-  "lastmod": "2026-12-01"
+  "hash": "c5fd17dde6deab42",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/fr/": {
-  "hash": "9efb6ba2004f00be",
-  "lastmod": "2026-12-01"
+  "hash": "42847daca6b7ff7f",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/ja/": {
-  "hash": "2f811d959c874da0",
-  "lastmod": "2026-12-01"
+  "hash": "4ef2fe9d260fefef",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/ko/": {
-  "hash": "769237d42bac94d8",
-  "lastmod": "2026-12-01"
+  "hash": "84cceb763b5942b4",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/pt/": {
-  "hash": "0be9b3b885d62fb0",
-  "lastmod": "2026-12-01"
+  "hash": "63cdc7ce84952af0",
+  "lastmod": "2026-12-06"
  },
  "/color/converter/zh/": {
-  "hash": "a86b35b13004c4dc",
-  "lastmod": "2026-12-01"
+  "hash": "87898cec6f0fd8d5",
+  "lastmod": "2026-12-06"
  },
  "/color/de/": {
   "hash": "d2007added58bd8d",
@@ -88,36 +88,36 @@
   "lastmod": "2026-12-01"
  },
  "/color/gradient/": {
-  "hash": "f636f6d06b362b73",
-  "lastmod": "2026-12-01"
+  "hash": "739f6ef7bbab9ce1",
+  "lastmod": "2026-12-06"
  },
  "/color/gradient/de/": {
-  "hash": "40e96c1b362b3d35",
-  "lastmod": "2026-12-01"
+  "hash": "df0e471a2d6485b6",
+  "lastmod": "2026-12-06"
  },
  "/color/gradient/es/": {
-  "hash": "c1a1620013593959",
-  "lastmod": "2026-12-01"
+  "hash": "83e5dbae550aeac3",
+  "lastmod": "2026-12-06"
  },
  "/color/gradient/fr/": {
-  "hash": "1d5c1c32302676a7",
-  "lastmod": "2026-12-01"
+  "hash": "cf46b9b62598d4b4",
+  "lastmod": "2026-12-06"
  },
  "/color/gradient/ja/": {
-  "hash": "06e667abc607bcb1",
-  "lastmod": "2026-12-01"
+  "hash": "7e8ce941a0f48a98",
+  "lastmod": "2026-12-06"
  },
  "/color/gradient/ko/": {
-  "hash": "abd38f4fa29a1753",
-  "lastmod": "2026-12-01"
+  "hash": "bed2994bb314853a",
+  "lastmod": "2026-12-06"
  },
  "/color/gradient/pt/": {
-  "hash": "aeefdbef102fdc28",
-  "lastmod": "2026-12-01"
+  "hash": "1c1432e9e7352a8c",
+  "lastmod": "2026-12-06"
  },
  "/color/gradient/zh/": {
-  "hash": "115ed5c0b654c10a",
-  "lastmod": "2026-12-01"
+  "hash": "b81af3e995768fce",
+  "lastmod": "2026-12-06"
  },
  "/color/hex/000000/": {
   "hash": "d90473fcf13163fa",
@@ -832,68 +832,68 @@
   "lastmod": "2026-12-01"
  },
  "/color/palette/": {
-  "hash": "b56f974af744c499",
-  "lastmod": "2026-11-05"
+  "hash": "b98c27e912052fe5",
+  "lastmod": "2026-12-06"
  },
  "/color/palette/de/": {
-  "hash": "dc89fd3223fed0c7",
-  "lastmod": "2026-11-03"
+  "hash": "ce14b2d733632fac",
+  "lastmod": "2026-12-06"
  },
  "/color/palette/es/": {
-  "hash": "ce5b03b10b3cece4",
-  "lastmod": "2026-11-03"
+  "hash": "d49afb097c5aae24",
+  "lastmod": "2026-12-06"
  },
  "/color/palette/fr/": {
-  "hash": "d0aba8e8e844bb9e",
-  "lastmod": "2026-11-03"
+  "hash": "9d045622486a8166",
+  "lastmod": "2026-12-06"
  },
  "/color/palette/ja/": {
-  "hash": "8a85f15a32c505ee",
-  "lastmod": "2026-11-03"
+  "hash": "9d4c182754767f6a",
+  "lastmod": "2026-12-06"
  },
  "/color/palette/ko/": {
-  "hash": "ac2128afe08d6bce",
-  "lastmod": "2026-11-05"
+  "hash": "cb82b82077a646bb",
+  "lastmod": "2026-12-06"
  },
  "/color/palette/pt/": {
-  "hash": "601a444f8fd909cf",
-  "lastmod": "2026-11-03"
+  "hash": "c1787d37f7be7517",
+  "lastmod": "2026-12-06"
  },
  "/color/palette/zh/": {
-  "hash": "9e8b3143284e2a1f",
-  "lastmod": "2026-11-03"
+  "hash": "85e749f4212afde1",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/": {
-  "hash": "28cdffb3632eb3a5",
-  "lastmod": "2026-12-01"
+  "hash": "3fef4483e213d954",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/de/": {
-  "hash": "fc378bd3cdecb2f1",
-  "lastmod": "2026-12-01"
+  "hash": "37ec072c36d3ef3b",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/es/": {
-  "hash": "2ec8e7a5a40e76cf",
-  "lastmod": "2026-12-01"
+  "hash": "9adc52609262264f",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/fr/": {
-  "hash": "50e9d460297a1311",
-  "lastmod": "2026-12-01"
+  "hash": "7e0e0e10051760e9",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/ja/": {
-  "hash": "7588da109f0009e6",
-  "lastmod": "2026-12-01"
+  "hash": "ee2f2fd42c112c7d",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/ko/": {
-  "hash": "a6afd76070ced54d",
-  "lastmod": "2026-12-01"
+  "hash": "e2c5d6961156ae8c",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/pt/": {
-  "hash": "4740e41d13746e4a",
-  "lastmod": "2026-12-01"
+  "hash": "2d4fe26f37830f4d",
+  "lastmod": "2026-12-06"
  },
  "/color/picker/zh/": {
-  "hash": "45b47606d1d4eb2e",
-  "lastmod": "2026-12-01"
+  "hash": "b47559de1d530635",
+  "lastmod": "2026-12-06"
  },
  "/color/pt/": {
   "hash": "bc3eb146c5cc5f07",
@@ -924,47 +924,47 @@
   "lastmod": "2026-12-06"
  },
  "/guide/hwp-to-pdf.html": {
-  "hash": "aff6234d761ba4ca",
-  "lastmod": "2026-11-09"
+  "hash": "c2d205f14458f0b6",
+  "lastmod": "2026-12-06"
  },
  "/guide/hwp-vs-hwpx.html": {
-  "hash": "176319cd03509d6f",
-  "lastmod": "2026-11-09"
+  "hash": "7bb5cecbe2831dbf",
+  "lastmod": "2026-12-06"
  },
  "/guide/hwp-wont-open.html": {
-  "hash": "093a9496db181f58",
-  "lastmod": "2026-11-09"
+  "hash": "61f3562ada46587e",
+  "lastmod": "2026-12-06"
  },
  "/guide/iphone-heic-to-jpg-batch.html": {
-  "hash": "96fd9c1fd7ad2c07",
+  "hash": "262baece017c974c",
   "lastmod": "2026-12-06"
  },
  "/guide/mask-id-card-personal-info.html": {
-  "hash": "7d2584ea7384a103",
+  "hash": "0816ad67cd484708",
   "lastmod": "2026-12-06"
  },
  "/guide/online-seller-margin-guide.html": {
-  "hash": "9f2ba78abbc75efb",
+  "hash": "0822d5d70f383e64",
   "lastmod": "2026-12-06"
  },
  "/guide/open-hwp-on-mac.html": {
-  "hash": "b69990f112f019de",
-  "lastmod": "2026-11-10"
+  "hash": "dc41a64824677b82",
+  "lastmod": "2026-12-06"
  },
  "/guide/open-hwp-on-phone.html": {
-  "hash": "c7747800fd1ad23d",
-  "lastmod": "2026-11-20"
+  "hash": "4c58c8f10367d9bd",
+  "lastmod": "2026-12-06"
  },
  "/guide/passport-id-photo-size-limit.html": {
-  "hash": "1e218f9ebafece10",
+  "hash": "0ec76e5ea08bd11b",
   "lastmod": "2026-12-06"
  },
  "/guide/pdf-copy-remove-line-breaks.html": {
-  "hash": "aaec604a495e5652",
+  "hash": "f9bc208524a6f52c",
   "lastmod": "2026-12-06"
  },
  "/guide/phone-photo-to-scan-pdf.html": {
-  "hash": "47a94c71868ecd1b",
+  "hash": "86b9d538535d2fb8",
   "lastmod": "2026-12-06"
  },
  "/guide/photo-signature-size-india.html": {
@@ -972,23 +972,23 @@
   "lastmod": "2026-11-06"
  },
  "/guide/reduce-attachment-file-size.html": {
-  "hash": "e9edc679168a8988",
+  "hash": "13ed943bd26121c8",
   "lastmod": "2026-12-06"
  },
  "/guide/smartstore-coupang-image-size.html": {
-  "hash": "22c8de47db18f9ca",
+  "hash": "19ce7ad8fe2646c8",
   "lastmod": "2026-12-06"
  },
  "/guide/smartstore-invoice-excel-errors.html": {
-  "hash": "2f5e8e94cc93fe8b",
+  "hash": "29649ddcf941950e",
   "lastmod": "2026-12-06"
  },
  "/guide/split-tall-detail-image.html": {
-  "hash": "cbde6f0d3e81d206",
+  "hash": "2fe9ab04f1e6c2ea",
   "lastmod": "2026-12-06"
  },
  "/guide/transparent-stamp-for-pdf.html": {
-  "hash": "b597e90392eb9907",
+  "hash": "dc58bd8202bd8908",
   "lastmod": "2026-12-06"
  },
  "/hwp/": {
@@ -1000,71 +1000,71 @@
   "lastmod": "2026-12-06"
  },
  "/image/blur/": {
-  "hash": "70e67b4fbfa8ed1c",
-  "lastmod": "2026-11-06"
+  "hash": "cd47558b00790205",
+  "lastmod": "2026-12-06"
  },
  "/image/blur/de/": {
-  "hash": "a14f9eb7df3ddd4a",
-  "lastmod": "2026-11-06"
+  "hash": "c089fd9f63c9688c",
+  "lastmod": "2026-12-06"
  },
  "/image/blur/es/": {
-  "hash": "08b12d21cc0ae028",
-  "lastmod": "2026-11-06"
+  "hash": "8c2a7e643bf0d486",
+  "lastmod": "2026-12-06"
  },
  "/image/blur/fr/": {
-  "hash": "02466f90f7aef59b",
-  "lastmod": "2026-11-06"
+  "hash": "e9a2e0bc54fc3cff",
+  "lastmod": "2026-12-06"
  },
  "/image/blur/ja/": {
-  "hash": "aa3f33603551245b",
-  "lastmod": "2026-11-06"
+  "hash": "81d0d19ab4f9d5f1",
+  "lastmod": "2026-12-06"
  },
  "/image/blur/ko/": {
-  "hash": "3e73547f7f845c0a",
-  "lastmod": "2026-11-06"
+  "hash": "5ca60b524bad2c47",
+  "lastmod": "2026-12-06"
  },
  "/image/blur/pt/": {
-  "hash": "c78a3e8d8e219429",
-  "lastmod": "2026-11-06"
+  "hash": "87535b04891de5b4",
+  "lastmod": "2026-12-06"
  },
  "/image/blur/zh/": {
-  "hash": "80aa8da3807d224c",
-  "lastmod": "2026-11-06"
+  "hash": "a16658e95417d2bb",
+  "lastmod": "2026-12-06"
  },
  "/image/de/": {
   "hash": "97a9138db640da40",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/": {
-  "hash": "c8ec8f32db6876ff",
+  "hash": "8cbf87d2596be116",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/de/": {
-  "hash": "fbeac911af84eb9e",
+  "hash": "8d9e175b3f8cf562",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/es/": {
-  "hash": "27c65dfdfdb761b5",
+  "hash": "ef6bf0ce5f44aa8c",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/fr/": {
-  "hash": "419f556b14551bdd",
+  "hash": "21615a3810ebb85e",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/ja/": {
-  "hash": "d1c46f3a722f9028",
+  "hash": "e7a830b4f728836f",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/ko/": {
-  "hash": "67671e01d1a07457",
+  "hash": "8561ce0e7d6f37bc",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/pt/": {
-  "hash": "1127b8943c04f13f",
+  "hash": "6fc6ef4d4bb16f94",
   "lastmod": "2026-12-06"
  },
  "/image/detail-image-split/zh/": {
-  "hash": "1f7549d8ceb99b92",
+  "hash": "2d3a88de15c76bef",
   "lastmod": "2026-12-06"
  },
  "/image/es/": {
@@ -1072,596 +1072,596 @@
   "lastmod": "2026-12-06"
  },
  "/image/exif/": {
-  "hash": "12b44410374a2180",
-  "lastmod": "2026-11-06"
+  "hash": "134e602874e5ae10",
+  "lastmod": "2026-12-06"
  },
  "/image/exif/de/": {
-  "hash": "b72390efe6b01215",
-  "lastmod": "2026-11-06"
+  "hash": "9473dccaeed857f7",
+  "lastmod": "2026-12-06"
  },
  "/image/exif/es/": {
-  "hash": "583c4dbdd129365a",
-  "lastmod": "2026-11-06"
+  "hash": "987659bc3bea3ca7",
+  "lastmod": "2026-12-06"
  },
  "/image/exif/fr/": {
-  "hash": "3a0f8df4cf9d3b7a",
-  "lastmod": "2026-11-06"
+  "hash": "1dbe2e145549297b",
+  "lastmod": "2026-12-06"
  },
  "/image/exif/ja/": {
-  "hash": "2b20a325d956ea87",
-  "lastmod": "2026-11-06"
+  "hash": "31af863880eb99d0",
+  "lastmod": "2026-12-06"
  },
  "/image/exif/ko/": {
-  "hash": "ffc9419233043941",
-  "lastmod": "2026-11-06"
+  "hash": "1ce5609b6dfa9c7e",
+  "lastmod": "2026-12-06"
  },
  "/image/exif/pt/": {
-  "hash": "7b25b17bee431806",
-  "lastmod": "2026-11-06"
+  "hash": "77e094c36aa5eff6",
+  "lastmod": "2026-12-06"
  },
  "/image/exif/zh/": {
-  "hash": "bc7d627ac82cf435",
-  "lastmod": "2026-11-06"
+  "hash": "1e45156e822c166a",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/": {
-  "hash": "6f92e841b7a1ecdc",
-  "lastmod": "2026-11-06"
+  "hash": "6335bb192b26afdb",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/de/": {
-  "hash": "2a8c0ab380562372",
-  "lastmod": "2026-11-06"
+  "hash": "77c23f0957ece283",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/es/": {
-  "hash": "e45853fbc887bf2c",
-  "lastmod": "2026-11-06"
+  "hash": "6eef0d6ec30981ed",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/fr/": {
-  "hash": "eb2c7d547519139e",
-  "lastmod": "2026-11-06"
+  "hash": "a3a21341d52edcca",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/ja/": {
-  "hash": "c70665461316d510",
-  "lastmod": "2026-11-06"
+  "hash": "f1dccc0cff38d74b",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/ko/": {
-  "hash": "c2d1b921edefe912",
-  "lastmod": "2026-11-06"
+  "hash": "f69b2bdd47de7ff3",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/pt/": {
-  "hash": "643285be5bac4e8a",
-  "lastmod": "2026-11-06"
+  "hash": "f5aee352f7a6b3f9",
+  "lastmod": "2026-12-06"
  },
  "/image/favicon/zh/": {
-  "hash": "c57a35a5dfac9cc1",
-  "lastmod": "2026-11-06"
+  "hash": "7909f26c745a7c82",
+  "lastmod": "2026-12-06"
  },
  "/image/fr/": {
   "hash": "c8269cdad0e1cb97",
   "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/": {
-  "hash": "b099c7fba3bff371",
-  "lastmod": "2026-11-06"
+  "hash": "1344ebaae7102fb6",
+  "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/de/": {
-  "hash": "2c2082f7c7210a21",
-  "lastmod": "2026-11-06"
+  "hash": "49317af03a7dd7db",
+  "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/es/": {
-  "hash": "1cb79f8737f4389d",
-  "lastmod": "2026-11-06"
+  "hash": "141c3a5ded349eee",
+  "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/fr/": {
-  "hash": "fc8956d1423c125c",
-  "lastmod": "2026-11-06"
+  "hash": "e9cb258871555bd1",
+  "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/ja/": {
-  "hash": "38f34f15430835f2",
-  "lastmod": "2026-11-06"
+  "hash": "1ceb2e831ab6c3a9",
+  "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/ko/": {
-  "hash": "362a941f8e42578d",
-  "lastmod": "2026-11-06"
+  "hash": "9698c599f07dab51",
+  "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/pt/": {
-  "hash": "393f44ef4ac138d1",
-  "lastmod": "2026-11-06"
+  "hash": "e07c47f3157b2cef",
+  "lastmod": "2026-12-06"
  },
  "/image/heic-to-jpg/zh/": {
-  "hash": "c32598d7aa08ece1",
-  "lastmod": "2026-11-06"
+  "hash": "8564e4eb67efea5d",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/": {
-  "hash": "8e6a8904fe63bb05",
-  "lastmod": "2026-11-07"
+  "hash": "4e91df2699274e55",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/de/": {
-  "hash": "7039ccaea0a07c9e",
-  "lastmod": "2026-11-06"
+  "hash": "6b74eef86bd8fd46",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/es/": {
-  "hash": "678e9dceaa71fd71",
-  "lastmod": "2026-11-06"
+  "hash": "a460ff86e8fae003",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/fr/": {
-  "hash": "d1f4d57a4e66081f",
-  "lastmod": "2026-11-06"
+  "hash": "33605cc7a66d8f4e",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/ja/": {
-  "hash": "048a49da23e3aeb6",
-  "lastmod": "2026-11-06"
+  "hash": "01884dd6afc480cf",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/ko/": {
-  "hash": "8c86a86287921d37",
-  "lastmod": "2026-11-09"
+  "hash": "203cff13969fcc69",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/pt/": {
-  "hash": "14cd9e2037dd9798",
-  "lastmod": "2026-11-06"
+  "hash": "ed447bdcd621a9d7",
+  "lastmod": "2026-12-06"
  },
  "/image/image-compress/zh/": {
-  "hash": "db3710ba2850e9fa",
-  "lastmod": "2026-11-06"
+  "hash": "dd2e13c78ae7b295",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/": {
-  "hash": "71794596dd6e8a95",
-  "lastmod": "2026-11-06"
+  "hash": "4ac8e9946136897b",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/de/": {
-  "hash": "7fd22064d8f47de0",
-  "lastmod": "2026-11-06"
+  "hash": "a0a7286fba66e955",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/es/": {
-  "hash": "94dcc8026add740d",
-  "lastmod": "2026-11-06"
+  "hash": "e00392c1f8982cb3",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/fr/": {
-  "hash": "d7effe69b2fa3e7a",
-  "lastmod": "2026-11-06"
+  "hash": "302d255a01f88ca6",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/ja/": {
-  "hash": "0d6279889a9f7934",
-  "lastmod": "2026-11-06"
+  "hash": "8131a1c86d2384f5",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/ko/": {
-  "hash": "9aa1a35abc994e1c",
-  "lastmod": "2026-11-06"
+  "hash": "4d4c8593f5101031",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/pt/": {
-  "hash": "264b27c9774a8fd0",
-  "lastmod": "2026-11-06"
+  "hash": "77d6b1f292e3cb2e",
+  "lastmod": "2026-12-06"
  },
  "/image/image-crop/zh/": {
-  "hash": "c2282913b9f7c358",
-  "lastmod": "2026-11-06"
+  "hash": "4de774faa5cb0d86",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/": {
-  "hash": "76b51c4e96e395cd",
-  "lastmod": "2026-11-06"
+  "hash": "35214ce71d1d2428",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/de/": {
-  "hash": "b5f5113d7bb7cde2",
-  "lastmod": "2026-11-06"
+  "hash": "51cd5b4673d9a4b5",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/es/": {
-  "hash": "0398a7e4a8e1477d",
-  "lastmod": "2026-11-06"
+  "hash": "932d97312dae89ee",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/fr/": {
-  "hash": "bf309bd0e895d6e6",
-  "lastmod": "2026-11-06"
+  "hash": "98921bc96a6a54f4",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/ja/": {
-  "hash": "33266d5708dfd399",
-  "lastmod": "2026-11-06"
+  "hash": "26694dbf18f39ed5",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/ko/": {
-  "hash": "5799c7b577a0de0c",
-  "lastmod": "2026-11-06"
+  "hash": "a83c5f35914b670d",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/pt/": {
-  "hash": "c2aaec0f99a48dba",
-  "lastmod": "2026-11-06"
+  "hash": "5d2b6fe86c8b81ac",
+  "lastmod": "2026-12-06"
  },
  "/image/image-resize/zh/": {
-  "hash": "c016f214de89c7ec",
-  "lastmod": "2026-11-06"
+  "hash": "e0faa06919f9a582",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/": {
-  "hash": "97e06dd5c19a3dec",
-  "lastmod": "2026-11-06"
+  "hash": "782f656832e51630",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/de/": {
-  "hash": "9f021ddaa03c5791",
-  "lastmod": "2026-11-06"
+  "hash": "5bc298cb6b3e1239",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/es/": {
-  "hash": "a01f339742b5155a",
-  "lastmod": "2026-11-06"
+  "hash": "f8d404241277133e",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/fr/": {
-  "hash": "04c71f0cfbc5682d",
-  "lastmod": "2026-11-06"
+  "hash": "4b3b2b41b1bcb0b6",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/ja/": {
-  "hash": "3bc55c3c9960bc42",
-  "lastmod": "2026-11-06"
+  "hash": "32f0d18fe8e3b30d",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/ko/": {
-  "hash": "b3f911fb31c0d325",
-  "lastmod": "2026-11-06"
+  "hash": "1a49db029d67a20f",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/pt/": {
-  "hash": "1a06c033e13b4620",
-  "lastmod": "2026-11-06"
+  "hash": "761cd0446e5eced6",
+  "lastmod": "2026-12-06"
  },
  "/image/image-rotate/zh/": {
-  "hash": "23e5332f74455b2f",
-  "lastmod": "2026-11-06"
+  "hash": "54c23cfdcb85b06a",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/": {
-  "hash": "30850d6bddba6564",
-  "lastmod": "2026-11-06"
+  "hash": "eeaad351cafea124",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/de/": {
-  "hash": "b20d5ddaa39bcf3c",
-  "lastmod": "2026-11-06"
+  "hash": "505309afc0b77fa9",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/es/": {
-  "hash": "b63bcae62f176c1e",
-  "lastmod": "2026-11-06"
+  "hash": "1ef35c310ebadfbe",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/fr/": {
-  "hash": "01e9c9f675e40c75",
-  "lastmod": "2026-11-06"
+  "hash": "7f9edc314e9db0c2",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/ja/": {
-  "hash": "5e13c613efa0cae7",
-  "lastmod": "2026-11-06"
+  "hash": "a23e29c2db668be8",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/ko/": {
-  "hash": "cf147240f8390b45",
-  "lastmod": "2026-11-06"
+  "hash": "2ca08a214b88dd77",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/pt/": {
-  "hash": "3ac4c5982b3129dd",
-  "lastmod": "2026-11-06"
+  "hash": "a23db3b0449f88b8",
+  "lastmod": "2026-12-06"
  },
  "/image/image-watermark/zh/": {
-  "hash": "7cfa61ac6bc87341",
-  "lastmod": "2026-11-06"
+  "hash": "39a72a9d9a5f937d",
+  "lastmod": "2026-12-06"
  },
  "/image/ja/": {
   "hash": "d15e5a770e2a4adb",
   "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/": {
-  "hash": "56f25e845ccf8093",
-  "lastmod": "2026-11-06"
+  "hash": "b34f284d23e632a9",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/de/": {
-  "hash": "ce96492573e0c031",
-  "lastmod": "2026-11-06"
+  "hash": "11e1b12d43df1970",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/es/": {
-  "hash": "8d6ad276003d8ffd",
-  "lastmod": "2026-11-06"
+  "hash": "4dbf5f3924a71480",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/fr/": {
-  "hash": "c577ac2ff92124e0",
-  "lastmod": "2026-11-06"
+  "hash": "8d050c9e7098c0f2",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/ja/": {
-  "hash": "6cb4dc57f295f49a",
-  "lastmod": "2026-11-06"
+  "hash": "99e65ea5b553c9f1",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/ko/": {
-  "hash": "ee8de5d3864f80e8",
-  "lastmod": "2026-11-06"
+  "hash": "fa0d933d34390cc4",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/pt/": {
-  "hash": "a76f175bb0b6c759",
-  "lastmod": "2026-11-06"
+  "hash": "984fe1e572b7000b",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-png/zh/": {
-  "hash": "f93a673df60bc763",
-  "lastmod": "2026-11-06"
+  "hash": "cdcf46772a790664",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/": {
-  "hash": "446591a04b35ae24",
-  "lastmod": "2026-11-06"
+  "hash": "d991eda294b66173",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/de/": {
-  "hash": "0b37314a6cb305c1",
-  "lastmod": "2026-11-06"
+  "hash": "9632baf33205f68e",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/es/": {
-  "hash": "45af359a18315c2a",
-  "lastmod": "2026-11-06"
+  "hash": "38524610d7564d5e",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/fr/": {
-  "hash": "ca952ecf589d2672",
-  "lastmod": "2026-11-06"
+  "hash": "b475e589344d5f03",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/ja/": {
-  "hash": "e00ca1e6832b31fa",
-  "lastmod": "2026-11-06"
+  "hash": "6876418be65e616d",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/ko/": {
-  "hash": "1ac6ff73467e92b3",
-  "lastmod": "2026-11-06"
+  "hash": "951b6d2edf95f2f9",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/pt/": {
-  "hash": "7abb30f7e610c808",
-  "lastmod": "2026-11-06"
+  "hash": "8dd96896a2832f69",
+  "lastmod": "2026-12-06"
  },
  "/image/jpg-to-webp/zh/": {
-  "hash": "b40c168f2b733416",
-  "lastmod": "2026-11-06"
+  "hash": "30c1df3b1ad6ce34",
+  "lastmod": "2026-12-06"
  },
  "/image/ko/": {
   "hash": "305a9a99c5bd0860",
   "lastmod": "2026-12-06"
  },
  "/image/meme/": {
-  "hash": "bc99ea8316a2691c",
-  "lastmod": "2026-11-06"
+  "hash": "875e932e8179edac",
+  "lastmod": "2026-12-06"
  },
  "/image/meme/de/": {
-  "hash": "71d5d6bb98c4ffa9",
-  "lastmod": "2026-11-06"
+  "hash": "7b952f571c22145c",
+  "lastmod": "2026-12-06"
  },
  "/image/meme/es/": {
-  "hash": "237ec461b7200265",
-  "lastmod": "2026-11-06"
+  "hash": "4d220d7af979f52b",
+  "lastmod": "2026-12-06"
  },
  "/image/meme/fr/": {
-  "hash": "b36b8724992a3a4c",
-  "lastmod": "2026-11-06"
+  "hash": "3660695dabfe7e5c",
+  "lastmod": "2026-12-06"
  },
  "/image/meme/ja/": {
-  "hash": "90e18485020c0ab3",
-  "lastmod": "2026-11-06"
+  "hash": "1b64334cadfeda7d",
+  "lastmod": "2026-12-06"
  },
  "/image/meme/ko/": {
-  "hash": "1c3ee9ba97214da5",
-  "lastmod": "2026-11-06"
+  "hash": "32b847e6f0957169",
+  "lastmod": "2026-12-06"
  },
  "/image/meme/pt/": {
-  "hash": "4c30d03ea66f90c2",
-  "lastmod": "2026-11-06"
+  "hash": "8e789b9095d158b2",
+  "lastmod": "2026-12-06"
  },
  "/image/meme/zh/": {
-  "hash": "6a6943cda7d8f1e6",
-  "lastmod": "2026-11-06"
+  "hash": "f6d7d550f2f1d399",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/": {
-  "hash": "6e8296137852f97f",
-  "lastmod": "2026-11-06"
+  "hash": "c82e89453f67bc92",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/de/": {
-  "hash": "4c93e6a1459a2529",
-  "lastmod": "2026-11-06"
+  "hash": "d5b1e95278d34d3c",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/es/": {
-  "hash": "7a99b567a76e4ecd",
-  "lastmod": "2026-11-06"
+  "hash": "d29385a334f13ab5",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/fr/": {
-  "hash": "43d97dc974f2eb93",
-  "lastmod": "2026-11-06"
+  "hash": "0fdc059cd9c736b0",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/ja/": {
-  "hash": "afde4d44014ea2cb",
-  "lastmod": "2026-11-06"
+  "hash": "b5c393ddbcc16d76",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/ko/": {
-  "hash": "48851cc29f181032",
-  "lastmod": "2026-11-06"
+  "hash": "d52d2649b1de4157",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/pt/": {
-  "hash": "4ee99515e8b515e7",
-  "lastmod": "2026-11-06"
+  "hash": "cfc2e26875ad4d99",
+  "lastmod": "2026-12-06"
  },
  "/image/passport-photo/zh/": {
-  "hash": "b17f1ceb16f53f66",
-  "lastmod": "2026-11-06"
+  "hash": "2c821c30c82ebda0",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/": {
-  "hash": "63099989eb41b954",
-  "lastmod": "2026-11-06"
+  "hash": "c295462ef34d55a3",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/de/": {
-  "hash": "88c65a5370a49435",
-  "lastmod": "2026-11-06"
+  "hash": "174b92d7e6e63314",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/es/": {
-  "hash": "dbae3d6ce58e6104",
-  "lastmod": "2026-11-06"
+  "hash": "659acdb4cebc403b",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/fr/": {
-  "hash": "367bc5f1c3a207b6",
-  "lastmod": "2026-11-06"
+  "hash": "4c9b711e0b13ba01",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/ja/": {
-  "hash": "3536d38fc924247f",
-  "lastmod": "2026-11-06"
+  "hash": "6d8d0b5f5bc15ea1",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/ko/": {
-  "hash": "b748728161560154",
-  "lastmod": "2026-11-09"
+  "hash": "ab8eb07263a1bc93",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/pt/": {
-  "hash": "d0aab8060e481afc",
-  "lastmod": "2026-11-06"
+  "hash": "2fa23fd7fd140b40",
+  "lastmod": "2026-12-06"
  },
  "/image/png-to-jpg/zh/": {
-  "hash": "bcf90e4226de8832",
-  "lastmod": "2026-11-06"
+  "hash": "e557dbfaf805f721",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/": {
-  "hash": "7cbbfe50df7e3b92",
-  "lastmod": "2026-11-06"
+  "hash": "8770dcc372ac32d2",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/de/": {
-  "hash": "019dfdf7d83b0a93",
-  "lastmod": "2026-11-06"
+  "hash": "a93ea99aeb641abd",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/es/": {
-  "hash": "6fe0820aeaa36e2c",
-  "lastmod": "2026-11-06"
+  "hash": "031f0c7e6f0a50ab",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/fr/": {
-  "hash": "367762c901f2c159",
-  "lastmod": "2026-11-06"
+  "hash": "3522006827acff4d",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/ja/": {
-  "hash": "2be726c5f91d73e8",
-  "lastmod": "2026-11-06"
+  "hash": "ff4917fdfa4db3a1",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/ko/": {
-  "hash": "b45b7800c40b5f87",
-  "lastmod": "2026-11-06"
+  "hash": "42f8c43a734626fc",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/pt/": {
-  "hash": "9dd3b8211947efc2",
-  "lastmod": "2026-11-06"
+  "hash": "16e7e43bfc72abae",
+  "lastmod": "2026-12-06"
  },
  "/image/product-image-size/zh/": {
-  "hash": "516d9cb8f859d969",
-  "lastmod": "2026-11-06"
+  "hash": "5931cdf0e843a0e6",
+  "lastmod": "2026-12-06"
  },
  "/image/pt/": {
   "hash": "c358a92e3de7d0ef",
   "lastmod": "2026-12-06"
  },
  "/image/signature-resize/": {
-  "hash": "19c3673f45ac559d",
-  "lastmod": "2026-11-06"
+  "hash": "5e1d82696eec4b89",
+  "lastmod": "2026-12-06"
  },
  "/image/signature-resize/de/": {
-  "hash": "fc3308659b0144d9",
-  "lastmod": "2026-11-06"
+  "hash": "5c3f650d92c82d64",
+  "lastmod": "2026-12-06"
  },
  "/image/signature-resize/es/": {
-  "hash": "33e09a7667cdd71a",
-  "lastmod": "2026-11-06"
+  "hash": "3e79598a55aebac1",
+  "lastmod": "2026-12-06"
  },
  "/image/signature-resize/fr/": {
-  "hash": "bfc6eb2f1870b947",
-  "lastmod": "2026-11-06"
+  "hash": "a217945b1c6f6e8e",
+  "lastmod": "2026-12-06"
  },
  "/image/signature-resize/ja/": {
-  "hash": "f0df9a1c521f5b2f",
-  "lastmod": "2026-11-06"
+  "hash": "b51a40d7e2d79946",
+  "lastmod": "2026-12-06"
  },
  "/image/signature-resize/ko/": {
-  "hash": "58995fe6e944227a",
-  "lastmod": "2026-11-06"
+  "hash": "8c0c144544a09bca",
+  "lastmod": "2026-12-06"
  },
  "/image/signature-resize/pt/": {
-  "hash": "798ff0b35ed15f7b",
-  "lastmod": "2026-11-06"
+  "hash": "4bd2ae84dbc4d152",
+  "lastmod": "2026-12-06"
  },
  "/image/signature-resize/zh/": {
-  "hash": "0a71d1ce839c31fd",
-  "lastmod": "2026-11-06"
+  "hash": "b8da312a7d707aca",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/": {
-  "hash": "19a7b65e91378e89",
-  "lastmod": "2026-12-01"
+  "hash": "b79c2798118d1f13",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/de/": {
-  "hash": "8b72344506a3c94f",
-  "lastmod": "2026-12-01"
+  "hash": "01d77f2ca41fd380",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/es/": {
-  "hash": "c72de23f8a5eebc3",
-  "lastmod": "2026-12-01"
+  "hash": "1f07bed3b5462867",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/fr/": {
-  "hash": "3907fda5e7816b01",
-  "lastmod": "2026-12-01"
+  "hash": "bd150999fd92bb22",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/ja/": {
-  "hash": "9640e6be0d0c2cb8",
-  "lastmod": "2026-11-06"
+  "hash": "8adaefbf26942359",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/ko/": {
-  "hash": "a85e4dedd77d5c3a",
-  "lastmod": "2026-11-06"
+  "hash": "2ba5450db7e396ae",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/pt/": {
-  "hash": "6ac515b379969785",
-  "lastmod": "2026-12-01"
+  "hash": "ba22538c1da9d986",
+  "lastmod": "2026-12-06"
  },
  "/image/stamp-background/zh/": {
-  "hash": "06c2b82f11c4013f",
-  "lastmod": "2026-11-06"
+  "hash": "b921ddf6f46773fa",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/": {
-  "hash": "bfd66a6b8760cb71",
-  "lastmod": "2026-11-06"
+  "hash": "36c3db55602dfce1",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/de/": {
-  "hash": "11d23f7e74233d6d",
-  "lastmod": "2026-11-06"
+  "hash": "80e1a8fd785d2962",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/es/": {
-  "hash": "15a50beee1f6780d",
-  "lastmod": "2026-11-06"
+  "hash": "99c58ca5f631003d",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/fr/": {
-  "hash": "e38297bc48a7d9de",
-  "lastmod": "2026-11-06"
+  "hash": "999bcc910318647c",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/ja/": {
-  "hash": "2a788eee1a59e5aa",
-  "lastmod": "2026-11-06"
+  "hash": "8cbc2230ddac469e",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/ko/": {
-  "hash": "73df940d6d6f073d",
-  "lastmod": "2026-11-06"
+  "hash": "0608a604508cee55",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/pt/": {
-  "hash": "92bf60b8eb680cb8",
-  "lastmod": "2026-11-06"
+  "hash": "92fe87966671507a",
+  "lastmod": "2026-12-06"
  },
  "/image/svg-to-png/zh/": {
-  "hash": "cf5190079faf27f7",
-  "lastmod": "2026-11-06"
+  "hash": "5adf3ae31b67afc8",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/": {
-  "hash": "f6c65e7007379f83",
-  "lastmod": "2026-11-06"
+  "hash": "f1adf3834bd98777",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/de/": {
-  "hash": "b9acbe22da29df2a",
-  "lastmod": "2026-11-06"
+  "hash": "3f76f8078991c11c",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/es/": {
-  "hash": "509ea229ca640871",
-  "lastmod": "2026-11-06"
+  "hash": "16e27e43db9ace02",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/fr/": {
-  "hash": "8669ea34d2359fbe",
-  "lastmod": "2026-11-06"
+  "hash": "96978b5e8b794125",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/ja/": {
-  "hash": "1715c7dbf323bdbe",
-  "lastmod": "2026-11-06"
+  "hash": "d121fab30a7c75c8",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/ko/": {
-  "hash": "ebf2dfd7c1eb9080",
-  "lastmod": "2026-11-06"
+  "hash": "9d90616110fde0c9",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/pt/": {
-  "hash": "c24ec36057279429",
-  "lastmod": "2026-11-06"
+  "hash": "adac36cc35ccd8b2",
+  "lastmod": "2026-12-06"
  },
  "/image/webp-to-jpg/zh/": {
-  "hash": "3b15dbcfb68b6258",
-  "lastmod": "2026-11-06"
+  "hash": "66330344dbc1cce3",
+  "lastmod": "2026-12-06"
  },
  "/image/zh/": {
   "hash": "bb08950c799dcd69",
@@ -1676,68 +1676,68 @@
   "lastmod": "2026-11-03"
  },
  "/pdf/compress/": {
-  "hash": "086a5b106c17e0bb",
-  "lastmod": "2026-11-03"
+  "hash": "1fe9b3b30db846ed",
+  "lastmod": "2026-12-06"
  },
  "/pdf/compress/de/": {
-  "hash": "085b0388a8284e63",
-  "lastmod": "2026-11-03"
+  "hash": "7280f77b02f01c56",
+  "lastmod": "2026-12-06"
  },
  "/pdf/compress/es/": {
-  "hash": "65b55e7ca4ff7fdb",
-  "lastmod": "2026-11-03"
+  "hash": "bfb2a060b9415f43",
+  "lastmod": "2026-12-06"
  },
  "/pdf/compress/fr/": {
-  "hash": "fe7e0ca71b647740",
-  "lastmod": "2026-11-03"
+  "hash": "b4adc4a45fd135fa",
+  "lastmod": "2026-12-06"
  },
  "/pdf/compress/ja/": {
-  "hash": "3d3640ace6a4de9e",
-  "lastmod": "2026-11-03"
+  "hash": "6eaad3ff72d12d17",
+  "lastmod": "2026-12-06"
  },
  "/pdf/compress/ko/": {
-  "hash": "cc9125e7467cf451",
-  "lastmod": "2026-11-09"
+  "hash": "1b17daea8cac5f4b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/compress/pt/": {
-  "hash": "1042d7375c1f03d3",
-  "lastmod": "2026-11-03"
+  "hash": "4a6281f0661cd38c",
+  "lastmod": "2026-12-06"
  },
  "/pdf/compress/zh/": {
-  "hash": "5cd99b64efccc987",
-  "lastmod": "2026-11-03"
+  "hash": "ab4a1984e05e7a01",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/": {
-  "hash": "d7a3c08df7cd4980",
-  "lastmod": "2026-11-03"
+  "hash": "b421e63463f4c520",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/de/": {
-  "hash": "50a8bb82eb239f20",
-  "lastmod": "2026-11-03"
+  "hash": "1ebc88e06b452e9b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/es/": {
-  "hash": "714be1c93b225f08",
-  "lastmod": "2026-11-03"
+  "hash": "47ec50960b9be610",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/fr/": {
-  "hash": "8c31b503fd9eb47f",
-  "lastmod": "2026-11-03"
+  "hash": "2eaa2e5f65b62d60",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/ja/": {
-  "hash": "03085e04c6fc0066",
-  "lastmod": "2026-11-03"
+  "hash": "10247fa71643a96c",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/ko/": {
-  "hash": "b24f2b6dd9f8da38",
-  "lastmod": "2026-11-03"
+  "hash": "d331c1bdde538b7b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/pt/": {
-  "hash": "7fec254203afc696",
-  "lastmod": "2026-11-03"
+  "hash": "f7c6639fcdf7a5be",
+  "lastmod": "2026-12-06"
  },
  "/pdf/crop/zh/": {
-  "hash": "c0ac6da3abf924a4",
-  "lastmod": "2026-11-03"
+  "hash": "0157c6face8a5b7d",
+  "lastmod": "2026-12-06"
  },
  "/pdf/de/": {
   "hash": "1e38635ba50f9bfc",
@@ -1748,36 +1748,36 @@
   "lastmod": "2026-11-03"
  },
  "/pdf/extract-pages/": {
-  "hash": "7094cfb454b2398d",
-  "lastmod": "2026-11-03"
+  "hash": "454a5dc2675f214c",
+  "lastmod": "2026-12-06"
  },
  "/pdf/extract-pages/de/": {
-  "hash": "4bfabeb46cdfe25d",
-  "lastmod": "2026-11-03"
+  "hash": "fb0753b6dbc898f6",
+  "lastmod": "2026-12-06"
  },
  "/pdf/extract-pages/es/": {
-  "hash": "08fcd093f4e2a76e",
-  "lastmod": "2026-11-03"
+  "hash": "c84d3727969dacd6",
+  "lastmod": "2026-12-06"
  },
  "/pdf/extract-pages/fr/": {
-  "hash": "281d67c7ed825822",
-  "lastmod": "2026-11-03"
+  "hash": "e807e0149770c6d3",
+  "lastmod": "2026-12-06"
  },
  "/pdf/extract-pages/ja/": {
-  "hash": "9a012698fe01799c",
-  "lastmod": "2026-11-03"
+  "hash": "354454316697ed85",
+  "lastmod": "2026-12-06"
  },
  "/pdf/extract-pages/ko/": {
-  "hash": "8c565fac894523dd",
-  "lastmod": "2026-11-03"
+  "hash": "577e61efd6aa8b60",
+  "lastmod": "2026-12-06"
  },
  "/pdf/extract-pages/pt/": {
-  "hash": "d25e50f7d0cc3b2a",
-  "lastmod": "2026-11-03"
+  "hash": "48caf65da651f34e",
+  "lastmod": "2026-12-06"
  },
  "/pdf/extract-pages/zh/": {
-  "hash": "eface36ccc072d73",
-  "lastmod": "2026-11-03"
+  "hash": "d5b5c2572a7eb843",
+  "lastmod": "2026-12-06"
  },
  "/pdf/fr/": {
   "hash": "2ed72b4c9d6002ae",
@@ -1788,364 +1788,364 @@
   "lastmod": "2026-11-03"
  },
  "/pdf/jpg-to-pdf/": {
-  "hash": "ef64293225a9ad35",
-  "lastmod": "2026-12-01"
+  "hash": "1bd870bcc8906fd3",
+  "lastmod": "2026-12-06"
  },
  "/pdf/jpg-to-pdf/de/": {
-  "hash": "e4c3f1d870c64b87",
-  "lastmod": "2026-12-01"
+  "hash": "dddf7045faa5490c",
+  "lastmod": "2026-12-06"
  },
  "/pdf/jpg-to-pdf/es/": {
-  "hash": "8f4a66d784b385b7",
-  "lastmod": "2026-12-01"
+  "hash": "e41883e7bb97893b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/jpg-to-pdf/fr/": {
-  "hash": "cc48b5a83f526600",
-  "lastmod": "2026-12-01"
+  "hash": "70ec4b5562fa50f6",
+  "lastmod": "2026-12-06"
  },
  "/pdf/jpg-to-pdf/ja/": {
-  "hash": "2cc1e37536c50f96",
-  "lastmod": "2026-11-03"
+  "hash": "7f369ae2bec9bab9",
+  "lastmod": "2026-12-06"
  },
  "/pdf/jpg-to-pdf/ko/": {
-  "hash": "981090c66fc21243",
-  "lastmod": "2026-11-03"
+  "hash": "d620c4a5770a668a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/jpg-to-pdf/pt/": {
-  "hash": "63d3f92935518443",
-  "lastmod": "2026-12-01"
+  "hash": "96a57b3a3206d6d2",
+  "lastmod": "2026-12-06"
  },
  "/pdf/jpg-to-pdf/zh/": {
-  "hash": "0c1d783e472f1c87",
-  "lastmod": "2026-11-03"
+  "hash": "efbdd754b1c8c7ba",
+  "lastmod": "2026-12-06"
  },
  "/pdf/ko/": {
   "hash": "7cc5b0f99b0a55a4",
   "lastmod": "2026-11-06"
  },
  "/pdf/merge/": {
-  "hash": "b5cc28fa87456d33",
-  "lastmod": "2026-11-03"
+  "hash": "07ac68fa28598089",
+  "lastmod": "2026-12-06"
  },
  "/pdf/merge/de/": {
-  "hash": "d325d692eb382ba9",
-  "lastmod": "2026-11-03"
+  "hash": "83bb2b4f5c33318a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/merge/es/": {
-  "hash": "4ad6bc16dd377b6d",
-  "lastmod": "2026-11-03"
+  "hash": "8ecd6085bca39089",
+  "lastmod": "2026-12-06"
  },
  "/pdf/merge/fr/": {
-  "hash": "d343c90ba34108be",
-  "lastmod": "2026-11-03"
+  "hash": "b47b4234c8f9502a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/merge/ja/": {
-  "hash": "4b682d68e6a2854b",
-  "lastmod": "2026-11-03"
+  "hash": "a545aab4d7f6e438",
+  "lastmod": "2026-12-06"
  },
  "/pdf/merge/ko/": {
-  "hash": "2bb01e42085b1947",
-  "lastmod": "2026-11-09"
+  "hash": "43a69e9ea1727d0d",
+  "lastmod": "2026-12-06"
  },
  "/pdf/merge/pt/": {
-  "hash": "f60757bffd7786ab",
-  "lastmod": "2026-11-03"
+  "hash": "8164b16b1135ecb3",
+  "lastmod": "2026-12-06"
  },
  "/pdf/merge/zh/": {
-  "hash": "e6cab0351849dc14",
-  "lastmod": "2026-11-03"
+  "hash": "873bbc65091ed76f",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/": {
-  "hash": "9428737621d83886",
-  "lastmod": "2026-11-03"
+  "hash": "3e7e7db2216fb14e",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/de/": {
-  "hash": "d87f611e17f1862f",
-  "lastmod": "2026-11-03"
+  "hash": "61f9137dd2729a93",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/es/": {
-  "hash": "f767ed21d44075a8",
-  "lastmod": "2026-11-03"
+  "hash": "80427faf32bcd9c4",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/fr/": {
-  "hash": "73719af5ace61b1f",
-  "lastmod": "2026-11-03"
+  "hash": "406968c03db5e666",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/ja/": {
-  "hash": "68c72e6210924a65",
-  "lastmod": "2026-11-03"
+  "hash": "074adbb039324647",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/ko/": {
-  "hash": "36281802bb0b2bd4",
-  "lastmod": "2026-11-03"
+  "hash": "41a12bd60f0476ba",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/pt/": {
-  "hash": "dbde0a8adb58dedf",
-  "lastmod": "2026-11-03"
+  "hash": "f08e025c96063331",
+  "lastmod": "2026-12-06"
  },
  "/pdf/organize/zh/": {
-  "hash": "c0d8aa8273799cbb",
-  "lastmod": "2026-11-03"
+  "hash": "43382b281606cbe4",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/": {
-  "hash": "c86f068f5cebfc8c",
-  "lastmod": "2026-11-03"
+  "hash": "094b28fb23259d9a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/de/": {
-  "hash": "9a3fa144a64692e0",
-  "lastmod": "2026-11-03"
+  "hash": "93509caa4e41efd5",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/es/": {
-  "hash": "402016ee73549f2b",
-  "lastmod": "2026-11-03"
+  "hash": "78ee637b61878923",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/fr/": {
-  "hash": "88b5c02deca65deb",
-  "lastmod": "2026-11-03"
+  "hash": "d2bd2c9e846f39fb",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/ja/": {
-  "hash": "621eca3bd714dfca",
-  "lastmod": "2026-11-03"
+  "hash": "fd6c25d84c146f7e",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/ko/": {
-  "hash": "85dae79042519773",
-  "lastmod": "2026-11-03"
+  "hash": "6c74f8de0e4fd40b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/pt/": {
-  "hash": "fc9c3092331c19e9",
-  "lastmod": "2026-11-03"
+  "hash": "c2f5afb0fd400c3d",
+  "lastmod": "2026-12-06"
  },
  "/pdf/page-numbers/zh/": {
-  "hash": "684674bddc8a26c0",
-  "lastmod": "2026-11-03"
+  "hash": "f396c820f7b78b72",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/": {
-  "hash": "fe3ac7ce99854c23",
-  "lastmod": "2026-11-03"
+  "hash": "6486cbb0a9988973",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/de/": {
-  "hash": "82f5c1de2a35932a",
-  "lastmod": "2026-11-03"
+  "hash": "25041046ee9ff74a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/es/": {
-  "hash": "ae2ff1fc9f647fbf",
-  "lastmod": "2026-11-03"
+  "hash": "57d7ef5dfb436672",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/fr/": {
-  "hash": "0935226ca525b34f",
-  "lastmod": "2026-11-03"
+  "hash": "d9d74a6599216505",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/ja/": {
-  "hash": "ac6cda5e38cde69d",
-  "lastmod": "2026-11-03"
+  "hash": "9f8d31c6c3199bba",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/ko/": {
-  "hash": "5a43827c85b8b3b4",
-  "lastmod": "2026-11-03"
+  "hash": "f08f10a3f697691a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/pt/": {
-  "hash": "64298d7b819cfbbb",
-  "lastmod": "2026-11-03"
+  "hash": "a6e84dbb77638360",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pdf-to-jpg/zh/": {
-  "hash": "5d5df2dc56c4ad88",
-  "lastmod": "2026-11-03"
+  "hash": "7f878c3a984e0b82",
+  "lastmod": "2026-12-06"
  },
  "/pdf/pt/": {
   "hash": "1f963af340479e52",
   "lastmod": "2026-11-03"
  },
  "/pdf/remove-pages/": {
-  "hash": "78a167248efe0d87",
-  "lastmod": "2026-11-03"
+  "hash": "f7213847e563b79d",
+  "lastmod": "2026-12-06"
  },
  "/pdf/remove-pages/de/": {
-  "hash": "e307d860878f8c65",
-  "lastmod": "2026-11-03"
+  "hash": "57de3e0d5daa3dba",
+  "lastmod": "2026-12-06"
  },
  "/pdf/remove-pages/es/": {
-  "hash": "ad9ee4bde6974c02",
-  "lastmod": "2026-11-03"
+  "hash": "740afc9d742b6f4d",
+  "lastmod": "2026-12-06"
  },
  "/pdf/remove-pages/fr/": {
-  "hash": "d04b760ce3e2c4a7",
-  "lastmod": "2026-11-03"
+  "hash": "12769a7067c352a9",
+  "lastmod": "2026-12-06"
  },
  "/pdf/remove-pages/ja/": {
-  "hash": "6662d20eb835ef00",
-  "lastmod": "2026-11-03"
+  "hash": "9def3f108c36f367",
+  "lastmod": "2026-12-06"
  },
  "/pdf/remove-pages/ko/": {
-  "hash": "c9eab45714a926b2",
-  "lastmod": "2026-11-03"
+  "hash": "5390e7d516c75fb9",
+  "lastmod": "2026-12-06"
  },
  "/pdf/remove-pages/pt/": {
-  "hash": "6d202aab266a2544",
-  "lastmod": "2026-11-03"
+  "hash": "5ab4346d84f5f12d",
+  "lastmod": "2026-12-06"
  },
  "/pdf/remove-pages/zh/": {
-  "hash": "616534a18dd2a88c",
-  "lastmod": "2026-11-03"
+  "hash": "3f520ecc92f78087",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/": {
-  "hash": "21c6d120fe8dc0c6",
-  "lastmod": "2026-11-03"
+  "hash": "13d4843c72bd0424",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/de/": {
-  "hash": "10a4fc8af3c818b4",
-  "lastmod": "2026-11-03"
+  "hash": "5a6f7f68bfc26602",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/es/": {
-  "hash": "0e20d8bdb1b75e7a",
-  "lastmod": "2026-11-07"
+  "hash": "7e7f492e97a54275",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/fr/": {
-  "hash": "f7aecd2328ff606f",
-  "lastmod": "2026-11-03"
+  "hash": "2d180b388aaf8282",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/ja/": {
-  "hash": "20d9d6d3b791826b",
-  "lastmod": "2026-11-03"
+  "hash": "214b97141d3401c4",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/ko/": {
-  "hash": "144aec0cd2b6b070",
-  "lastmod": "2026-11-03"
+  "hash": "ca302c48d8a1462a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/pt/": {
-  "hash": "86b2f9c9b2089195",
-  "lastmod": "2026-11-03"
+  "hash": "6557db00eaf78579",
+  "lastmod": "2026-12-06"
  },
  "/pdf/rotate/zh/": {
-  "hash": "aee84d8273df1ecf",
-  "lastmod": "2026-11-03"
+  "hash": "8c93ebf0a6ce02d7",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/": {
-  "hash": "6f5c10f6a92258f9",
-  "lastmod": "2026-12-01"
+  "hash": "7a6fe04c488fcdaa",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/de/": {
-  "hash": "6cf68c30a8087ae8",
-  "lastmod": "2026-12-01"
+  "hash": "2c3542e2b8ef10d2",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/es/": {
-  "hash": "6afeebc5280a4c72",
-  "lastmod": "2026-12-01"
+  "hash": "64c287d41dfd6185",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/fr/": {
-  "hash": "847835dd421af46b",
-  "lastmod": "2026-12-01"
+  "hash": "ffddc0fdf172dee6",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/ja/": {
-  "hash": "c2bf8a9b05cf4c2d",
-  "lastmod": "2026-11-03"
+  "hash": "888ae9d5f427523b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/ko/": {
-  "hash": "c2d8c609b35013e6",
-  "lastmod": "2026-11-03"
+  "hash": "310e61a1a6a35aeb",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/pt/": {
-  "hash": "94ad082f118bb05c",
-  "lastmod": "2026-12-01"
+  "hash": "d6574484593e9e8a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/scan/zh/": {
-  "hash": "8adf92fa8874b4fa",
-  "lastmod": "2026-11-03"
+  "hash": "2c03db513e544824",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/": {
-  "hash": "13988ff1c502e3db",
-  "lastmod": "2026-11-03"
+  "hash": "891f721952556049",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/de/": {
-  "hash": "703725be44c08a79",
-  "lastmod": "2026-11-03"
+  "hash": "1857b084c7c32cad",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/es/": {
-  "hash": "d277a2554d82ad18",
-  "lastmod": "2026-11-03"
+  "hash": "5662943c93015100",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/fr/": {
-  "hash": "203ab8e764c9ce41",
-  "lastmod": "2026-11-03"
+  "hash": "a8f69fb6ef552887",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/ja/": {
-  "hash": "88a12aa42cc58083",
-  "lastmod": "2026-11-03"
+  "hash": "92f6ff1f7c8cd79e",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/ko/": {
-  "hash": "dee6befd0a233bf0",
-  "lastmod": "2026-11-03"
+  "hash": "8075587d66cbd44b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/pt/": {
-  "hash": "fb6312188401deb2",
-  "lastmod": "2026-11-03"
+  "hash": "78c90c335871ac15",
+  "lastmod": "2026-12-06"
  },
  "/pdf/sign/zh/": {
-  "hash": "e33cafd0311c49c8",
-  "lastmod": "2026-11-03"
+  "hash": "fe9140fd8c10587b",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/": {
-  "hash": "418cc2ffdc67baa8",
-  "lastmod": "2026-11-03"
+  "hash": "ecde8f4b4354de81",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/de/": {
-  "hash": "d74b29b3964bf00c",
-  "lastmod": "2026-11-03"
+  "hash": "1d90abe926d2e666",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/es/": {
-  "hash": "d0569a32e4308d9e",
-  "lastmod": "2026-11-03"
+  "hash": "e67af5180f707e5f",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/fr/": {
-  "hash": "299ac0cd40940eb6",
-  "lastmod": "2026-11-03"
+  "hash": "b4501dc257f66f6c",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/ja/": {
-  "hash": "a0bf8eea5980fabb",
-  "lastmod": "2026-11-03"
+  "hash": "9064fd50dbc7cec6",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/ko/": {
-  "hash": "e26b4c39cdd4a803",
-  "lastmod": "2026-11-03"
+  "hash": "b79e48749b34b3bb",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/pt/": {
-  "hash": "2f5f19805545610d",
-  "lastmod": "2026-11-03"
+  "hash": "285beae62be026d1",
+  "lastmod": "2026-12-06"
  },
  "/pdf/split/zh/": {
-  "hash": "6e189b3aeded1c7d",
-  "lastmod": "2026-11-03"
+  "hash": "a3f3c23d458a1a86",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/": {
-  "hash": "5d374eaba3c29af6",
-  "lastmod": "2026-11-03"
+  "hash": "f445212e6a6f04a9",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/de/": {
-  "hash": "03ecfddd22976328",
-  "lastmod": "2026-11-03"
+  "hash": "05951230602077b9",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/es/": {
-  "hash": "5aea694fd474e1fb",
-  "lastmod": "2026-11-03"
+  "hash": "8777ef54e43ac2ff",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/fr/": {
-  "hash": "e5822b9123c78b1e",
-  "lastmod": "2026-11-03"
+  "hash": "a29ea5c069590ecc",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/ja/": {
-  "hash": "c666411d0f0acee5",
-  "lastmod": "2026-11-03"
+  "hash": "a602c54350878326",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/ko/": {
-  "hash": "0a965526edc3211a",
-  "lastmod": "2026-11-03"
+  "hash": "f1dc992c9d6d66e0",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/pt/": {
-  "hash": "4b3d99496a1cf0b4",
-  "lastmod": "2026-11-03"
+  "hash": "702c0a32c9433ba9",
+  "lastmod": "2026-12-06"
  },
  "/pdf/watermark/zh/": {
-  "hash": "6bdbeb174cf7315f",
-  "lastmod": "2026-11-03"
+  "hash": "42ec1805f8438b5a",
+  "lastmod": "2026-12-06"
  },
  "/pdf/zh/": {
   "hash": "54bd27195b68c95f",
@@ -2156,7 +2156,7 @@
   "lastmod": "2026-11-20"
  },
  "/privacy.html": {
-  "hash": "aea7ca217a7ad6c5",
+  "hash": "23d7235eeaccab26",
   "lastmod": "2026-12-06"
  },
  "/pt/": {

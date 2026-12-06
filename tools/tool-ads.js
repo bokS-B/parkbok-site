@@ -8,15 +8,18 @@ const script = fs.readFileSync(path.join(__dirname, '../assets/tool-ads.js'), 'u
 const revision = createHash('sha256').update(script).digest('hex').slice(0, 10);
 const adCss = `
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -26,26 +29,37 @@ const adCss = `
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
 `;
 
+function renderUnit(pagePath, slot, label, pos, id) {
+  return `
+  <section class="pb-tool-ad pb-tool-ad--${pos}" id="${id}" data-page-path="${pagePath}" data-ad-pos="${pos}" hidden aria-label="${label}">
+    <p class="pb-tool-ad__label">${label}</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="${slot}"></ins>
+  </section>`;
+}
+
 function toolAds(pagePath, css) {
   const page = placement(pagePath);
-  if (!page) return { css, adAfterHelp: '', pageScript: '', railProtection: '' };
+  if (!page) return { css, adTop: '', adMid: '', adAfterHelp: '', pageScript: '', railProtection: '' };
   const label = copy[page.lang][0];
   return {
     css: css + adCss,
-    adAfterHelp: `
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="${pagePath}" hidden aria-label="${label}">
-    <p class="pb-tool-ad__label">${label}</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="${page.slot}"></ins>
-  </section>`,
+    adTop: renderUnit(pagePath, page.slot, label, 'top', 'pb-tool-ad-top'),
+    adMid: renderUnit(pagePath, page.slot, label, 'mid', 'pb-tool-ad-mid'),
+    adAfterHelp: renderUnit(pagePath, page.slot, label, 'bottom', 'pb-tool-ad'),
     pageScript: '\n<script src="/assets/tool-ads.js?v=' + revision + '" defer></script>',
     railProtection: ' google-side-rail-overlap="false"'
   };

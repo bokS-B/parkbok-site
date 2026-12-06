@@ -389,15 +389,18 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
   .file-meta{display:none}
 }
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -407,10 +410,15 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
@@ -433,6 +441,10 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap" google-side-rail-overlap="false">
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/pdf/compress/zh/" data-ad-pos="top" hidden aria-label="广告">
+    <p class="pb-tool-ad__label">广告</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
   <nav class="crumbs" aria-label="导航路径"><ol><li><a href="/">首页</a></li><li><a href="/pdf/zh/">PDF 工具</a></li><li aria-current="page">压缩 PDF</li></ol></nav>
   <div class="tool-head"><h1>压缩 PDF</h1><p class="lead">减小 PDF 体积，方便发送和上传。</p></div>
   <section class="stage stage-in" id="in">
@@ -445,7 +457,6 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
     <ul class="file-list" id="files"></ul>
     <p class="status" id="in-status"></p>
   </section>
-  <div class="ad"></div>
   <section class="opts" id="opts" hidden></section>
   <section class="stage stage-out" id="out" hidden>
     <div class="result" id="result" hidden></div>
@@ -453,13 +464,17 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
     <div class="actions"><button class="btn-big" type="button" id="btn-primary" disabled>压缩</button><button class="btn ghost" type="button" id="btn-reset">重新开始</button></div>
     <p class="status" id="status"></p>
   </section>
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/pdf/compress/zh/" data-ad-pos="mid" hidden aria-label="广告">
+    <p class="pb-tool-ad__label">广告</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
   <nav class="chips next" aria-label="下一步工具"><a class="chip" href="/pdf/merge/zh/">合并 PDF</a><a class="chip" href="/pdf/split/zh/">拆分 PDF</a><a class="chip" href="/pdf/rotate/zh/">旋转 PDF</a><a class="chip" href="/pdf/extract-pages/zh/">提取 PDF 页面</a><a class="chip" href="/pdf/remove-pages/zh/">删除 PDF 页面</a></nav>
   <details class="about">
     <summary>使用方法</summary>
     <p>文件只在您的设备上处理，不会上传到任何服务器。</p>
     <dl class="faq"><dt>为什么文件没有变小？</dt><dd>压缩主要作用于照片和扫描件。只有文字和矢量图形的 PDF 几乎没有可缩减的内容，因此会原样返回。</dd><dt>文字会变模糊吗？</dt><dd>不会。只有图片会被缩小和重新编码，文字、字体和矢量图形保持不变。</dd><dt>该选哪个强度？</dt><dd>标准适合邮件和网页。强力用于追求最小文件、对画质要求不高的情况；轻度让图片尽量接近原样。</dd><dt>我的文件会被上传吗？</dt><dd>不会。PDF 在您的设备上压缩，不会发送到任何服务器。</dd></dl>
   </details>
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/pdf/compress/zh/" hidden aria-label="广告">
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/pdf/compress/zh/" data-ad-pos="bottom" hidden aria-label="广告">
     <p class="pb-tool-ad__label">广告</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
@@ -487,6 +502,6 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
 <script>window.PDFT_STRINGS={"name":"中文","dir":"ltr","selectFiles":"选择 PDF 文件","selectImages":"选择图片","dropText":"或将文件拖到这里 · 也支持粘贴","addMore":"继续添加","remove":"移除","filesCount":"{n} 个文件","fileCount":"1 个文件","processing":"处理中…","done":"完成","download":"下载","downloadAll":"下载 ZIP","startOver":"重新开始","errorType":"仅支持 {type} 文件。","errorEncrypted":"此 PDF 已加密，请先移除密码。","errorBroken":"文件已损坏或不是有效的 PDF。","errorEmpty":"请至少选择 {n} 个文件。","errorGeneric":"处理失败，请换一个文件重试。","pages":"{n} 页","page":"页","selectAll":"全选","clearAll":"清除选择","moveLeft":"左移","moveRight":"右移","moveUp":"上移","moveDown":"下移","rotate":"旋转","delete":"删除","restore":"恢复","drawHere":"在此手写签名","upload":"上传 PNG","clear":"清除","language":"语言","loadingLib":"加载中…","selected":"已选 {n} 页","morePages":"还有 {n} 页（无预览）","pageN":"第 {n} 页","preview":"预览","aboutLine":"文件只在您的设备上处理，不会上传到任何服务器。","aboutTitle":"使用方法","nextTools":"下一步工具","nextCompressPdf":"压缩 PDF","nextSignPdf":"给 PDF 签名或盖章"};window.PDFT_TOOL={"id":"compress","lang":"zh","langUrls":{"en":"/pdf/compress/","ko":"/pdf/compress/ko/","zh":"/pdf/compress/zh/","ja":"/pdf/compress/ja/","es":"/pdf/compress/es/","pt":"/pdf/compress/pt/","de":"/pdf/compress/de/","fr":"/pdf/compress/fr/"},"next":[{"id":"merge","url":"/pdf/merge/zh/","h1":"合并 PDF"},{"id":"split","url":"/pdf/split/zh/","h1":"拆分 PDF"},{"id":"rotate","url":"/pdf/rotate/zh/","h1":"旋转 PDF"},{"id":"extract-pages","url":"/pdf/extract-pages/zh/","h1":"提取 PDF 页面"},{"id":"remove-pages","url":"/pdf/remove-pages/zh/","h1":"删除 PDF 页面"}],"strings":{"title":"压缩 PDF – 免费在线减小 PDF 文件大小","h1":"压缩 PDF","line":"减小 PDF 体积，方便发送和上传。","description":"免费在线压缩 PDF。选择压缩强度，缩小 PDF 中的图片，然后下载更小的文件。全部在浏览器中完成，不上传任何文件，无需注册。","buttonText":"选择 PDF 文件","runText":"压缩","resultName":"压缩","options":{"level":{"label":"压缩强度","choices":{"low":"轻度 – 画质优先","medium":"标准 – 推荐","high":"强力 – 文件最小"},"help":"缩小 PDF 中的图片并重新保存为 JPEG，文字保持清晰。"}},"noteSaved":"{before} → {after}（−{pct}%）","noteSame":"此 PDF 无法再缩小（{size}），将按原样下载。","noteNoImages":"没有可压缩的图片。纯文字 PDF 本身已经很小（{size}）。","faq":[["为什么文件没有变小？","压缩主要作用于照片和扫描件。只有文字和矢量图形的 PDF 几乎没有可缩减的内容，因此会原样返回。"],["文字会变模糊吗？","不会。只有图片会被缩小和重新编码，文字、字体和矢量图形保持不变。"],["该选哪个强度？","标准适合邮件和网页。强力用于追求最小文件、对画质要求不高的情况；轻度让图片尽量接近原样。"],["我的文件会被上传吗？","不会。PDF 在您的设备上压缩，不会发送到任何服务器。"]]}};</script>
 <script src="/pdf/pdf-tools.js" defer></script>
 <script src="/pdf/tools/compress.js" defer></script>
-<script src="/assets/tool-ads.js?v=cfaea7bc32" defer></script>
+<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
 </body>
 </html>

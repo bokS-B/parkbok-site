@@ -15,7 +15,7 @@
 <body class="page-image" data-image-tool="{{toolId}}">
 {{shell_header}}
 <!-- tool:start -->
-<main class="wrap image-workspace"{{railProtection}}>
+<main class="wrap image-workspace"{{railProtection}}>{{adTop}}
   {{crumbs}}
   <div class="tool-head"><h1>{{h1}}</h1><p class="lead">{{line}}</p></div>
   <div class="image-workbench">
@@ -30,7 +30,6 @@
     <ul class="file-list" id="files"></ul>
     <p class="status" id="in-status" role="status" aria-live="polite" aria-atomic="true"></p>
 {{sample}}  </section>
-  <div class="ad"></div>
   <section class="opts" id="opts" hidden></section>
   <section class="stage stage-out" id="out" hidden>
     <div class="result" id="result" hidden></div>
@@ -38,7 +37,7 @@
     <div class="actions"><button class="btn-big" type="button" id="btn-primary" disabled>{{runText}}</button><button class="btn ghost" type="button" id="btn-download-warning" hidden>{{downloadOversized}}</button><button class="btn ghost" type="button" id="btn-reset">{{startOver}}</button></div>
     <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
-  </div>
+  </div>{{adMid}}
   <nav class="chips next" aria-label="{{nextTools}}"><span class="next-label">{{nextTools}}</span>{{nextChips}}</nav>
   <details class="about">
     <summary>{{aboutTitle}}</summary>

@@ -332,15 +332,18 @@ body.busy .actions .btn{opacity:.6;pointer-events:none}
   .type-text .opts .presets::-webkit-scrollbar{display:none}
 }
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -350,10 +353,15 @@ body.busy .actions .btn{opacity:.6;pointer-events:none}
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
@@ -375,6 +383,12 @@ body.busy .actions .btn{opacity:.6;pointer-events:none}
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap" google-side-rail-overlap="false">
+<!-- page-ad-top -->
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/text/remove-line-breaks.html" data-ad-pos="top" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-top -->
   <div class="tool-head">
     <h1>줄바꿈 제거</h1>
     <p class="lead">복사한 글을 붙여 넣고 끊긴 줄바꿈을 지워 문장을 이어 받으세요. 한글 파일은 <a href="/hwp/#from-line-breaks">HWP 뷰어</a>에서 본문을 복사하세요.</p>
@@ -414,7 +428,13 @@ body.busy .actions .btn{opacity:.6;pointer-events:none}
     <a class="chip" href="/text/list-to-line.html">목록 ↔ 한 줄</a>
   </nav>
 
-  <details class="about">
+  <!-- page-ad-mid -->
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/text/remove-line-breaks.html" data-ad-pos="mid" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-mid -->
+<details class="about">
     <summary>사용법 · 자주 묻는 질문</summary>
 <article class="card">
     <h2 style="margin-top:0">언제 쓰나요</h2>
@@ -440,11 +460,11 @@ body.busy .actions .btn{opacity:.6;pointer-events:none}
   </article>
   </details>
 <!-- guide-ad -->
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/text/remove-line-breaks.html" hidden aria-label="광고">
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/text/remove-line-breaks.html" data-ad-pos="bottom" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
-<script src="/assets/tool-ads.js?v=cfaea7bc32" defer></script>
+<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
 <!-- /guide-ad -->
 </main>
 <!-- shell:footer -->

@@ -305,15 +305,18 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   .seller-panel{padding:16px}
 }
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -323,10 +326,15 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
@@ -348,6 +356,12 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap" google-side-rail-overlap="false">
+<!-- page-ad-top -->
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/seller/margin-calculator/" data-ad-pos="top" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-top -->
   <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/seller/">온라인 셀러 스튜디오</a></li><li aria-current="page">마진·정산 계산기</li></ol></nav>
   <div class="tool-head">
     <h1>스마트스토어·쿠팡 마진 계산기</h1>
@@ -446,7 +460,13 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
     <a class="chip" href="/guide/smartstore-coupang-image-size.html">쇼핑몰 이미지 규격 가이드</a>
   </nav>
 
-  <details class="about" open>
+  <!-- page-ad-mid -->
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/seller/margin-calculator/" data-ad-pos="mid" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-mid -->
+<details class="about" open>
     <summary>오픈마켓 마진 계산할 때 자주 놓치는 3가지</summary>
     <p>온라인 판매 초기에 매출은 늘어나는데 통장에 돈이 남지 않는 가장 흔한 원인은 <strong>무료배송 택배비 누락, 마켓 수수료의 부가세(VAT 10%) 미반영, 광고비 손익분기 미계산</strong> 세 가지입니다.</p>
     <dl class="faq">
@@ -459,11 +479,11 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
     </dl>
   </details>
 <!-- guide-ad -->
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/seller/margin-calculator/" hidden aria-label="광고">
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/seller/margin-calculator/" data-ad-pos="bottom" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
-<script src="/assets/tool-ads.js?v=cfaea7bc32" defer></script>
+<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
 <!-- /guide-ad -->
 </main>
 <script src="/seller/margin-calc.js" defer></script>

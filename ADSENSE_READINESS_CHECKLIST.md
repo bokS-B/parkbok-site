@@ -260,3 +260,4 @@ Google의 인증 메시지 제공은 [공식 CMP 안내](https://support.google.
 - `privacy.html` 최근 변경일(2026-12-06) 및 한·영 광고 대상 범위 안내 갱신
 
 - 2026-12-06 2차 확장(313쪽 → 318쪽): 실무 해결 한국어 가이드 5편 추가 (`online-seller-margin-guide`, `smartstore-invoice-excel-errors`, `iphone-heic-to-jpg-batch`, `pdf-copy-remove-line-breaks`, `phone-photo-to-scan-pdf`, 총 16편). `privacy.html` 한·영 가이드 편수 갱신 완료.
+- 2026-12-06 3차 확장(페이지당 수동 1슬롯 → OP.GG형 상·중·하 3슬롯): `tools/tool-ads.js`, `assets/tool-ads.js`, `pdf/image/color` 템플릿, `tools/build-site.js` 갱신 (`pb-tool-ad-top` 970×90/320×50, `pb-tool-ad-mid` 970×90/320×100, `pb-tool-ad` 970×280/320×100 + 와이드 자동 사이드 레일). 도구 작업 영역 내부(`#in`~`#out`)에는 배치하지 않음.

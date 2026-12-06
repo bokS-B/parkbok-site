@@ -270,15 +270,18 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 <!-- /shell:head-common -->
 <style id="page-css">
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -288,10 +291,15 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
@@ -312,7 +320,14 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-<main class="wrap" google-side-rail-overlap="false"><article class="card">
+<main class="wrap" google-side-rail-overlap="false">
+<!-- page-ad-top -->
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/guide/reduce-attachment-file-size.html" data-ad-pos="top" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-top -->
+<article class="card">
 <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/guide/">가이드</a></li><li aria-current="page">관공서 첨부파일 용량 줄이기</li></ol></nav>
 <h1>정부24·홈택스·취업사이트 첨부파일 용량 초과 해결법</h1>
 
@@ -332,6 +347,12 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
     <a href="/pdf/merge/ko/">PDF 합치기 도구</a>에서 제출 순서대로 위아래 정렬한 뒤 병합하고, 필요 없는 표지나 빈 쪽은 <a href="/pdf/remove-pages/ko/">PDF 페이지 삭제 도구</a>로 덜어내면 용량까지 함께 줄어듭니다.</li>
 </ol>
 
+<!-- page-ad-mid -->
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/guide/reduce-attachment-file-size.html" data-ad-pos="mid" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-mid -->
 <h2>제출 전 글자 가독성 체크 포인트</h2>
 <ul>
   <li>서류 사진을 100KB 이하로 극단적으로 줄여야 할 때는 원본 가로·세로 픽셀 자체가 4000px 이상이면 품질만 낮춰서는 글자가 뭉개질 수 있습니다. 먼저 <a href="/image/image-resize/ko/">이미지 크기 조절</a>에서 긴 변을 <code>1200~1600px</code> 수준으로 줄인 뒤 압축하면 작은 숫자와 직인까지 훨씬 또렷하게 남습니다.</li>
@@ -341,11 +362,11 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 <p style="margin-top:24px"><a class="btn" href="/image/image-compress/ko/?maxKb=200">지금 첨부 이미지 용량 줄이기 →</a> <a class="btn ghost" href="/pdf/merge/ko/">제출용 PDF 하나로 합치기 →</a></p>
 </article>
 <!-- guide-ad -->
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/guide/reduce-attachment-file-size.html" hidden aria-label="광고">
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/guide/reduce-attachment-file-size.html" data-ad-pos="bottom" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
-<script src="/assets/tool-ads.js?v=cfaea7bc32" defer></script>
+<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
 <!-- /guide-ad -->
 </main>
 <!-- shell:footer -->

@@ -604,15 +604,18 @@ body[data-image-tool="image-compress"] .target-select{display:none}
  body[data-image-tool="image-compress"]:not(.has-input) .stage-out .actions{display:none}
 }
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -622,10 +625,15 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
@@ -648,6 +656,10 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap image-workspace" google-side-rail-overlap="false">
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/image/svg-to-png/pt/" data-ad-pos="top" hidden aria-label="Publicidade">
+    <p class="pb-tool-ad__label">Publicidade</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
   <nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="/">Início</a></li><li><a href="/image/pt/">Ferramentas de imagem</a></li><li aria-current="page">SVG para PNG</li></ol></nav>
   <div class="tool-head"><h1>SVG para PNG</h1><p class="lead">SVG em imagens PNG nítidas</p></div>
   <div class="image-workbench">
@@ -662,7 +674,6 @@ body[data-image-tool="image-compress"] .target-select{display:none}
     <ul class="file-list" id="files"></ul>
     <p class="status" id="in-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
-  <div class="ad"></div>
   <section class="opts" id="opts" hidden></section>
   <section class="stage stage-out" id="out" hidden>
     <div class="result" id="result" hidden></div>
@@ -671,13 +682,17 @@ body[data-image-tool="image-compress"] .target-select{display:none}
     <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
   </div>
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/image/svg-to-png/pt/" data-ad-pos="mid" hidden aria-label="Publicidade">
+    <p class="pb-tool-ad__label">Publicidade</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
   <nav class="chips next" aria-label="Próximas ferramentas"><span class="next-label">Próximas ferramentas</span><a class="chip" href="/image/png-to-jpg/pt/">PNG para JPG</a><a class="chip" href="/image/image-resize/pt/">Redimensionar imagem</a><a class="chip" href="/image/favicon/pt/">Gerador de favicon</a><a class="chip" href="/image/jpg-to-png/pt/">JPG para PNG</a><a class="chip" href="/image/webp-to-jpg/pt/">WebP para JPG</a></nav>
   <details class="about">
     <summary>Como funciona</summary>
     <p>Suas imagens são processadas no seu dispositivo e nunca são enviadas a um servidor.</p>
     <dl class="faq"><dt>Qual tamanho devo escolher?</dt><dd>Digite a largura necessária; a altura é calculada pela proporção do SVG. Escolha 2x ou 3x para uma imagem mais nítida em telas de alta resolução.</dd><dt>Meus arquivos são enviados?</dt><dd>Não. Cada SVG é desenhado no seu dispositivo pelo navegador e nunca vai para um servidor.</dd></dl>
   </details>
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/image/svg-to-png/pt/" hidden aria-label="Publicidade">
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/image/svg-to-png/pt/" data-ad-pos="bottom" hidden aria-label="Publicidade">
     <p class="pb-tool-ad__label">Publicidade</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
@@ -706,6 +721,6 @@ Feitas pelo PARKBOK Studio.</p>
 <script src="/image/img-tools.js?v=730092cdb1" defer></script>
 
 <script src="/image/tools/svg-to-png.js?v=6ddf486b80" defer></script>
-<script src="/assets/tool-ads.js?v=cfaea7bc32" defer></script>
+<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
 </body>
 </html>

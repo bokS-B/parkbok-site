@@ -1,4 +1,4 @@
-// Manual AdSense placement: one unit below the help section of selected tool pages and HWP help articles.
+// Manual AdSense placement: up to three units per page (top, mid-page and bottom) on selected tool pages and practical guides.
 (function () {
   'use strict';
 
@@ -73,14 +73,16 @@
 
   const client = 'ca-pub-1415309581345613';
   const loaderId = 'pb-tool-ads-loader';
-  const sections = document.querySelectorAll('#pb-tool-ad');
-  if (sections.length !== 1) return;
-  const section = sections[0];
-  const units = section.querySelectorAll('ins.adsbygoogle');
-  if (section.dataset.pagePath !== location.pathname || units.length !== 1 ||
-      units[0].dataset.adClient !== client || !/^\d{10}$/.test(units[0].dataset.adSlot || '') ||
-      document.getElementById(loaderId)) return;
-  const sectionStyle = section.style.cssText;
+  const rawSections = document.querySelectorAll('section.pb-tool-ad');
+  const sections = Array.prototype.slice.call(rawSections.length ? rawSections : document.querySelectorAll('#pb-tool-ad'));
+  if (sections.length < 1 || sections.length > 3 || document.getElementById(loaderId)) return;
+  for (let i = 0; i < sections.length; i++) {
+    const units = sections[i].querySelectorAll('ins.adsbygoogle');
+    if (sections[i].dataset.pagePath !== location.pathname || units.length !== 1 ||
+        units[0].dataset.adClient !== client || !/^\d{10}$/.test(units[0].dataset.adSlot || '')) return;
+  }
+  const section = sections[sections.length - 1];
+  const sectionStyles = sections.map(s => s.style.cssText);
 
   const query = new URLSearchParams(location.search);
   function internalVisit() {
@@ -107,7 +109,7 @@
 
   function pauseAds() {
     (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 1;
-    section.hidden = true;
+    for (let i = 0; i < sections.length; i++) sections[i].hidden = true;
   }
 
   function queueConsent(key, callback) {
@@ -148,8 +150,10 @@
     if (requested) return;
     try {
       requested = true;
-      section.style.cssText = sectionStyle;
-      section.hidden = false;
+      for (let i = 0; i < sections.length; i++) {
+        sections[i].style.cssText = sectionStyles[i];
+        sections[i].hidden = false;
+      }
       window.adsbygoogle.pauseAdRequests = 0;
     } catch (_) {
       pauseAds();
@@ -231,14 +235,16 @@
       if (probe) section.dataset.pbAdApi = 'ready';
       addPrivacyControl();
     });
-    // Google's async tag supports registering a slot while ad requests are paused.
-    // Keep its width measurable for responsive sizing without showing an empty box.
-    section.style.maxHeight = '0';
-    section.style.overflow = 'hidden';
-    section.style.visibility = 'hidden';
-    section.style.marginBlock = '0';
-    section.hidden = false;
-    window.adsbygoogle.push({});
+    // Google's async tag supports registering slots while ad requests are paused.
+    // Keep their widths measurable for responsive sizing without showing empty boxes.
+    for (let i = 0; i < sections.length; i++) {
+      sections[i].style.maxHeight = '0';
+      sections[i].style.overflow = 'hidden';
+      sections[i].style.visibility = 'hidden';
+      sections[i].style.marginBlock = '0';
+      sections[i].hidden = false;
+      window.adsbygoogle.push({});
+    }
     if (probe) section.dataset.pbAdCheck = 'queued-paused';
   } catch (_) {
     pauseAds();

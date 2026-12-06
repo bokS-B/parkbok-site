@@ -15,7 +15,7 @@
 <body class="page-pdf">
 {{shell_header}}
 <!-- tool:start -->
-<main class="wrap"{{railProtection}}>
+<main class="wrap"{{railProtection}}>{{adTop}}
   {{crumbs}}
   <div class="tool-head"><h1>{{h1}}</h1><p class="lead">{{line}}</p></div>
   <section class="stage stage-in" id="in">
@@ -28,14 +28,13 @@
     <ul class="file-list" id="files"></ul>
     <p class="status" id="in-status"></p>
   </section>
-  <div class="ad"></div>
   <section class="opts" id="opts" hidden></section>
   <section class="stage stage-out" id="out" hidden>
     <div class="result" id="result" hidden></div>
     <div class="progress" id="progress" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track"><div class="bar"></div></div><span class="ptxt"></span></div>
     <div class="actions"><button class="btn-big" type="button" id="btn-primary" disabled>{{runText}}</button><button class="btn ghost" type="button" id="btn-reset">{{startOver}}</button></div>
     <p class="status" id="status"></p>
-  </section>
+  </section>{{adMid}}
   <nav class="chips next" aria-label="{{nextTools}}">{{nextChips}}</nav>
   <details class="about">
     <summary>{{aboutTitle}}</summary>

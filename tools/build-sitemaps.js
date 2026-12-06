@@ -36,7 +36,9 @@ const urlOf = rel => '/' + rel.replace(/(^|\/)index\.html$/, '$1');
 const attr = (s, re) => { const m = s.match(re); return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : ''; };
 function content(s){
   const body = (s.match(/<main[\s>][\s\S]*<\/main>/) || s.match(/<body[\s\S]*<\/body>/) || [s])[0];
-  return body.replace(/ google-side-rail-overlap="false"/g, '').replace(/<!-- \/?guide-ad -->/g, '').replace(/<section class="pb-tool-ad"[\s\S]*?<\/section>/g, '')
+  return body.replace(/ google-side-rail-overlap="false"/g, '')
+    .replace(/<!-- \/?(?:guide-ad|page-ad-top|page-ad-mid) -->/g, '')
+    .replace(/<section class="pb-tool-ad(?:\s[^"]*)?"[\s\S]*?<\/section>/g, '')
     .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<nav[\s\S]*?<\/nav>/g, '').replace(/\s+/g, ' ').trim();
 }
 const hashOf = s => crypto.createHash('sha256').update(attr(s, /<title>([^<]*)<\/title>/) + '\n' + attr(s, /<meta name="description" content="([^"]*)"/) + '\n' + content(s)).digest('hex').slice(0, 16);

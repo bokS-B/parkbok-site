@@ -365,15 +365,18 @@ button.c-preview{cursor:pointer}
 .swatches a:hover{border-color:var(--ink)}
 .swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -383,10 +386,15 @@ button.c-preview{cursor:pointer}
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
@@ -409,10 +417,17 @@ button.c-preview{cursor:pointer}
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap" google-side-rail-overlap="false">
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/color/picker/" data-ad-pos="top" hidden aria-label="Advertisements">
+    <p class="pb-tool-ad__label">Advertisements</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/color/">Color tools</a></li><li aria-current="page">Color Picker from Image</li></ol></nav>
   <div class="tool-head"><h1>Color Picker from Image</h1><p class="lead">Choose a photo, click a point, and copy its HEX or RGB color code.</p></div>
   <section class="tool" id="app"><div class="pk-sample" id="pk-sample"><img src="/color/assets/picker-sunset.svg" width="144" height="96" alt="Peach sunset with a yellow sun, pink hills and teal water"><div class="pk-sample-copy"><strong>Start with an example</strong><p>Try an illustration, a photo or a logo. Your palette appears automatically.</p><div class="pk-sample-options"><button type="button" class="btn ghost sm" id="pk-try-sample">Illustration</button><button type="button" class="btn ghost sm" data-sample="/color/assets/picker-earthrise.jpg">Photo</button><button type="button" class="btn ghost sm" data-sample="/color/assets/picker-logo.svg">Logo</button></div><p class="pk-sample-credit">Photo: <a href="https://images.nasa.gov/details/as08-14-2383" target="_blank" rel="noopener">NASA / Apollo 8</a></p></div></div></section>
-  <div class="ad"></div>
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/color/picker/" data-ad-pos="mid" hidden aria-label="Advertisements">
+    <p class="pb-tool-ad__label">Advertisements</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
   <nav class="chips next" aria-label="Next tools"><a class="chip" href="/color/converter/">Color converter</a><a class="chip" href="/color/palette/">Color palette generator</a><a class="chip" href="/color/contrast/">Color contrast checker</a><a class="chip" href="/color/gradient/">CSS gradient generator</a></nav>
   <section class="picker-how-to" aria-labelledby="picker-how-to-title">
     <h2 id="picker-how-to-title">How to pick and copy a color from an image</h2>
@@ -424,7 +439,7 @@ button.c-preview{cursor:pointer}
     <p>Colors are calculated in your browser, and images you open are never uploaded to a server.</p>
     <dl class="faq"><dt>How do I pick an exact pixel color?</dt><dd>Click or drag on the image to inspect the original pixel, even when the preview is smaller. Use the arrow keys to move 1 pixel, Shift + arrow to move 10, and Enter to save. Values use the browser’s sRGB canvas conversion, not raw file bytes.</dd><dt>How is the automatic palette different?</dt><dd>Up to 5 representative colors are calculated from sampled groups of similar colors. These averages may not match an individual pixel. Click the image when you need a specific pixel. Images with fewer colors retain their actual count.</dd><dt>What happens to transparent pixels?</dt><dd>Fully transparent pixels are excluded. Partially transparent pixels are composited on white, matching the image preview; the selected pixel’s opacity is shown.</dd><dt>Can I turn image colors into a website design?</dt><dd>Choose a website, shop or planner preview. With 5 distinct colors, open the template editor to adjust roles, check contrast, and export HTML and CSS. The 5 source colors stay unchanged.</dd><dt>Can I export without opening the template editor?</dt><dd>Copy HEX, CSS variables or JSON directly, or save a palette PNG. CSS and JSON also include the assigned template roles when the palette has 5 colors. Images and filenames are not included.</dd><dt>Are images uploaded?</dt><dd>Files are decoded and processed in your browser. No image upload is needed. Images up to 50 MiB, 64 megapixels and 16,384 pixels per side are accepted, subject to browser memory and format support. EXIF orientation is applied by the browser decoder.</dd></dl>
   </details>
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/color/picker/" hidden aria-label="Advertisements">
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/color/picker/" data-ad-pos="bottom" hidden aria-label="Advertisements">
     <p class="pb-tool-ad__label">Advertisements</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
@@ -456,6 +471,6 @@ Made by PARKBOK Studio.</p>
 <script src="/color/palette-import.js?v=0a3020c6" defer></script>
 <script src="/color/picker-core.js?v=e21acf74" defer></script>
 <script src="/color/tools/picker.js?v=a32134ce" defer></script>
-<script src="/assets/tool-ads.js?v=cfaea7bc32" defer></script>
+<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
 </body>
 </html>

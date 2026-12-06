@@ -270,15 +270,18 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 <!-- /shell:head-common -->
 <style id="page-css">
 .pb-tool-ad {
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
   border-radius: var(--r-big);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .35rem .75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-caption);
@@ -288,10 +291,15 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   width: 100%;
   height: 280px;
 }
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
 @media (max-width: 1023px) {
   .pb-tool-ad { width: min(100%, 320px); }
   .pb-tool-ad__label { padding-block: .25rem; }
   .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
@@ -312,7 +320,14 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-<main class="wrap" google-side-rail-overlap="false"><article class="card">
+<main class="wrap" google-side-rail-overlap="false">
+<!-- page-ad-top -->
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/guide/split-tall-detail-image.html" data-ad-pos="top" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-top -->
+<article class="card">
 <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/guide/">가이드</a></li><li aria-current="page">상세페이지 긴 이미지 분할법</li></ol></nav>
 <h1>쇼핑몰 상세페이지 긴 이미지 안 깨지게 자동 분할·저장하는 법</h1>
 
@@ -327,6 +342,12 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   <li><strong>부분 수정 편리:</strong> 배송 안내나 이벤트 배너만 바뀔 때 전체 이미지를 다시 올리지 않고 해당 순번 조각만 교체하면 됩니다.</li>
 </ul>
 
+<!-- page-ad-mid -->
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/guide/split-tall-detail-image.html" data-ad-pos="mid" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-mid -->
 <h2>포토샵 슬라이스 없이 5초 만에 순서대로 자르는 순서</h2>
 <ol>
   <li><a href="/image/detail-image-split/ko/">상세페이지 긴 이미지 분할 도구</a>에 작업한 상세페이지 원본 파일(PNG·JPG)을 넣습니다.</li>
@@ -345,11 +366,11 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 <p style="margin-top:24px"><a class="btn" href="/image/detail-image-split/ko/">상세페이지 이미지 분할 도구 열기 →</a> <a class="btn ghost" href="/guide/smartstore-coupang-image-size.html">대표이미지 1000×1000 가이드 보기 →</a></p>
 </article>
 <!-- guide-ad -->
-  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/guide/split-tall-detail-image.html" hidden aria-label="광고">
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/guide/split-tall-detail-image.html" data-ad-pos="bottom" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
-<script src="/assets/tool-ads.js?v=cfaea7bc32" defer></script>
+<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
 <!-- /guide-ad -->
 </main>
 <!-- shell:footer -->
