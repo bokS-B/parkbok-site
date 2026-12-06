@@ -7,7 +7,8 @@
     "pages": "{n} pages", "page": "Page", "selectAll": "Select all", "clearAll": "Clear all", "moveLeft": "Move left", "moveRight": "Move right", "moveUp": "Move up", "moveDown": "Move down", "rotate": "Rotate", "delete": "Delete", "restore": "Restore",
     "drawHere": "Draw your signature here", "upload": "Upload PNG", "clear": "Clear", "language": "Language", "loadingLib": "Loading…", "selected": "{n} selected", "morePages": "+{n} more pages (no preview)", "pageN": "Page {n}", "preview": "Preview",
     "hub": { "title": "Free PDF Tools Online – Merge, Split, Compress, Convert", "h1": "PDF tools", "line": "Free, in your browser. Files never leave your device.", "description": "Free online PDF tools: merge, split, compress, rotate, convert and more. Everything runs in your browser – no upload, no sign-up, no limits." },
-    "aboutLine": "Your files are processed on your device and are never uploaded to a server.", "aboutTitle": "How it works", "nextTools": "Next tools"
+    "aboutLine": "Your files are processed on your device and are never uploaded to a server.", "aboutTitle": "How it works", "nextTools": "Next tools",
+    "nextCompressPdf": "Compress PDF", "nextSignPdf": "Sign or stamp PDF"
   },
   "ko": {
     "name": "한국어", "dir": "ltr",
@@ -17,7 +18,8 @@
     "pages": "{n}쪽", "page": "쪽", "selectAll": "전체 선택", "clearAll": "선택 해제", "moveLeft": "왼쪽으로", "moveRight": "오른쪽으로", "moveUp": "위로", "moveDown": "아래로", "rotate": "회전", "delete": "삭제", "restore": "되돌리기",
     "drawHere": "여기에 서명을 그리세요", "upload": "PNG 올리기", "clear": "지우기", "language": "언어", "loadingLib": "불러오는 중…", "selected": "{n}쪽 선택", "morePages": "+{n}쪽 더 (미리보기 없음)", "pageN": "{n}쪽", "preview": "미리보기",
     "hub": { "title": "PDF 도구 – 합치기·나누기·압축·변환 무료 온라인", "h1": "PDF 도구", "line": "PDF를 넣고 합치기·나누기·압축·변환 — 파일은 서버로 가지 않습니다.", "description": "PDF 합치기·나누기·압축·회전·페이지 정리·서명·이미지 변환을 설치 없이 무료로 쓰세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 처리됩니다." },
-    "aboutLine": "파일은 내 기기 안에서만 처리되며 서버로 전송되지 않습니다.", "aboutTitle": "사용 방법", "nextTools": "다음 도구"
+    "aboutLine": "파일은 내 기기 안에서만 처리되며 서버로 전송되지 않습니다.", "aboutTitle": "사용 방법", "nextTools": "다음 도구",
+    "nextCompressPdf": "PDF 용량 줄이기", "nextSignPdf": "PDF 서명·도장 넣기"
   },
   "zh": {
     "name": "中文", "dir": "ltr",
@@ -27,7 +29,8 @@
     "pages": "{n} 页", "page": "页", "selectAll": "全选", "clearAll": "清除选择", "moveLeft": "左移", "moveRight": "右移", "moveUp": "上移", "moveDown": "下移", "rotate": "旋转", "delete": "删除", "restore": "恢复",
     "drawHere": "在此手写签名", "upload": "上传 PNG", "clear": "清除", "language": "语言", "loadingLib": "加载中…", "selected": "已选 {n} 页", "morePages": "还有 {n} 页（无预览）", "pageN": "第 {n} 页", "preview": "预览",
     "hub": { "title": "免费在线 PDF 工具 – 合并、拆分、压缩、转换", "h1": "PDF 工具", "line": "免费、在浏览器中完成，文件不会离开您的设备。", "description": "免费在线 PDF 工具：合并、拆分、压缩、旋转、转换等。全部在浏览器中运行，无需上传，无需注册，没有限制。" },
-    "aboutLine": "文件只在您的设备上处理，不会上传到任何服务器。", "aboutTitle": "使用方法", "nextTools": "下一步工具"
+    "aboutLine": "文件只在您的设备上处理，不会上传到任何服务器。", "aboutTitle": "使用方法", "nextTools": "下一步工具",
+    "nextCompressPdf": "压缩 PDF", "nextSignPdf": "给 PDF 签名或盖章"
   },
   "ja": {
     "name": "日本語", "dir": "ltr",
@@ -37,7 +40,8 @@
     "pages": "{n}ページ", "page": "ページ", "selectAll": "すべて選択", "clearAll": "選択解除", "moveLeft": "左へ", "moveRight": "右へ", "moveUp": "上へ", "moveDown": "下へ", "rotate": "回転", "delete": "削除", "restore": "元に戻す",
     "drawHere": "ここに署名を書いてください", "upload": "PNGを選択", "clear": "消す", "language": "言語", "loadingLib": "読み込み中…", "selected": "{n}ページ選択", "morePages": "他{n}ページ（プレビューなし）", "pageN": "{n}ページ", "preview": "プレビュー",
     "hub": { "title": "無料PDFツール – 結合・分割・圧縮・変換をブラウザで", "h1": "PDFツール", "line": "無料・インストール不要。ファイルは端末の外に出ません。", "description": "無料のオンラインPDFツール。結合、分割、圧縮、回転、変換などをブラウザ内で処理。アップロードなし、登録なし、制限なし。" },
-    "aboutLine": "ファイルはお使いの端末内だけで処理され、サーバーには送信されません。", "aboutTitle": "使い方", "nextTools": "次のツール"
+    "aboutLine": "ファイルはお使いの端末内だけで処理され、サーバーには送信されません。", "aboutTitle": "使い方", "nextTools": "次のツール",
+    "nextCompressPdf": "PDF を圧縮", "nextSignPdf": "PDF に署名・押印"
   },
   "es": {
     "name": "Español", "dir": "ltr",
@@ -47,7 +51,8 @@
     "pages": "{n} páginas", "page": "Página", "selectAll": "Seleccionar todo", "clearAll": "Quitar selección", "moveLeft": "Mover a la izquierda", "moveRight": "Mover a la derecha", "moveUp": "Subir", "moveDown": "Bajar", "rotate": "Girar", "delete": "Eliminar", "restore": "Restaurar",
     "drawHere": "Dibuja tu firma aquí", "upload": "Subir PNG", "clear": "Borrar", "language": "Idioma", "loadingLib": "Cargando…", "selected": "{n} seleccionadas", "morePages": "+{n} páginas más (sin vista previa)", "pageN": "Página {n}", "preview": "Vista previa",
     "hub": { "title": "Herramientas PDF gratis online – Unir, dividir, comprimir, convertir", "h1": "Herramientas PDF", "line": "Gratis y en tu navegador. Tus archivos no salen de tu dispositivo.", "description": "Herramientas PDF gratuitas: unir, dividir, comprimir, girar, convertir y más. Todo se procesa en tu navegador, sin subir archivos, sin registro y sin límites." },
-    "aboutLine": "Tus archivos se procesan en tu dispositivo y nunca se suben a un servidor.", "aboutTitle": "Cómo funciona", "nextTools": "Siguientes herramientas"
+    "aboutLine": "Tus archivos se procesan en tu dispositivo y nunca se suben a un servidor.", "aboutTitle": "Cómo funciona", "nextTools": "Siguientes herramientas",
+    "nextCompressPdf": "Comprimir PDF", "nextSignPdf": "Firmar o sellar PDF"
   },
   "pt": {
     "name": "Português", "dir": "ltr",
@@ -57,7 +62,8 @@
     "pages": "{n} páginas", "page": "Página", "selectAll": "Selecionar tudo", "clearAll": "Limpar seleção", "moveLeft": "Mover para a esquerda", "moveRight": "Mover para a direita", "moveUp": "Subir", "moveDown": "Descer", "rotate": "Girar", "delete": "Excluir", "restore": "Restaurar",
     "drawHere": "Desenhe sua assinatura aqui", "upload": "Enviar PNG", "clear": "Apagar", "language": "Idioma", "loadingLib": "Carregando…", "selected": "{n} selecionadas", "morePages": "+{n} páginas (sem prévia)", "pageN": "Página {n}", "preview": "Prévia",
     "hub": { "title": "Ferramentas PDF grátis online – Juntar, dividir, comprimir, converter", "h1": "Ferramentas PDF", "line": "Grátis e no seu navegador. Seus arquivos não saem do seu dispositivo.", "description": "Ferramentas PDF gratuitas: juntar, dividir, comprimir, girar, converter e mais. Tudo roda no navegador, sem upload, sem cadastro e sem limites." },
-    "aboutLine": "Seus arquivos são processados no seu dispositivo e nunca são enviados a um servidor.", "aboutTitle": "Como funciona", "nextTools": "Próximas ferramentas"
+    "aboutLine": "Seus arquivos são processados no seu dispositivo e nunca são enviados a um servidor.", "aboutTitle": "Como funciona", "nextTools": "Próximas ferramentas",
+    "nextCompressPdf": "Comprimir PDF", "nextSignPdf": "Assinar ou carimbar PDF"
   },
   "de": {
     "name": "Deutsch", "dir": "ltr",
@@ -67,7 +73,8 @@
     "pages": "{n} Seiten", "page": "Seite", "selectAll": "Alle auswählen", "clearAll": "Auswahl aufheben", "moveLeft": "Nach links", "moveRight": "Nach rechts", "moveUp": "Nach oben", "moveDown": "Nach unten", "rotate": "Drehen", "delete": "Löschen", "restore": "Wiederherstellen",
     "drawHere": "Unterschrift hier zeichnen", "upload": "PNG hochladen", "clear": "Löschen", "language": "Sprache", "loadingLib": "Wird geladen…", "selected": "{n} ausgewählt", "morePages": "+{n} weitere Seiten (ohne Vorschau)", "pageN": "Seite {n}", "preview": "Vorschau",
     "hub": { "title": "Kostenlose PDF-Tools online – Zusammenfügen, Teilen, Komprimieren, Umwandeln", "h1": "PDF-Tools", "line": "Kostenlos, direkt im Browser. Deine Dateien verlassen dein Gerät nicht.", "description": "Kostenlose PDF-Tools: zusammenfügen, teilen, komprimieren, drehen, umwandeln und mehr. Alles läuft im Browser – kein Upload, keine Anmeldung, keine Limits." },
-    "aboutLine": "Deine Dateien werden auf deinem Gerät verarbeitet und nie auf einen Server hochgeladen.", "aboutTitle": "So funktioniert es", "nextTools": "Weitere Tools"
+    "aboutLine": "Deine Dateien werden auf deinem Gerät verarbeitet und nie auf einen Server hochgeladen.", "aboutTitle": "So funktioniert es", "nextTools": "Weitere Tools",
+    "nextCompressPdf": "PDF komprimieren", "nextSignPdf": "PDF unterschreiben"
   },
   "fr": {
     "name": "Français", "dir": "ltr",
@@ -77,6 +84,7 @@
     "pages": "{n} pages", "page": "Page", "selectAll": "Tout sélectionner", "clearAll": "Tout désélectionner", "moveLeft": "Vers la gauche", "moveRight": "Vers la droite", "moveUp": "Monter", "moveDown": "Descendre", "rotate": "Pivoter", "delete": "Supprimer", "restore": "Rétablir",
     "drawHere": "Dessinez votre signature ici", "upload": "Importer un PNG", "clear": "Effacer", "language": "Langue", "loadingLib": "Chargement…", "selected": "{n} sélectionnées", "morePages": "+{n} pages (sans aperçu)", "pageN": "Page {n}", "preview": "Aperçu",
     "hub": { "title": "Outils PDF gratuits en ligne – Fusionner, diviser, compresser, convertir", "h1": "Outils PDF", "line": "Gratuit, dans votre navigateur. Vos fichiers ne quittent pas votre appareil.", "description": "Outils PDF gratuits : fusionner, diviser, compresser, pivoter, convertir et plus. Tout se passe dans votre navigateur – sans envoi, sans inscription, sans limite." },
-    "aboutLine": "Vos fichiers sont traités sur votre appareil et ne sont jamais envoyés à un serveur.", "aboutTitle": "Comment ça marche", "nextTools": "Outils suivants"
+    "aboutLine": "Vos fichiers sont traités sur votre appareil et ne sont jamais envoyés à un serveur.", "aboutTitle": "Comment ça marche", "nextTools": "Outils suivants",
+    "nextCompressPdf": "Compresser le PDF", "nextSignPdf": "Signer le PDF"
   }
 }

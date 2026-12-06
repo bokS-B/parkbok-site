@@ -543,7 +543,7 @@
       outputs = (res && res.outputs) || [];
       if (!outputs.length) throw new Error('empty');
       progress(1, t('done'));
-      showResult(res.note || '', res.targetStatus);
+      showResult(res.note || '', res.targetStatus, res.nextActions);
     }, function(e){
       setBusy(false); dom.progress.hidden = true;
       var msg = e && e.key ? t(e.key) : (isEncryptedErr(e) ? t('errorEncrypted') : (e && e.userMessage ? e.userMessage : t('errorGeneric')));
@@ -596,7 +596,7 @@
     });
     box.appendChild(preview);
   }
-  function showResult(note, targetStatus){
+  function showResult(note, targetStatus, nextActions){
     document.body.classList.add('done');
     var r = dom.result; r.innerHTML = ''; r.hidden = false;
     var shownOutputs = outputs;
@@ -632,6 +632,15 @@
       dom.primary.textContent = t('downloadAll'); dom.primary.disabled = false;
     }
     if (note && !targetStatus) r.appendChild(el('p', 'muted', note));
+    if (nextActions && nextActions.length) {
+      var nextBox = el('div', 'result-next-actions');
+      nextActions.forEach(function(act){
+        var a = el('a', 'btn ghost sm', t(act.key));
+        a.href = act.href;
+        nextBox.appendChild(a);
+      });
+      r.appendChild(nextBox);
+    }
     setStatus(t('done'), 'ok');
     try { dom.out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
   }

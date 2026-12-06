@@ -19,8 +19,10 @@
   const heldLanguages = [];
   const guides = [
     'hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'open-hwp-on-mac', 'open-hwp-on-phone',
-    'mask-id-card-personal-info', 'passport-id-photo-size-limit', 'reduce-attachment-file-size',
-    'smartstore-coupang-image-size', 'split-tall-detail-image', 'transparent-stamp-for-pdf'
+    'iphone-heic-to-jpg-batch', 'mask-id-card-personal-info', 'online-seller-margin-guide',
+    'passport-id-photo-size-limit', 'pdf-copy-remove-line-breaks', 'phone-photo-to-scan-pdf',
+    'reduce-attachment-file-size', 'smartstore-coupang-image-size', 'smartstore-invoice-excel-errors',
+    'split-tall-detail-image', 'transparent-stamp-for-pdf'
   ];
   const sellerTools = ['margin-calculator'];
   const textTools = ['char-count', 'photo-ledger-check', 'remove-line-breaks', 'smartstore-invoice', 'takeout-date-check'];

@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "32e65e26d3402ef4",
+  "hash": "b070d5ba202c8b20",
   "lastmod": "2026-12-06"
  },
  "/about.html": {
@@ -920,7 +920,7 @@
   "lastmod": "2026-12-06"
  },
  "/guide/": {
-  "hash": "7dfe19f6cc96939e",
+  "hash": "de67c618273cd120",
   "lastmod": "2026-12-06"
  },
  "/guide/hwp-to-pdf.html": {
@@ -935,8 +935,16 @@
   "hash": "093a9496db181f58",
   "lastmod": "2026-11-09"
  },
+ "/guide/iphone-heic-to-jpg-batch.html": {
+  "hash": "96fd9c1fd7ad2c07",
+  "lastmod": "2026-12-06"
+ },
  "/guide/mask-id-card-personal-info.html": {
   "hash": "7d2584ea7384a103",
+  "lastmod": "2026-12-06"
+ },
+ "/guide/online-seller-margin-guide.html": {
+  "hash": "9f2ba78abbc75efb",
   "lastmod": "2026-12-06"
  },
  "/guide/open-hwp-on-mac.html": {
@@ -951,6 +959,14 @@
   "hash": "1e218f9ebafece10",
   "lastmod": "2026-12-06"
  },
+ "/guide/pdf-copy-remove-line-breaks.html": {
+  "hash": "aaec604a495e5652",
+  "lastmod": "2026-12-06"
+ },
+ "/guide/phone-photo-to-scan-pdf.html": {
+  "hash": "47a94c71868ecd1b",
+  "lastmod": "2026-12-06"
+ },
  "/guide/photo-signature-size-india.html": {
   "hash": "c82b46549bbf270e",
   "lastmod": "2026-11-06"
@@ -961,6 +977,10 @@
  },
  "/guide/smartstore-coupang-image-size.html": {
   "hash": "22c8de47db18f9ca",
+  "lastmod": "2026-12-06"
+ },
+ "/guide/smartstore-invoice-excel-errors.html": {
+  "hash": "2f5e8e94cc93fe8b",
   "lastmod": "2026-12-06"
  },
  "/guide/split-tall-detail-image.html": {
@@ -2136,7 +2156,7 @@
   "lastmod": "2026-11-20"
  },
  "/privacy.html": {
-  "hash": "5498e1efe78dcddf",
+  "hash": "aea7ca217a7ad6c5",
   "lastmod": "2026-12-06"
  },
  "/pt/": {

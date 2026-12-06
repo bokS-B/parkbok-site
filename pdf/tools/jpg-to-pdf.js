@@ -119,6 +119,7 @@
     return list;
   }
   function baseName(n){ return String(n || 'image').replace(/\.[^.]+$/, ''); }
+  function pdfPath(id, lang){ return '/pdf/' + id + '/' + (lang && lang !== 'en' ? lang + '/' : ''); }
 
   var tool = {
     id: 'jpg-to-pdf',
@@ -152,7 +153,15 @@
       if (ctx.progress) ctx.progress(1);
       var suffix = (ctx.t && ctx.t('resultName')) || 'converted';
       var name = baseName(files[list[0].file].name) + '-' + suffix + '.pdf';
-      return { outputs: [ { name: name, blob: new Blob([bytes], { type: 'application/pdf' }) } ], note: '' };
+      var lang = ctx && ctx.lang;
+      return {
+        outputs: [ { name: name, blob: new Blob([bytes], { type: 'application/pdf' }) } ],
+        note: '',
+        nextActions: [
+          { key: 'nextCompressPdf', href: pdfPath('compress', lang) },
+          { key: 'nextSignPdf', href: pdfPath('sign', lang) }
+        ]
+      };
     }
   };
   if (typeof window !== 'undefined' && window.PDFT) window.PDFT.register(tool);

@@ -97,6 +97,7 @@ body.has-input .stage-in .btn-big,body.has-input .stage-in .droptxt{display:none
 .result-grid li{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-caption);text-align:center;min-width:0}
 .result-grid img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-btn);background:#fff}
 .result-grid .result-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-next-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
 .stage-out .actions{justify-content:center;margin:14px 0 6px}
 .stage-out .status{text-align:center}
 body.busy .stage-in .drop{opacity:.6;pointer-events:none}

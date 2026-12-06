@@ -97,7 +97,15 @@
       var blob = await ctx.toBlob(c, jpeg ? 'image/jpeg' : 'image/png', jpeg ? 0.92 : undefined);
       c.width = c.height = 1;
       ctx.progress(1);
-      return { outputs: [{ name: baseName(f.name) + '-blur.' + (jpeg ? 'jpg' : 'png'), blob: blob, srcSize: f.size }], note: note };
+      var langSeg = ctx.lang && ctx.lang !== 'en' ? ctx.lang + '/' : '';
+      return {
+        outputs: [{ name: baseName(f.name) + '-blur.' + (jpeg ? 'jpg' : 'png'), blob: blob, srcSize: f.size }],
+        note: note,
+        nextActions: [
+          { key: 'nextCompressImage', href: '/image/image-compress/' + langSeg + '?maxKb=200' },
+          { key: 'nextJpgToPdf', href: '/pdf/jpg-to-pdf/' + langSeg }
+        ]
+      };
     }
   };
   tool.parseOpts = parseOpts;

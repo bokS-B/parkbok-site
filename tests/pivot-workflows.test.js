@@ -136,3 +136,32 @@ test('marketplace margin calculator computes fees, VAT, net profit, break-even p
   assert.equal(loss.breakEvenRoas, null);
   assert.equal(margin.formatWon(-3688), '-3,688원');
 });
+
+test('blur and merge return localized chaining actions for next-step tools', async () => {
+  const blur = require('../image/tools/blur.js');
+  const merge = require('../pdf/tools/merge.js');
+  const makeBlurCtx = (lang) => ({
+    lang,
+    progress() {},
+    loadImage: async () => ({ naturalWidth: 200, naturalHeight: 120 }),
+    release() {},
+    canvas: mockCanvas,
+    toBlob: async () => new Blob([new Uint8Array(64)], { type: 'image/png' }),
+    t: k => k
+  });
+  const blurKo = await blur.run([{ name: 'id-card.png', size: 100 }], { style: 'black', regions: [{ x: 10, y: 10, w: 50, h: 20 }] }, makeBlurCtx('ko'));
+  assert.deepEqual(blurKo.nextActions.map(a => a.href), ['/image/image-compress/ko/?maxKb=200', '/pdf/jpg-to-pdf/ko/']);
+  const blurEn = await blur.run([{ name: 'id-card.png', size: 100 }], { style: 'black', regions: [{ x: 10, y: 10, w: 50, h: 20 }] }, makeBlurCtx('en'));
+  assert.deepEqual(blurEn.nextActions.map(a => a.href), ['/image/image-compress/?maxKb=200', '/pdf/jpg-to-pdf/']);
+
+  const mockPdfLib = {
+    PDFDocument: {
+      async create() { return { addPage() {}, async copyPages(src, idx) { return idx; }, async save() { return new Uint8Array([1, 2, 3]); } }; },
+      async load() { return { getPageIndices() { return [0]; } }; }
+    }
+  };
+  const mergeKo = await merge.run([{ bytes: new Uint8Array(4) }, { bytes: new Uint8Array(4) }], {}, { lang: 'ko', pdfLib: mockPdfLib, t: k => k });
+  assert.deepEqual(mergeKo.nextActions.map(a => a.href), ['/pdf/compress/ko/', '/pdf/sign/ko/']);
+  const mergeEn = await merge.run([{ bytes: new Uint8Array(4) }, { bytes: new Uint8Array(4) }], {}, { lang: 'en', pdfLib: mockPdfLib, t: k => k });
+  assert.deepEqual(mergeEn.nextActions.map(a => a.href), ['/pdf/compress/', '/pdf/sign/']);
+});

@@ -258,3 +258,5 @@ Google의 인증 메시지 제공은 [공식 CMP 안내](https://support.google.
   - 텍스트·검수 도구: `char-count`, `remove-line-breaks`, `smartstore-invoice`, `photo-ledger-check`, `takeout-date-check` (+5쪽, `/text/` 허브 및 나머지 텍스트 도구는 0)
   - Google Privacy & messaging CMP 폴백 대기 시간 `1500ms` → `300ms`로 단축
 - `privacy.html` 최근 변경일(2026-12-06) 및 한·영 광고 대상 범위 안내 갱신
+
+- 2026-12-06 2차 확장(313쪽 → 318쪽): 실무 해결 한국어 가이드 5편 추가 (`online-seller-margin-guide`, `smartstore-invoice-excel-errors`, `iphone-heic-to-jpg-batch`, `pdf-copy-remove-line-breaks`, `phone-photo-to-scan-pdf`, 총 16편). `privacy.html` 한·영 가이드 편수 갱신 완료.

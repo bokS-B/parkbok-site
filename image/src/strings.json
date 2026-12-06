@@ -18,7 +18,8 @@
     "targetFileExceeded": "Over target",
     "targetFileNotRequested": "No size limit",
     "hub": { "title": "Free Image Tools Online – Convert, Compress, Resize, Crop", "h1": "Image tools", "line": "Free, in your browser. Images never leave your device.", "description": "Free online image tools: convert PNG, JPG, WebP and HEIC, compress, resize, crop, rotate and more. Everything runs in your browser – no upload, no sign-up, no limits." },
-    "aboutLine": "Your images are processed on your device and are never uploaded to a server.", "aboutTitle": "How it works", "nextTools": "Next tools"
+    "aboutLine": "Your images are processed on your device and are never uploaded to a server.", "aboutTitle": "How it works", "nextTools": "Next tools",
+    "nextCompressImage": "Compress to 200 KB", "nextJpgToPdf": "Convert to PDF"
   },
   "ko": {
     "name": "한국어", "dir": "ltr",
@@ -39,7 +40,8 @@
     "targetFileExceeded": "목표 용량 초과",
     "targetFileNotRequested": "용량 제한 없음",
     "hub": { "title": "이미지 도구 – 변환·압축·크기 조절·자르기 무료 온라인", "h1": "이미지 도구", "line": "이미지를 넣고 변환·압축·자르기 등 원하는 작업을 골라 결과를 내려받으세요.", "description": "PNG·JPG·WebP·HEIC 변환, 압축, 크기 조절, 자르기, 회전, 워터마크 등 이미지 도구 18종. 무료, 설치 없이 브라우저 안에서만 처리됩니다." },
-    "aboutLine": "이미지는 내 기기 안에서만 처리되며 서버로 전송되지 않습니다.", "aboutTitle": "사용 방법", "nextTools": "다음 도구"
+    "aboutLine": "이미지는 내 기기 안에서만 처리되며 서버로 전송되지 않습니다.", "aboutTitle": "사용 방법", "nextTools": "다음 도구",
+    "nextCompressImage": "200KB 이하로 용량 줄이기", "nextJpgToPdf": "PDF로 변환하기"
   },
   "zh": {
     "name": "中文", "dir": "ltr",
@@ -60,7 +62,8 @@
     "targetFileExceeded": "超出大小目标",
     "targetFileNotRequested": "不限制大小",
     "hub": { "title": "免费在线图片工具 – 转换、压缩、调整大小、裁剪", "h1": "图片工具", "line": "免费、在浏览器中完成，图片不会离开您的设备。", "description": "免费在线图片工具：PNG、JPG、WebP、HEIC 转换，压缩、调整大小、裁剪、旋转等。全部在浏览器中运行，无需上传，无需注册，没有限制。" },
-    "aboutLine": "图片只在您的设备上处理，不会上传到任何服务器。", "aboutTitle": "使用方法", "nextTools": "下一步工具"
+    "aboutLine": "图片只在您的设备上处理，不会上传到任何服务器。", "aboutTitle": "使用方法", "nextTools": "下一步工具",
+    "nextCompressImage": "压缩至 200 KB 以下", "nextJpgToPdf": "转为 PDF"
   },
   "ja": {
     "name": "日本語", "dir": "ltr",
@@ -81,7 +84,8 @@
     "targetFileExceeded": "容量目標を超過",
     "targetFileNotRequested": "容量制限なし",
     "hub": { "title": "無料画像ツール – 変換・圧縮・リサイズ・切り抜きをブラウザで", "h1": "画像ツール", "line": "無料・インストール不要。画像は端末の外に出ません。", "description": "無料のオンライン画像ツール。PNG・JPG・WebP・HEIC変換、圧縮、リサイズ、切り抜き、回転などをブラウザ内で処理。アップロードなし、登録なし、制限なし。" },
-    "aboutLine": "画像はお使いの端末内だけで処理され、サーバーには送信されません。", "aboutTitle": "使い方", "nextTools": "次のツール"
+    "aboutLine": "画像はお使いの端末内だけで処理され、サーバーには送信されません。", "aboutTitle": "使い方", "nextTools": "次のツール",
+    "nextCompressImage": "200 KB 以下に圧縮", "nextJpgToPdf": "PDF に変換"
   },
   "es": {
     "name": "Español", "dir": "ltr",
@@ -102,7 +106,8 @@
     "targetFileExceeded": "Supera el objetivo",
     "targetFileNotRequested": "Sin límite de tamaño",
     "hub": { "title": "Herramientas de imagen gratis online – Convertir, comprimir, redimensionar, recortar", "h1": "Herramientas de imagen", "line": "Gratis y en tu navegador. Tus imágenes no salen de tu dispositivo.", "description": "Herramientas de imagen gratuitas: convertir PNG, JPG, WebP y HEIC, comprimir, redimensionar, recortar, girar y más. Todo se procesa en tu navegador, sin subir archivos, sin registro y sin límites." },
-    "aboutLine": "Tus imágenes se procesan en tu dispositivo y nunca se suben a un servidor.", "aboutTitle": "Cómo funciona", "nextTools": "Siguientes herramientas"
+    "aboutLine": "Tus imágenes se procesan en tu dispositivo y nunca se suben a un servidor.", "aboutTitle": "Cómo funciona", "nextTools": "Siguientes herramientas",
+    "nextCompressImage": "Comprimir a 200 KB", "nextJpgToPdf": "Convertir a PDF"
   },
   "pt": {
     "name": "Português", "dir": "ltr",
@@ -123,7 +128,8 @@
     "targetFileExceeded": "Acima da meta",
     "targetFileNotRequested": "Sem limite de tamanho",
     "hub": { "title": "Ferramentas de imagem grátis online – Converter, comprimir, redimensionar, cortar", "h1": "Ferramentas de imagem", "line": "Grátis e no seu navegador. Suas imagens não saem do seu dispositivo.", "description": "Ferramentas de imagem gratuitas: converter PNG, JPG, WebP e HEIC, comprimir, redimensionar, cortar, girar e mais. Tudo roda no navegador, sem upload, sem cadastro e sem limites." },
-    "aboutLine": "Suas imagens são processadas no seu dispositivo e nunca são enviadas a um servidor.", "aboutTitle": "Como funciona", "nextTools": "Próximas ferramentas"
+    "aboutLine": "Suas imagens são processadas no seu dispositivo e nunca são enviadas a um servidor.", "aboutTitle": "Como funciona", "nextTools": "Próximas ferramentas",
+    "nextCompressImage": "Comprimir para 200 KB", "nextJpgToPdf": "Converter em PDF"
   },
   "de": {
     "name": "Deutsch", "dir": "ltr",
@@ -144,7 +150,8 @@
     "targetFileExceeded": "Größenziel überschritten",
     "targetFileNotRequested": "Keine Größenbegrenzung",
     "hub": { "title": "Kostenlose Bild-Tools online – Umwandeln, Komprimieren, Skalieren, Zuschneiden", "h1": "Bild-Werkzeuge", "line": "Kostenlos, direkt im Browser. Deine Bilder verlassen dein Gerät nicht.", "description": "Kostenlose Bild-Tools: PNG, JPG, WebP und HEIC umwandeln, komprimieren, skalieren, zuschneiden, drehen und mehr. Alles läuft im Browser – kein Upload, keine Anmeldung, keine Limits." },
-    "aboutLine": "Deine Bilder werden auf deinem Gerät verarbeitet und nie auf einen Server hochgeladen.", "aboutTitle": "So funktioniert es", "nextTools": "Weitere Tools"
+    "aboutLine": "Deine Bilder werden auf deinem Gerät verarbeitet und nie auf einen Server hochgeladen.", "aboutTitle": "So funktioniert es", "nextTools": "Weitere Tools",
+    "nextCompressImage": "Auf 200 KB komprimieren", "nextJpgToPdf": "In PDF umwandeln"
   },
   "fr": {
     "name": "Français", "dir": "ltr",
@@ -165,6 +172,7 @@
     "targetFileExceeded": "Objectif de taille dépassé",
     "targetFileNotRequested": "Sans limite de taille",
     "hub": { "title": "Outils image gratuits en ligne – Convertir, compresser, redimensionner, recadrer", "h1": "Outils image", "line": "Gratuit, dans votre navigateur. Vos images ne quittent pas votre appareil.", "description": "Outils image gratuits : convertir PNG, JPG, WebP et HEIC, compresser, redimensionner, recadrer, pivoter et plus. Tout se passe dans votre navigateur – sans envoi, sans inscription, sans limite." },
-    "aboutLine": "Vos images sont traitées sur votre appareil et ne sont jamais envoyées à un serveur.", "aboutTitle": "Comment ça marche", "nextTools": "Outils suivants"
+    "aboutLine": "Vos images sont traitées sur votre appareil et ne sont jamais envoyées à un serveur.", "aboutTitle": "Comment ça marche", "nextTools": "Outils suivants",
+    "nextCompressImage": "Compresser à 200 Ko", "nextJpgToPdf": "Convertir en PDF"
   }
 }

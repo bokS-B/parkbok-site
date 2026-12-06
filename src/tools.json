@@ -1402,6 +1402,96 @@
     ]
   },
   {
+    "id": "guide-seller-margin",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 22,
+    "url": "/guide/online-seller-margin-guide.html",
+    "icon": "guide",
+    "name": {
+      "ko": "셀러 마진·ROAS 계산법"
+    },
+    "line": {
+      "ko": "수수료·부가세·택배비 실순이익 기준"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-smartstore-invoice",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 23,
+    "url": "/guide/smartstore-invoice-excel-errors.html",
+    "icon": "guide",
+    "name": {
+      "ko": "발송처리 엑셀 오류 점검"
+    },
+    "line": {
+      "ko": "필수 4열·지수표기·중복 주문 사전 확인"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-heic-to-jpg",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 24,
+    "url": "/guide/iphone-heic-to-jpg-batch.html",
+    "icon": "guide",
+    "name": {
+      "ko": "아이폰 HEIC→JPG 일괄 변환"
+    },
+    "line": {
+      "ko": "윈도우·쇼핑몰 미지원 사진 한 번에 변환"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-remove-line-breaks",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 25,
+    "url": "/guide/pdf-copy-remove-line-breaks.html",
+    "icon": "guide",
+    "name": {
+      "ko": "PDF·논문 복사 줄바꿈 제거"
+    },
+    "line": {
+      "ko": "문단 유지하며 중간 엔터 1초 만에 정리"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-phone-scan-pdf",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 26,
+    "url": "/guide/phone-photo-to-scan-pdf.html",
+    "icon": "guide",
+    "name": {
+      "ko": "폰 사진 스캔 PDF 만들기"
+    },
+    "line": {
+      "ko": "그림자 평탄화·A4 묶기·5MB 압축 연결"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
     "id": "exif",
     "cat": "image",
     "section": "image",

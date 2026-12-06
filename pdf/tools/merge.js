@@ -1,5 +1,6 @@
 // PDF 합치기: 파일 목록 순서대로 모든 페이지를 한 문서로 복사한다. 순서는 엔진 파일 목록의 ↑↓ 로 바꾼다.
 (function(){
+  function pdfPath(id, lang){ return '/pdf/' + id + '/' + (lang && lang !== 'en' ? lang + '/' : ''); }
   var tool = {
     id: 'merge',
     accept: '.pdf',
@@ -20,7 +21,15 @@
       var bytes = await out.save();
       if (ctx.progress) ctx.progress(1);
       var name = (ctx.t && ctx.t('resultName')) || 'merged';
-      return { outputs: [ { name: name + '.pdf', blob: new Blob([bytes], { type: 'application/pdf' }) } ], note: '' };
+      var lang = ctx && ctx.lang;
+      return {
+        outputs: [ { name: name + '.pdf', blob: new Blob([bytes], { type: 'application/pdf' }) } ],
+        note: '',
+        nextActions: [
+          { key: 'nextCompressPdf', href: pdfPath('compress', lang) },
+          { key: 'nextSignPdf', href: pdfPath('sign', lang) }
+        ]
+      };
     }
   };
   if (typeof window !== 'undefined' && window.PDFT) window.PDFT.register(tool);

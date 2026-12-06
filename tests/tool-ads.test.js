@@ -127,9 +127,11 @@ const imageTools = ['blur', 'detail-image-split', 'exif', 'favicon', 'heic-to-jp
   'image-watermark', 'jpg-to-png', 'jpg-to-webp', 'meme', 'passport-photo', 'png-to-jpg', 'product-image-size',
   'signature-resize', 'stamp-background', 'svg-to-png', 'webp-to-jpg'];
 const colorTools = ['converter', 'palette', 'picker'];
-const guides = ['hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'mask-id-card-personal-info', 'open-hwp-on-mac',
-  'open-hwp-on-phone', 'passport-id-photo-size-limit', 'reduce-attachment-file-size', 'smartstore-coupang-image-size',
-  'split-tall-detail-image', 'transparent-stamp-for-pdf'];
+const guides = ['hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'iphone-heic-to-jpg-batch', 'mask-id-card-personal-info',
+  'online-seller-margin-guide', 'open-hwp-on-mac', 'open-hwp-on-phone', 'passport-id-photo-size-limit',
+  'pdf-copy-remove-line-breaks', 'phone-photo-to-scan-pdf', 'reduce-attachment-file-size',
+  'smartstore-coupang-image-size', 'smartstore-invoice-excel-errors', 'split-tall-detail-image',
+  'transparent-stamp-for-pdf'];
 const sellerTools = ['margin-calculator'];
 const textTools = ['char-count', 'photo-ledger-check', 'remove-line-breaks', 'smartstore-invoice', 'takeout-date-check'];
 const pageLanguages = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr'];
@@ -168,7 +170,7 @@ test('the page rule selects PDF and image tools, three colour tools, guides, sel
   for (const guide of guides) expected.set('/guide/' + guide + '.html', 'ko');
   for (const tool of sellerTools) expected.set('/seller/' + tool + '/', 'ko');
   for (const tool of textTools) expected.set('/text/' + tool + '.html', 'ko');
-  assert.equal(expected.size, 14 * 8 + 20 * 8 + 3 * 8 + 11 + 1 + 5);
+  assert.equal(expected.size, 14 * 8 + 20 * 8 + 3 * 8 + 16 + 1 + 5);
 
   for (const [route, lang] of expected) {
     const slot = route === '/pdf/compress/ko/' ? '5292267734' : sharedSlot;
@@ -244,7 +246,7 @@ test('generated pages carry exactly one unit below the content only where the ru
   assert.deepEqual([...tools.guide].sort(), guides);
   assert.deepEqual([...tools.seller].sort(), sellerTools);
   assert.deepEqual([...tools.text].sort(), textTools);
-  const expected = { 'guide:ko': 11, 'seller:ko': 1, 'text:ko': 5 };
+  const expected = { 'guide:ko': 16, 'seller:ko': 1, 'text:ko': 5 };
   for (const lang of pageLanguages) Object.assign(expected, { ['pdf:' + lang]: 14, ['image:' + lang]: 20, ['color:' + lang]: 3 });
   assert.deepEqual(Object.fromEntries(Object.entries(counts).sort()), Object.fromEntries(Object.entries(expected).sort()));
   assert.ok(other > 4000, 'pages without ads were scanned: ' + other);
@@ -272,7 +274,7 @@ test('ad pages never claim that nothing at all is sent from the browser', () => 
     for (const claim of blanketClaims) assert.equal(claim.exec(markup)?.[0], undefined, route + ' ' + claim);
     scanned++;
   }
-  assert.equal(scanned, 313);
+  assert.equal(scanned, 318);
 });
 
 test('holding a language back removes only that language from the rule', () => {

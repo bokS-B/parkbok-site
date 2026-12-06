@@ -1,6 +1,7 @@
 // PDF 나누기: 범위('1-3,5' → 범위마다 1개) · N쪽마다 1개 · 쪽마다 1개 · 썸네일 선택(선택한 쪽만 모아 1개).
 // 큰 문서에서도 메모리가 튀지 않게 copyPages 를 한 쪽씩 호출한다. 결과가 2개 이상이면 엔진이 목록 + ZIP 을 그린다.
 (function(){
+  function pdfPath(id, lang){ return '/pdf/' + id + '/' + (lang && lang !== 'en' ? lang + '/' : ''); }
   function baseName(n){ return String(n || 'document').replace(/\.[^.]+$/, '') || 'document'; }
   function fail(ctx, key){ var e = new Error(key); e.key = key; e.userMessage = ctx && ctx.t ? ctx.t(key) : key; return e; }
   function resultName(ctx, fallback){ var r = ctx && ctx.t ? ctx.t('resultName') : null; return (r && r !== 'resultName') ? r : fallback; }
@@ -100,7 +101,15 @@
       if (blobs.length === 1) outputs.push({ name: base + '-' + resultName(ctx, 'split') + '.pdf', blob: blobs[0] });
       else for (i = 0; i < blobs.length; i++) outputs.push({ name: base + '-part' + (i + 1) + '.pdf', blob: blobs[i] });
       if (ctx.progress) ctx.progress(1);
-      return { outputs: outputs, note: '' };
+      var lang = ctx && ctx.lang;
+      return {
+        outputs: outputs,
+        note: '',
+        nextActions: [
+          { key: 'nextCompressPdf', href: pdfPath('compress', lang) },
+          { key: 'nextSignPdf', href: pdfPath('sign', lang) }
+        ]
+      };
     },
     // Node 테스트용
     _parseRanges: parseRanges
