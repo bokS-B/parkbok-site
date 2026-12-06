@@ -54,7 +54,7 @@
   --err:#b91c1c;--ok:#16a34a;--info-bg:#eff6ff;--info-border:#2563eb;--badge-new:#eff6ff;
   --control-line:var(--line);--focus:var(--accent);--selection-line:var(--accent);--drop-line:var(--muted);--preview-check-a:#d9dee6;--preview-check-b:#f3f5f8;
   --statistics-bg:#fff;--statistics-ink:#172033;--statistics-line:#cbd5e1;--statistics-control:#94a3b8;--statistics-hover:#f1f5f9;--statistics-muted:#475569;
-  --cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
+  --cat-seller:#0284c7;--cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
   --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
   --fs-body:16px;--lh-body:24px;--fs-h1:32px;--lh-h1:40px;--fs-lead:18px;--lh-lead:28px;--fs-h1-compact:20px;--lh-h1-compact:28px;
@@ -306,11 +306,11 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   --t-btn:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out;
   --t-chip:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out;
   --home-disabled-fill:var(--line);--home-disabled-ink:var(--muted);
-  --home-hwp-icon:var(--accent-text);--home-text-icon:#0f766e;--home-pdf-icon:#b91c1c;
+  --home-seller-icon:#0369a1;--home-hwp-icon:var(--accent-text);--home-text-icon:#0f766e;--home-pdf-icon:#b91c1c;
   --home-image-icon:#92400e;--home-color-icon:#be185d;--home-guide-icon:#475569;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--home-text-icon:#5eead4;--home-pdf-icon:#fca5a5;--home-image-icon:#fcd34d;--home-color-icon:#f9a8d4;--home-guide-icon:#cbd5e1}}
-:root[data-theme="dark"]{--home-text-icon:#5eead4;--home-pdf-icon:#fca5a5;--home-image-icon:#fcd34d;--home-color-icon:#f9a8d4;--home-guide-icon:#cbd5e1}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--home-seller-icon:#7dd3fc;--home-text-icon:#5eead4;--home-pdf-icon:#fca5a5;--home-image-icon:#fcd34d;--home-color-icon:#f9a8d4;--home-guide-icon:#cbd5e1}}
+:root[data-theme="dark"]{--home-seller-icon:#7dd3fc;--home-text-icon:#5eead4;--home-pdf-icon:#fca5a5;--home-image-icon:#fcd34d;--home-color-icon:#f9a8d4;--home-guide-icon:#cbd5e1}
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: restyle
  * nav: kept · footer: kept · signature: compact tool index · posture: restrained · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V3 · weakest: S, generic utility catalog; task names lead the index */
@@ -339,6 +339,7 @@ main.wrap>.lead{font-size:16px;line-height:24px;margin:0 0 var(--home-space-lg);
 .tool-group>h2{font-size:var(--home-group-title-size);line-height:var(--home-group-title-line);font-weight:var(--fw-semibold);margin:0 0 var(--home-space-lg);overflow-wrap:break-word;min-width:0}
 .grid.tools-grid{--grid-cols:4;grid-template-columns:repeat(var(--grid-cols),minmax(0,1fr));gap:var(--home-space-lg)}
 .grid.tools-grid .card{display:grid;grid-template-columns:var(--home-icon-size) minmax(0,1fr);column-gap:var(--home-space-md);row-gap:var(--home-space-xs);align-content:start;align-items:start;min-height:var(--home-card-height);border-radius:var(--home-radius);padding:var(--home-space-lg);background:var(--home-panel);transition:border-color var(--home-duration) var(--home-ease)}
+.grid.tools-grid .card[data-cat="seller"]{--home-icon:var(--home-seller-icon)}
 .grid.tools-grid .card[data-cat="text"]{--home-icon:var(--home-text-icon)}
 .grid.tools-grid .card[data-cat="hwp"]{--home-icon:var(--home-hwp-icon)}
 .grid.tools-grid .card[data-cat="pdf"]{--home-icon:var(--home-pdf-icon)}
@@ -454,6 +455,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <a class="card" href="/image/exif/" data-cat="image"><span class="card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--cat-image)"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="11" width="30" height="26" rx="3"/><path d="M12 33l6-7 4 4 2.5-2.5 3.5 4"/><path d="M25 17h9M25 22h9M28 27h6"/></g></svg></span><h3>EXIF Viewer &amp; Editor (Remove Metadata)</h3><p>See, change or strip photo metadata</p></a>
         <a class="card" href="/image/stamp-background/" data-cat="image"><span class="card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--cat-image)"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="22" r="13"/><path d="M19 16v12M19 22h4M28 15v14M25 18h6M25 25h6"/><path d="M8 41h32"/></g></svg></span><h3>Stamp background remover</h3><p>Turn a photo of a red stamp or signature into a transparent PNG.</p></a>
         <a class="card" href="/image/product-image-size/" data-cat="image"><span class="card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--cat-image)"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17h24l-2 21H14z"/><path d="M19 17v-3a5 5 0 0 1 10 0v3"/><path d="M8 8h6M8 8v6M40 8h-6M40 8v6"/></g></svg></span><h3>Product image size for Korean marketplaces</h3><p>Korea-specific: resize product photos to Naver Smart Store, Coupang, 11st and Gmarket recommended sizes.</p></a>
+        <a class="card" href="/image/detail-image-split/" data-cat="image"><span class="card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--cat-image)"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="7" width="22" height="13" rx="2"/><rect x="13" y="28" width="22" height="13" rx="2"/><path d="M8 24h32" stroke-dasharray="3 3"/></g></svg></span><h3>Split tall detail image</h3><p>Slice long vertical product detail images into numbered JPG or PNG strips.</p></a>
       </div>
     </section>
     <section class="tool-group" data-group="color" aria-labelledby="group-color">

@@ -135,6 +135,41 @@
     out.getContext('2d').drawImage(work.canvas, L.sx, L.sy, L.sw, L.sh, L.dx, L.dy, L.dw, L.dh);
     return { canvas: out, box: box };
   }
+  var STAMP_STORAGE_KEY = 'parkbok.stamp.png.v1';
+  var STAMP_HANDOFF_MAX = 400000;
+  function signUrlForLang(lang){
+    if (lang === 'en') return '/pdf/sign/';
+    if (['ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr'].indexOf(lang) >= 0) return '/pdf/sign/' + lang + '/';
+    return '/pdf/sign/';
+  }
+  function blobToDataUrl(blob){
+    return new Promise(function(resolve){
+      var rd = new FileReader();
+      rd.onload = function(){ resolve(String(rd.result || '')); };
+      rd.onerror = function(){ resolve(''); };
+      rd.readAsDataURL(blob);
+    });
+  }
+  function prepareStampHandoff(dataUrl, lang, storage){
+    if (typeof dataUrl !== 'string' || !/^data:image\/png;base64,/i.test(dataUrl)) return null;
+    var store = storage || (typeof sessionStorage !== 'undefined' ? sessionStorage : null);
+    if (!store || typeof store.setItem !== 'function') return null;
+    try { store.setItem(STAMP_STORAGE_KEY, dataUrl); } catch (e) { return null; }
+    return signUrlForLang(lang) + '?stamp=1';
+  }
+  async function saveStampHandoff(canvas, blob, ctx){
+    try {
+      if (typeof sessionStorage === 'undefined' || typeof FileReader === 'undefined') return;
+      var dataUrl = '';
+      if (blob && blob.size <= STAMP_HANDOFF_MAX) dataUrl = await blobToDataUrl(blob);
+      if (!dataUrl && canvas && canvas.width > 0 && canvas.height > 0) {
+        var scaled = ctx.scaleTo(canvas, 600, 600);
+        dataUrl = scaled.toDataURL('image/png');
+        scaled.width = scaled.height = 1;
+      }
+      if (dataUrl) prepareStampHandoff(dataUrl, ctx.lang);
+    } catch (e) {}
+  }
   function mkCanvas(w, h){ var c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; }
 
   // ---------- 옵션 위젯 ----------
@@ -219,19 +254,25 @@
         work.canvas.width = work.canvas.height = 1;
         if (!res.box) empty++;
         var blob = await ctx.toBlob(res.canvas, 'image/png');
-        if (!first) first = { w: res.canvas.width, h: res.canvas.height };
+        if (!first) {
+          first = { w: res.canvas.width, h: res.canvas.height };
+          await saveStampHandoff(res.canvas, blob, ctx);
+        }
         res.canvas.width = res.canvas.height = 1;
         outputs.push({ name: baseName(f.name) + '-' + ctx.t('fileSuffix') + '.png', blob: blob, srcSize: f.size });
         ctx.progress((i + 1) / files.length);
       }
       var note = files.length === 1 ? ctx.t('noteSize', { w: first.w, h: first.h }) : ctx.t('noteCount', { n: files.length });
       if (empty) note += ' ' + ctx.t('noteEmpty', { n: empty });
-      return { outputs: outputs, note: note };
+      return { outputs: outputs, note: note, nextActions: [{ key: 'stampToPdf', href: signUrlForLang(ctx.lang) + '?stamp=1' }] };
     }
   };
   tool.parseOpts = parseOpts;
   tool.removeBackground = removeBackground;
   tool.layout = layout;
+  tool.STAMP_STORAGE_KEY = STAMP_STORAGE_KEY;
+  tool.signUrlForLang = signUrlForLang;
+  tool.prepareStampHandoff = prepareStampHandoff;
   if (typeof window !== 'undefined' && window.IMGT) window.IMGT.register(tool);
   if (typeof module !== 'undefined') module.exports = tool;
 })();

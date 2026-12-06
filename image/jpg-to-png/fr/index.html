@@ -40,7 +40,7 @@
   --err:#b91c1c;--ok:#16a34a;--info-bg:#eff6ff;--info-border:#2563eb;--badge-new:#eff6ff;
   --control-line:var(--line);--focus:var(--accent);--selection-line:var(--accent);--drop-line:var(--muted);--preview-check-a:#d9dee6;--preview-check-b:#f3f5f8;
   --statistics-bg:#fff;--statistics-ink:#172033;--statistics-line:#cbd5e1;--statistics-control:#94a3b8;--statistics-hover:#f1f5f9;--statistics-muted:#475569;
-  --cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
+  --cat-seller:#0284c7;--cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
   --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
   --fs-body:16px;--lh-body:24px;--fs-h1:32px;--lh-h1:40px;--fs-lead:18px;--lh-lead:28px;--fs-h1-compact:20px;--lh-h1-compact:28px;
@@ -473,7 +473,7 @@ body.has-input .stage-in .btn-big,body.has-input .stage-in .droptxt{display:none
 .passport-checks li{display:grid;gap:4px;overflow-wrap:anywhere}
 .passport-checks li span{color:var(--muted);font-size:var(--fs-small)}
 .passport-checks + .result-note{margin:14px 0}
-.passport-result-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.passport-result-links,.result-next-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 #opts[data-tool="passport-photo"] [hidden],.passport-source[hidden]{display:none!important}
 #opts[data-passport-mode="inspect"],#opts[data-passport-mode="info"]{display:block}
 body:not(.has-input) #opts[data-tool="passport-photo"]{display:block}
@@ -703,9 +703,9 @@ Créés par PARKBOK Studio.</p>
 </div></footer>
 <!-- /shell:footer -->
 <script>window.IMGT_STRINGS={"name":"Français","dir":"ltr","selectImages":"Choisir des images","dropText":"ou déposez les images ici · le collage fonctionne aussi","addMore":"Ajouter","remove":"Retirer","filesCount":"{n} images","fileCount":"1 image","processing":"Traitement…","done":"Terminé","download":"Télécharger","downloadAll":"Télécharger le ZIP","startOver":"Recommencer","errorType":"Seules les images {type} sont acceptées.","errorBroken":"Le fichier est endommagé ou n'est pas une image prise en charge.","errorEmpty":"Choisissez au moins {n} image(s).","errorHeic":"Impossible d'ouvrir ce fichier HEIC.","errorGeneric":"Une erreur est survenue. Réessayez avec une autre image.","before":"Avant","after":"Après","saved":"{p}% économisés","quality":"Qualité","width":"Largeur","height":"Hauteur","keepRatio":"Conserver les proportions","images":"{n} images","imageN":"Image {n}","selected":"{n} sélectionnées","moreImages":"+{n} images (sans aperçu)","selectAll":"Tout sélectionner","clearAll":"Tout effacer","moveLeft":"Vers la gauche","moveRight":"Vers la droite","moveUp":"Monter","moveDown":"Descendre","rotate":"Pivoter","delete":"Supprimer","restore":"Rétablir","dragHint":"Faites glisser sur l'image pour choisir une zone","regions":"{n} zones","reset":"Réinitialiser","drawHere":"Dessinez ici","upload":"Importer un PNG","clear":"Effacer","language":"Langue","loadingLib":"Chargement…","preview":"Aperçu","compressUploadHint":"JPG · PNG · WebP · Plusieurs images à la fois · Traitement sur votre appareil","localProcessingHint":"Les images sont traitées uniquement sur votre appareil.","targetSummary":"Objectif par image : {target}","removeFileLabel":"Supprimer {name}","moveFileUpLabel":"Déplacer {name} vers le haut","moveFileDownLabel":"Déplacer {name} vers le bas","downloadFileLabel":"Télécharger {name}","targetFilePassed":"Objectif de taille atteint","targetFileExceeded":"Objectif de taille dépassé","targetFileNotRequested":"Sans limite de taille","aboutLine":"Vos images sont traitées sur votre appareil et ne sont jamais envoyées à un serveur.","aboutTitle":"Comment ça marche","nextTools":"Outils suivants"};window.IMGT_TOOL={"id":"jpg-to-png","lang":"fr","langUrls":{"en":"/image/jpg-to-png/","ko":"/image/jpg-to-png/ko/","zh":"/image/jpg-to-png/zh/","ja":"/image/jpg-to-png/ja/","es":"/image/jpg-to-png/es/","pt":"/image/jpg-to-png/pt/","de":"/image/jpg-to-png/de/","fr":"/image/jpg-to-png/fr/"},"next":[{"id":"png-to-jpg","url":"/image/png-to-jpg/fr/","h1":"PNG en JPG"},{"id":"jpg-to-webp","url":"/image/jpg-to-webp/fr/","h1":"JPG en WebP"},{"id":"image-compress","url":"/image/image-compress/fr/","h1":"Compresser une image"},{"id":"webp-to-jpg","url":"/image/webp-to-jpg/fr/","h1":"WebP en JPG"},{"id":"heic-to-jpg","url":"/image/heic-to-jpg/fr/","h1":"HEIC en JPG"}],"strings":{"title":"JPG en PNG – Convertir des images JPG en PNG gratuitement","h1":"JPG en PNG","line":"JPG en PNG sans perte","description":"Convertissez des JPG en PNG gratuitement en ligne. Ajoutez une ou plusieurs images JPG, WebP, BMP ou GIF et téléchargez-les en PNG en un clic. Tout se passe dans votre navigateur, rien n'est envoyé.","buttonText":"Choisir JPG","runText":"Convertir","resultName":"images-png","options":{},"faq":[["Le PNG est-il plus lourd ?","En général oui. Le PNG conserve chaque pixel sans perte, une photo peut donc être plusieurs fois plus lourde. Utilisez-le pour garder des pixels exacts ou retoucher l'image ensuite."],["Mes images sont-elles envoyées ?","Non. Chaque image est convertie sur votre appareil par le navigateur et ne part jamais vers un serveur."]]}};</script>
-<script src="/image/img-tools.js?v=acf530fe83" defer></script>
+<script src="/image/img-tools.js?v=730092cdb1" defer></script>
 
 <script src="/image/tools/jpg-to-png.js?v=d7fbe98926" defer></script>
-<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
+<script src="/assets/tool-ads.js?v=20c7583ff3" defer></script>
 </body>
 </html>

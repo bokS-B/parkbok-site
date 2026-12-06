@@ -37,15 +37,17 @@ const PAGE_CSS = {
   'hwp/index.html': ['assets/hwp.css', 'assets/hwp-page.css'],
   'about.html': 'assets/about.css',
   'text/remove-line-breaks.html': 'assets/tool.css', 'text/char-count.html': 'assets/tool.css', 'text/sql-in.html': 'assets/tool.css',
-  'text/dedupe-lines.html': 'assets/tool.css', 'text/list-to-line.html': 'assets/tool.css'
+  'text/dedupe-lines.html': 'assets/tool.css', 'text/list-to-line.html': 'assets/tool.css',
+  'seller/index.html': 'assets/seller.css',
+  'seller/margin-calculator/index.html': 'assets/seller.css'
 };
 
 // ---------- 도구 그리드 (src/tools.json + src/icons.json) ----------
 const TOOLS = JSON.parse(fs.readFileSync(path.join(root, 'src', 'tools.json'), 'utf8'));
 const ICONS = JSON.parse(fs.readFileSync(path.join(root, 'src', 'icons.json'), 'utf8'));
 const esc = shell.esc;
-const CHIP_ORDER = ['all', 'hwp', 'pdf', 'image', 'color', 'text', 'guide'];
-const HOME_GROUPS = ['documents', 'image', 'color', 'text', 'guide'];
+const CHIP_ORDER = ['all', 'seller', 'hwp', 'pdf', 'image', 'color', 'text', 'guide'];
+const HOME_GROUPS = ['seller', 'documents', 'image', 'color', 'text', 'guide'];
 // 그리드를 넣는 페이지: 홈은 필터 칩 + 전체 카드, /text/ 는 텍스트 카드만(칩 없음)
 const GRIDS = { 'index.html': { chips: true }, 'text/index.html': { cat: 'text' } };
 const pagePath = rel => '/' + rel.replace(/(^|\/)index\.html$/, '$1');
@@ -127,6 +129,7 @@ function clean(src){
     .replace(/<!-- head:ga -->[\s\S]*?<!-- \/head:ga -->\n?/g, '')
     .replace(/<!-- shell:head-common -->[\s\S]*?<!-- \/shell:head-common -->\n?/g, '')
     .replace(/<!-- guide-ad -->[\s\S]*?<!-- \/guide-ad -->(?:\r?\n)?/g, '')
+    .replace(/ google-side-rail-overlap="false"/g, '')
     .replace(/<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"]*"[^>]*><\/script>\n?/g, '')
     .replace(/<link rel="stylesheet" href="\/assets\/site\.css">\n?/g, '')
     .replace(/<style id="site-css">[\s\S]*?<\/style>\n?/g, '')
@@ -179,8 +182,8 @@ for (const p of pages) {
     s = s.replace(/<\/head>/, () => '<style id="page-css">\n' + ads.css.trim() + '\n</style>\n</head>');
   }
   if (ads.adAfterHelp) {
-    s = s.replace('<main class="wrap">', '<main class="wrap"' + ads.railProtection + '>')
-      .replace(/<div class="ad"><\/div>\r?\n/, '')
+    s = s.replace(/<main\b([^>]*)>/, (m, attrs) => attrs.includes('google-side-rail-overlap') ? m : '<main' + attrs + ads.railProtection + '>')
+      .replace(/<div class="ad"><\/div>\r?\n?/, '')
       .replace('</main>', () =>
         '<!-- guide-ad -->' + ads.adAfterHelp + ads.pageScript + '\n<!-- /guide-ad -->\n</main>');
   }

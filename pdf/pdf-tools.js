@@ -7,6 +7,28 @@
   var TS = T.strings || {};
   var VENDOR = '/assets/vendor/';
   var THUMB_W = 160, THUMB_MAX = 50;
+  var STAMP_STORAGE_KEY = 'parkbok.stamp.png.v1';
+  var pendingStampPng = '';
+  var STAMP_READY_MSG = {
+    en: 'Your stamp image is ready and will load automatically after you choose a PDF.',
+    ko: '방금 만든 도장 이미지를 불러왔습니다. PDF를 선택하면 서명란에 자동으로 들어갑니다.',
+    zh: '已载入刚制作的印章图片。选择 PDF 后将自动填入签名栏。',
+    ja: '作成した印鑑画像を読み込みました。PDF を選ぶと署名欄に自動で入ります。',
+    es: 'La imagen de tu sello está lista y se cargará al elegir el PDF.',
+    pt: 'A imagem do carimbo está pronta e será carregada ao escolher o PDF.',
+    de: 'Dein Stempelbild ist bereit und wird nach Auswahl des PDFs geladen.',
+    fr: 'Votre tampon est prêt et sera chargé après le choix du PDF.'
+  };
+  function consumePendingStamp(){
+    try {
+      if (typeof sessionStorage === 'undefined') return;
+      var raw = sessionStorage.getItem(STAMP_STORAGE_KEY);
+      if (raw && /^data:image\/png;base64,/i.test(raw)) {
+        pendingStampPng = raw;
+        sessionStorage.removeItem(STAMP_STORAGE_KEY);
+      }
+    } catch (e) {}
+  }
 
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -397,28 +419,37 @@
       c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('pointerleave', up);
       var ctl = el('div', 'row');
       var clr = el('button', 'btn ghost sm', t('clear')); clr.type = 'button';
-      clr.addEventListener('click', function(){ ctx.clearRect(0, 0, c.width, c.height); dirty = false; uploaded = ''; hint.hidden = false; });
+      clr.addEventListener('click', function(){ ctx.clearRect(0, 0, c.width, c.height); dirty = false; uploaded = ''; pendingStampPng = ''; hint.hidden = false; });
+      function drawUrl(src, forcePng){
+        var im = new Image();
+        im.onload = function(){
+          ctx.clearRect(0, 0, c.width, c.height);
+          var w = c.width / dpr, h = c.height / dpr, s = Math.min(w / im.width, h / im.height, 1), dw = im.width * s, dh = im.height * s;
+          ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); dirty = true; hint.hidden = true;
+          uploaded = forcePng ? src : (/^data:image\/png/.test(src) ? src : '');
+        };
+        im.src = src;
+      }
       var upl = el('button', 'btn ghost sm', t('upload')); upl.type = 'button';
       var fi = el('input'); fi.type = 'file'; fi.accept = 'image/png,image/jpeg,image/webp'; fi.hidden = true;
       upl.addEventListener('click', function(){ fi.click(); });
       fi.addEventListener('change', function(){
         var f = fi.files && fi.files[0]; if (!f) return;
         var rd = new FileReader();
-        rd.onload = function(){
-          var im = new Image();
-          im.onload = function(){
-            ctx.clearRect(0, 0, c.width, c.height);
-            var w = c.width / dpr, h = c.height / dpr, s = Math.min(w / im.width, h / im.height, 1), dw = im.width * s, dh = im.height * s;
-            ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); dirty = true; hint.hidden = true;
-            // 업로드 원본을 그대로 값으로 쓴다 (PNG 가 아니면 캔버스 PNG 로)
-            uploaded = /^data:image\/png/.test(rd.result) ? rd.result : '';
-          };
-          im.src = rd.result;
-        };
+        rd.onload = function(){ drawUrl(rd.result, false); };
         rd.readAsDataURL(f); fi.value = '';
       });
       ctl.appendChild(clr); ctl.appendChild(upl); ctl.appendChild(fi); row.appendChild(ctl);
-      setTimeout(size, 0); window.addEventListener('resize', size);
+      setTimeout(function(){
+        size();
+        if (pendingStampPng) {
+          uploaded = pendingStampPng;
+          dirty = true;
+          hint.hidden = true;
+          drawUrl(pendingStampPng, true);
+        }
+      }, 0);
+      window.addEventListener('resize', size);
       optUI[o.id] = { get: function(){ if (uploaded) return uploaded; return dirty ? c.toDataURL('image/png') : ''; } };
     },
     pages: function(o, row){
@@ -644,6 +675,10 @@
       renderOptions();
     }
     if (tool.capture) dom.input.setAttribute('capture', tool.capture);
+    if (tool.id === 'sign') {
+      consumePendingStamp();
+      if (pendingStampPng) setStatus(STAMP_READY_MSG[T.lang] || STAMP_READY_MSG.en, 'ok', dom.inStatus);
+    }
     dom.select.addEventListener('click', function(e){ e.stopPropagation(); openPicker(); });
     dom.add.addEventListener('click', function(e){ e.stopPropagation(); openPicker(); });
     dom.resetTop.addEventListener('click', function(e){ e.stopPropagation(); reset(); });

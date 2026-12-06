@@ -10,14 +10,20 @@
   const sectionTools = {
     pdf: ['compress', 'crop', 'extract-pages', 'jpg-to-pdf', 'merge', 'organize', 'page-numbers', 'pdf-to-jpg',
       'remove-pages', 'rotate', 'scan', 'sign', 'split', 'watermark'],
-    image: ['blur', 'exif', 'favicon', 'heic-to-jpg', 'image-compress', 'image-crop', 'image-resize', 'image-rotate',
+    image: ['blur', 'detail-image-split', 'exif', 'favicon', 'heic-to-jpg', 'image-compress', 'image-crop', 'image-resize', 'image-rotate',
       'image-watermark', 'jpg-to-png', 'jpg-to-webp', 'meme', 'passport-photo', 'png-to-jpg', 'product-image-size',
       'signature-resize', 'stamp-background', 'svg-to-png', 'webp-to-jpg'],
     color: ['picker', 'palette', 'converter']
   };
   // Page languages held back from ads, e.g. ['de', 'fr']; 'en' names the pages without a language segment.
   const heldLanguages = [];
-  const guides = ['hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'open-hwp-on-mac', 'open-hwp-on-phone'];
+  const guides = [
+    'hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'open-hwp-on-mac', 'open-hwp-on-phone',
+    'mask-id-card-personal-info', 'passport-id-photo-size-limit', 'reduce-attachment-file-size',
+    'smartstore-coupang-image-size', 'split-tall-detail-image', 'transparent-stamp-for-pdf'
+  ];
+  const sellerTools = ['margin-calculator'];
+  const textTools = ['char-count', 'photo-ledger-check', 'remove-line-breaks', 'smartstore-invoice', 'takeout-date-check'];
   const sharedSlot = '4454662935';
   const ownSlots = { '/pdf/compress/ko/': '5292267734' };
   // [ad label, footer control for reviewing the advertising choice]
@@ -32,12 +38,20 @@
     fr: ['Publicité', 'Réglages de confidentialité des publicités']
   };
 
-  // Returns { lang, slot } for an ad page, or null. Hubs (/pdf/, /pdf/ko/), /hwp/, /text/,
+  // Returns { lang, slot } for an ad page, or null. Hubs (/pdf/, /pdf/ko/, /seller/, /text/), /hwp/,
   // /color/hex/, the home pages and every path outside the rule return null.
   function placement(pathname) {
     const guide = /^\/guide\/([a-z0-9-]+)\.html$/.exec(pathname);
     if (guide) {
       return guides.includes(guide[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathname] || sharedSlot } : null;
+    }
+    const seller = /^\/seller\/([a-z0-9-]+)\/$/.exec(pathname);
+    if (seller) {
+      return sellerTools.includes(seller[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathname] || sharedSlot } : null;
+    }
+    const text = /^\/text\/([a-z0-9-]+)\.html$/.exec(pathname);
+    if (text) {
+      return textTools.includes(text[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathname] || sharedSlot } : null;
     }
     const page = /^\/(pdf|image|color)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:([a-z]{2})\/)?$/.exec(String(pathname));
     if (!page) return null;
@@ -237,7 +251,7 @@
   loader.addEventListener('load', function () {
     loaderReady = true;
     requestAd();
-    setTimeout(loadConsentTag, 1500);
+    setTimeout(loadConsentTag, 300);
   });
   loader.addEventListener('error', function () {
     stopped = true;

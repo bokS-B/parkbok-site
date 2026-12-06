@@ -245,3 +245,16 @@ Google의 인증 메시지 제공은 [공식 CMP 안내](https://support.google.
 - 빌드를 다시 돌리면서 이미지 페이지 160쪽 전부(허브 8 + 도구 152)에서 빈 줄 3개씩, 모두 480줄이 사라졌다. 기준 커밋의 저장본이 생성기 출력과 달랐던 것이다.
 - `image/image-compress/` 8쪽의 `<script src="/image/tools/image-compress.js?v=ec36ac8a34">`가 `?v=935b360f35`로 바뀐다. `image/tools/image-compress.js`는 수정하지 않았다. 현재 파일(LF)의 해시가 `935b360f35`, 같은 내용을 CRLF로 바꾼 해시가 `ec36ac8a34`로, 기준 커밋의 저장본이 CRLF 체크아웃에서 만들어진 값이었다. CI(Linux, LF)가 만드는 값과 같아진 것이며 동작과 lastmod에는 영향이 없다.
 - 되돌리기 기준: `7b1f2bd68`. 범위만 줄이려면 `assets/tool-ads.js`의 `sectionTools`(도구 단위)·`heldLanguages`(언어 단위)를 고치고 다시 빌드한 뒤 테스트 목록과 이 문서를 맞춘다.
+
+
+---
+
+## 2026-12-06 확장 기록 (셀러·상세이미지·한국어 가이드·텍스트 도구)
+
+- `assets/tool-ads.js` 수동 광고 대상을 293쪽 → 313쪽으로 확장:
+  - 이미지 도구: `detail-image-split` 8개 언어(+8쪽, 총 20개 도구 × 8 = 160쪽)
+  - 가이드: 신규 고의도 한국어 가이드 6편 추가 (`mask-id-card-personal-info`, `passport-id-photo-size-limit`, `reduce-attachment-file-size`, `smartstore-coupang-image-size`, `split-tall-detail-image`, `transparent-stamp-for-pdf`, 총 11편)
+  - 셀러 도구: `/seller/margin-calculator/` 추가 (+1쪽, `/seller/` 허브는 0)
+  - 텍스트·검수 도구: `char-count`, `remove-line-breaks`, `smartstore-invoice`, `photo-ledger-check`, `takeout-date-check` (+5쪽, `/text/` 허브 및 나머지 텍스트 도구는 0)
+  - Google Privacy & messaging CMP 폴백 대기 시간 `1500ms` → `300ms`로 단축
+- `privacy.html` 최근 변경일(2026-12-06) 및 한·영 광고 대상 범위 안내 갱신

@@ -40,7 +40,7 @@
   --err:#b91c1c;--ok:#16a34a;--info-bg:#eff6ff;--info-border:#2563eb;--badge-new:#eff6ff;
   --control-line:var(--line);--focus:var(--accent);--selection-line:var(--accent);--drop-line:var(--muted);--preview-check-a:#d9dee6;--preview-check-b:#f3f5f8;
   --statistics-bg:#fff;--statistics-ink:#172033;--statistics-line:#cbd5e1;--statistics-control:#94a3b8;--statistics-hover:#f1f5f9;--statistics-muted:#475569;
-  --cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
+  --cat-seller:#0284c7;--cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
   --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
   --fs-body:16px;--lh-body:24px;--fs-h1:32px;--lh-h1:40px;--fs-lead:18px;--lh-lead:28px;--fs-h1-compact:20px;--lh-h1-compact:28px;
@@ -473,7 +473,7 @@ body.has-input .stage-in .btn-big,body.has-input .stage-in .droptxt{display:none
 .passport-checks li{display:grid;gap:4px;overflow-wrap:anywhere}
 .passport-checks li span{color:var(--muted);font-size:var(--fs-small)}
 .passport-checks + .result-note{margin:14px 0}
-.passport-result-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.passport-result-links,.result-next-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 #opts[data-tool="passport-photo"] [hidden],.passport-source[hidden]{display:none!important}
 #opts[data-passport-mode="inspect"],#opts[data-passport-mode="info"]{display:block}
 body:not(.has-input) #opts[data-tool="passport-photo"]{display:block}
@@ -703,9 +703,9 @@ PARKBOK Studioがお届けします。</p>
 </div></footer>
 <!-- /shell:footer -->
 <script>window.IMGT_STRINGS={"name":"日本語","dir":"ltr","selectImages":"画像を選択","dropText":"またはここにドロップ · 貼り付けも可","addMore":"さらに追加","remove":"削除","filesCount":"{n}枚","fileCount":"1枚","processing":"処理中…","done":"完了","download":"ダウンロード","downloadAll":"ZIPで保存","startOver":"やり直す","errorType":"{type} 画像のみ対応しています。","errorBroken":"ファイルが壊れているか、対応していない画像です。","errorEmpty":"画像を{n}枚以上選んでください。","errorHeic":"このHEICファイルを開けませんでした。","errorGeneric":"処理に失敗しました。別の画像でお試しください。","before":"元","after":"結果","saved":"{p}%削減","quality":"画質","width":"幅","height":"高さ","keepRatio":"縦横比を保つ","images":"{n}枚","imageN":"{n}枚目","selected":"{n}枚選択","moreImages":"他{n}枚（プレビューなし）","selectAll":"すべて選択","clearAll":"すべて消す","moveLeft":"左へ","moveRight":"右へ","moveUp":"上へ","moveDown":"下へ","rotate":"回転","delete":"削除","restore":"元に戻す","dragHint":"画像上をドラッグして範囲を決めます","regions":"{n}か所","reset":"リセット","drawHere":"ここに描く","upload":"PNGを選択","clear":"消す","language":"言語","loadingLib":"読み込み中…","preview":"プレビュー","compressUploadHint":"JPG · PNG · WebP · 複数枚を選択可能 · 端末内で処理","localProcessingHint":"画像は端末内だけで処理します。","targetSummary":"画像ごとの目標：{target}","removeFileLabel":"{name}を削除","moveFileUpLabel":"{name}を上へ移動","moveFileDownLabel":"{name}を下へ移動","downloadFileLabel":"{name}をダウンロード","targetFilePassed":"容量目標を達成","targetFileExceeded":"容量目標を超過","targetFileNotRequested":"容量制限なし","aboutLine":"画像はお使いの端末内だけで処理され、サーバーには送信されません。","aboutTitle":"使い方","nextTools":"次のツール"};window.IMGT_TOOL={"id":"heic-to-jpg","lang":"ja","langUrls":{"en":"/image/heic-to-jpg/","ko":"/image/heic-to-jpg/ko/","zh":"/image/heic-to-jpg/zh/","ja":"/image/heic-to-jpg/ja/","es":"/image/heic-to-jpg/es/","pt":"/image/heic-to-jpg/pt/","de":"/image/heic-to-jpg/de/","fr":"/image/heic-to-jpg/fr/"},"next":[{"id":"jpg-to-png","url":"/image/jpg-to-png/ja/","h1":"JPG PNG 変換"},{"id":"image-compress","url":"/image/image-compress/ja/","h1":"画像圧縮"},{"id":"image-resize","url":"/image/image-resize/ja/","h1":"画像リサイズ"},{"id":"png-to-jpg","url":"/image/png-to-jpg/ja/","h1":"PNG JPG 変換"},{"id":"webp-to-jpg","url":"/image/webp-to-jpg/ja/","h1":"WebP JPG 変換"}],"strings":{"title":"HEIC JPG 変換 – iPhoneのHEIC写真をJPGに無料オンライン変換","h1":"HEIC JPG 変換","line":"iPhoneのHEIC写真をJPGに","description":"無料でHEICをJPGに変換。iPhoneのHEIC/HEIF写真を1枚または複数追加し、画質とサイズを選んでどこでも開けるJPGをダウンロード。ブラウザ内で処理するためファイルはアップロードされません。","buttonText":"HEICを選択","runText":"変換する","resultName":"jpg変換","options":{"quality":{"label":"画質","help":"画質が高いほど細部が残りますが、ファイルは大きくなります。通常は90で十分です。"},"maxEdge":{"label":"最大サイズ","help":"大きな写真の長辺を縮小します。元のサイズを選ぶと解像度はそのままです。","choices":{"0":"元のサイズ","1280":"1280 px","2048":"2048 px","4096":"4096 px"}},"background":{"label":"背景色","help":"JPGは透明に対応していないため、透明な部分はこの色で塗られます。"}},"faq":[["HEIC写真がWindowsで開けないのはなぜ？","HEICはApple独自の写真形式で、多くのWindowsアプリやウェブサイトが読み込めません。JPGに変換すればどこでも開けます。"],["写真はアップロードされますか？","いいえ。各写真は端末のブラウザ内で読み込み・変換され、サーバーには送信されません。"]]}};</script>
-<script src="/image/img-tools.js?v=acf530fe83" defer></script>
+<script src="/image/img-tools.js?v=730092cdb1" defer></script>
 
 <script src="/image/tools/heic-to-jpg.js?v=799d19970b" defer></script>
-<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
+<script src="/assets/tool-ads.js?v=20c7583ff3" defer></script>
 </body>
 </html>

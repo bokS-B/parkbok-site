@@ -40,7 +40,7 @@
   --err:#b91c1c;--ok:#16a34a;--info-bg:#eff6ff;--info-border:#2563eb;--badge-new:#eff6ff;
   --control-line:var(--line);--focus:var(--accent);--selection-line:var(--accent);--drop-line:var(--muted);--preview-check-a:#d9dee6;--preview-check-b:#f3f5f8;
   --statistics-bg:#fff;--statistics-ink:#172033;--statistics-line:#cbd5e1;--statistics-control:#94a3b8;--statistics-hover:#f1f5f9;--statistics-muted:#475569;
-  --cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
+  --cat-seller:#0284c7;--cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
   --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
   --fs-body:16px;--lh-body:24px;--fs-h1:32px;--lh-h1:40px;--fs-lead:18px;--lh-lead:28px;--fs-h1-compact:20px;--lh-h1-compact:28px;
@@ -473,7 +473,7 @@ body.has-input .stage-in .btn-big,body.has-input .stage-in .droptxt{display:none
 .passport-checks li{display:grid;gap:4px;overflow-wrap:anywhere}
 .passport-checks li span{color:var(--muted);font-size:var(--fs-small)}
 .passport-checks + .result-note{margin:14px 0}
-.passport-result-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.passport-result-links,.result-next-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 #opts[data-tool="passport-photo"] [hidden],.passport-source[hidden]{display:none!important}
 #opts[data-passport-mode="inspect"],#opts[data-passport-mode="info"]{display:block}
 body:not(.has-input) #opts[data-tool="passport-photo"]{display:block}
@@ -703,9 +703,9 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 </div></footer>
 <!-- /shell:footer -->
 <script>window.IMGT_STRINGS={"name":"中文","dir":"ltr","selectImages":"选择图片","dropText":"或将图片拖到这里 · 也支持粘贴","addMore":"继续添加","remove":"移除","filesCount":"{n} 张图片","fileCount":"1 张图片","processing":"处理中…","done":"完成","download":"下载","downloadAll":"下载 ZIP","startOver":"重新开始","errorType":"仅支持 {type} 图片。","errorBroken":"文件已损坏或不是支持的图片格式。","errorEmpty":"请至少选择 {n} 张图片。","errorHeic":"无法打开此 HEIC 文件。","errorGeneric":"处理失败，请换一张图片重试。","before":"原始","after":"结果","saved":"节省 {p}%","quality":"质量","width":"宽度","height":"高度","keepRatio":"保持比例","images":"{n} 张","imageN":"第 {n} 张","selected":"已选 {n} 张","moreImages":"还有 {n} 张（无预览）","selectAll":"全选","clearAll":"全部清除","moveLeft":"左移","moveRight":"右移","moveUp":"上移","moveDown":"下移","rotate":"旋转","delete":"删除","restore":"恢复","dragHint":"在图片上拖动以选择区域","regions":"{n} 个区域","reset":"重置","drawHere":"在此绘制","upload":"上传 PNG","clear":"清除","language":"语言","loadingLib":"加载中…","preview":"预览","compressUploadHint":"JPG · PNG · WebP · 可多选图片 · 在设备上处理","localProcessingHint":"图片只在您的设备上处理。","targetSummary":"每张图片的目标：{target}","removeFileLabel":"移除 {name}","moveFileUpLabel":"将 {name} 上移","moveFileDownLabel":"将 {name} 下移","downloadFileLabel":"下载 {name}","targetFilePassed":"符合大小目标","targetFileExceeded":"超出大小目标","targetFileNotRequested":"不限制大小","aboutLine":"图片只在您的设备上处理，不会上传到任何服务器。","aboutTitle":"使用方法","nextTools":"下一步工具"};window.IMGT_TOOL={"id":"webp-to-jpg","lang":"zh","langUrls":{"en":"/image/webp-to-jpg/","ko":"/image/webp-to-jpg/ko/","zh":"/image/webp-to-jpg/zh/","ja":"/image/webp-to-jpg/ja/","es":"/image/webp-to-jpg/es/","pt":"/image/webp-to-jpg/pt/","de":"/image/webp-to-jpg/de/","fr":"/image/webp-to-jpg/fr/"},"next":[{"id":"jpg-to-webp","url":"/image/jpg-to-webp/zh/","h1":"JPG 转 WebP"},{"id":"png-to-jpg","url":"/image/png-to-jpg/zh/","h1":"PNG 转 JPG"},{"id":"image-compress","url":"/image/image-compress/zh/","h1":"图片压缩"},{"id":"jpg-to-png","url":"/image/jpg-to-png/zh/","h1":"JPG 转 PNG"},{"id":"heic-to-jpg","url":"/image/heic-to-jpg/zh/","h1":"HEIC 转 JPG"}],"strings":{"title":"WebP 转 JPG – 免费在线将 WebP 图片转换为 JPG","h1":"WebP 转 JPG","line":"把 WebP 变成通用 JPG","description":"免费在线 WebP 转 JPG。添加一张或多张 WebP 图片，选择质量和背景色，然后下载随处可打开的 JPG 文件。全部在浏览器中完成，不上传任何文件。","buttonText":"选择 WebP","runText":"转换","resultName":"jpg图片","options":{"quality":{"label":"质量","help":"质量越高细节越多，但文件也越大。90 是不错的默认值。"},"background":{"label":"背景色","help":"JPG 不支持透明，透明区域会用此颜色填充。"}},"faq":[["为什么要把 WebP 转成 JPG？","一些旧应用、图片编辑器和网站打不开 WebP。JPG 在任何地方都能打开，照片效果也保持一致。"],["我的图片会被上传吗？","不会。每张图片都在您的设备上由浏览器转换，不会发送到任何服务器。"]]}};</script>
-<script src="/image/img-tools.js?v=acf530fe83" defer></script>
+<script src="/image/img-tools.js?v=730092cdb1" defer></script>
 
 <script src="/image/tools/webp-to-jpg.js?v=769c9c0433" defer></script>
-<script src="/assets/tool-ads.js?v=61dda8ec57" defer></script>
+<script src="/assets/tool-ads.js?v=20c7583ff3" defer></script>
 </body>
 </html>

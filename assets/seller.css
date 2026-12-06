@@ -1,0 +1,35 @@
+/* 온라인 셀러 스튜디오 & 마진 계산기 전용 레이아웃 — site.css 토큰만 사용(라이트·다크 자동 대응) */
+.seller-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start;margin:16px 0 24px}
+.seller-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px}
+.seller-panel h2{margin:0 0 14px;font-size:18px;line-height:26px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1 / -1}
+.field label{font-size:var(--fs-small);font-weight:var(--fw-medium);color:var(--ink)}
+.field small{font-size:var(--fs-caption);color:var(--muted);line-height:1.4}
+.field input,.field select{width:100%;min-height:var(--touch);font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--control-line);border-radius:var(--r-btn);background:var(--bg);color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--focus);outline-offset:-1px;background:var(--card)}
+.kpi-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.kpi-card{background:var(--accent-tint);border:1px solid var(--line);border-radius:var(--r-big);padding:14px 16px}
+.kpi-card span{display:block;font-size:var(--fs-caption);color:var(--muted);margin-bottom:4px}
+.kpi-card b{display:block;font-size:26px;line-height:1.2;font-weight:var(--fw-bold);color:var(--ink)}
+.kpi-card.over{background:var(--bg);border-color:var(--err)}
+.kpi-card.over b{color:var(--err)}
+.seller-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.seller-note{font-size:13px;line-height:1.55;color:var(--muted);margin:12px 0 0;padding:12px;border-radius:var(--r-btn);background:var(--bg);border:1px solid var(--line)}
+.workflow-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0 28px}
+.workflow-step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:8px}
+.workflow-step .step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent-tint);color:var(--accent-label);font-size:13px;font-weight:var(--fw-bold)}
+.workflow-step h3{margin:0;font-size:18px;line-height:26px}
+.workflow-step p{margin:0;font-size:14px;line-height:21px;color:var(--muted);flex:1}
+.workflow-table-wrap{overflow-x:auto;margin:16px 0}
+.spec-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;background:var(--card)}
+.spec-table th,.spec-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.spec-table th{background:var(--bg);font-weight:var(--fw-semibold);color:var(--ink)}
+@media (max-width:900px){
+  .seller-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .field-grid,.kpi-hero,.seller-stats{grid-template-columns:1fr}
+  .seller-panel{padding:16px}
+}

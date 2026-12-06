@@ -23,6 +23,7 @@
       "noteEmpty": "No ink was found in {n} image(s). Raise the threshold or pick the ink color.",
       "errorTooBig": "This image is too large to process (over 16384 px).",
       "needsRerun": "Settings changed. Run again.",
+      "stampToPdf": "Put stamp on PDF now",
       "options": {
         "preview": { "label": "Preview", "help": "Checkerboard = transparent. Click the preview to pick that color as the ink color." },
         "mode": { "label": "Ink", "help": "Red stamp keeps red ink and drops black text and paper. Dark ink suits pen or black signatures.", "choices": { "red": "Red stamp (auto)", "dark": "Dark ink", "custom": "Pick a color" } },
@@ -53,6 +54,7 @@
       "noteEmpty": "{n}장에서 잉크를 찾지 못했습니다. 투명 기준을 올리거나 잉크 색을 직접 골라 보세요.",
       "errorTooBig": "너무 큰 이미지입니다(16384px 초과).",
       "needsRerun": "설정이 바뀌었습니다. 다시 실행하세요.",
+      "stampToPdf": "이 도장으로 PDF 바로 날인하기",
       "options": {
         "preview": { "label": "미리보기", "help": "바둑판 무늬 = 투명한 부분. 미리보기를 누르면 그 자리의 색을 잉크 색으로 고릅니다." },
         "mode": { "label": "잉크 종류", "help": "빨간 도장은 인주색만 남기고 검은 글씨와 종이를 지웁니다. 펜·검은 서명은 어두운 잉크를 고르세요.", "choices": { "red": "빨간 도장(자동)", "dark": "어두운 잉크·서명", "custom": "색 직접 지정" } },
@@ -84,6 +86,7 @@
       "noteEmpty": "{n} 张图片未找到墨迹。请提高阈值或直接选择墨水颜色。",
       "errorTooBig": "图片太大，无法处理（超过 16384 像素）。",
       "needsRerun": "设置已更改，请重新运行。",
+      "stampToPdf": "立即在 PDF 上加盖此印章",
       "options": {
         "preview": { "label": "预览", "help": "棋盘格 = 透明部分。点击预览可把该处颜色设为墨水颜色。" },
         "mode": { "label": "墨水", "help": "红色印章只保留印泥颜色，去掉黑色文字和纸张。钢笔或黑色签名请选深色墨水。", "choices": { "red": "红色印章（自动）", "dark": "深色墨水/签名", "custom": "指定颜色" } },
@@ -113,6 +116,7 @@
       "noteEmpty": "{n} 枚でインクが見つかりませんでした。しきい値を上げるか、インクの色を選んでください。",
       "errorTooBig": "画像が大きすぎて処理できません（16384pxを超えています）。",
       "needsRerun": "設定が変わりました。再実行してください。",
+      "stampToPdf": "この印鑑を PDF にそのまま押す",
       "options": {
         "preview": { "label": "プレビュー", "help": "市松模様 = 透明部分。プレビューをクリックするとその色をインクの色にします。" },
         "mode": { "label": "インク", "help": "朱色の判子は朱肉だけを残し、黒い文字と紙を消します。ペンや黒いサインは濃いインクを選びます。", "choices": { "red": "朱色の判子（自動）", "dark": "濃いインク・サイン", "custom": "色を指定" } },
@@ -142,6 +146,7 @@
       "noteEmpty": "No se encontró tinta en {n} imagen(es). Sube el umbral o elige el color de la tinta.",
       "errorTooBig": "La imagen es demasiado grande para procesarla (más de 16384 px).",
       "needsRerun": "Ajustes cambiados. Vuelve a ejecutar.",
+      "stampToPdf": "Poner este sello en PDF ahora",
       "options": {
         "preview": { "label": "Vista previa", "help": "Cuadrícula = transparente. Haz clic en la vista previa para tomar ese color como tinta." },
         "mode": { "label": "Tinta", "help": "Sello rojo conserva la tinta roja y elimina el texto negro y el papel. Tinta oscura sirve para firmas con bolígrafo.", "choices": { "red": "Sello rojo (auto)", "dark": "Tinta oscura", "custom": "Elegir color" } },
@@ -171,6 +176,7 @@
       "noteEmpty": "Nenhuma tinta encontrada em {n} imagem(ns). Aumente o limite ou escolha a cor da tinta.",
       "errorTooBig": "A imagem é grande demais para processar (mais de 16384 px).",
       "needsRerun": "Configurações alteradas. Execute novamente.",
+      "stampToPdf": "Carimbar este selo no PDF agora",
       "options": {
         "preview": { "label": "Prévia", "help": "Xadrez = transparente. Clique na prévia para usar aquela cor como tinta." },
         "mode": { "label": "Tinta", "help": "Carimbo vermelho mantém a tinta vermelha e remove o texto preto e o papel. Tinta escura serve para assinaturas a caneta.", "choices": { "red": "Carimbo vermelho (auto)", "dark": "Tinta escura", "custom": "Escolher cor" } },
@@ -200,6 +206,7 @@
       "noteEmpty": "In {n} Bild(ern) wurde keine Tinte gefunden. Schwellenwert erhöhen oder Tintenfarbe wählen.",
       "errorTooBig": "Dieses Bild ist zu groß (über 16384 px).",
       "needsRerun": "Einstellungen geändert. Erneut ausführen.",
+      "stampToPdf": "Stempel jetzt in PDF einfügen",
       "options": {
         "preview": { "label": "Vorschau", "help": "Schachbrett = transparent. Klicke in die Vorschau, um diese Farbe als Tinte zu wählen." },
         "mode": { "label": "Tinte", "help": "Roter Stempel behält rote Tinte und entfernt schwarzen Text und Papier. Dunkle Tinte passt für Kugelschreiber-Unterschriften.", "choices": { "red": "Roter Stempel (auto)", "dark": "Dunkle Tinte", "custom": "Farbe wählen" } },
@@ -229,6 +236,7 @@
       "noteEmpty": "Aucune encre trouvée dans {n} image(s). Augmentez le seuil ou choisissez la couleur de l’encre.",
       "errorTooBig": "Cette image est trop grande pour être traitée (plus de 16384 px).",
       "needsRerun": "Réglages modifiés. Relancez le traitement.",
+      "stampToPdf": "Apposer ce tampon sur un PDF",
       "options": {
         "preview": { "label": "Aperçu", "help": "Damier = transparent. Cliquez dans l’aperçu pour prendre cette couleur comme encre." },
         "mode": { "label": "Encre", "help": "Tampon rouge garde l’encre rouge et retire le texte noir et le papier. Encre foncée convient aux signatures au stylo.", "choices": { "red": "Tampon rouge (auto)", "dark": "Encre foncée", "custom": "Choisir la couleur" } },

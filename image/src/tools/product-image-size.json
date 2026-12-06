@@ -4,6 +4,7 @@
   "icon": "product-image-size",
   "cat": "image",
   "next": [
+    "detail-image-split",
     "image-resize",
     "image-compress",
     "image-crop"
@@ -23,6 +24,7 @@
       "targetExceeded": "Over limit: {n}/{total} files",
       "downloadTargetOver": "Download anyway",
       "needsRerun": "Settings changed. Run again.",
+      "nextSplitDetail": "Split long detail image",
       "errorNoSize": "Enter a width (1–16384 px). Height 0 keeps the ratio.",
       "errorTarget": "Enter 0 or a valid positive KB limit.",
       "errorTooBig": "The result would be too tall (over 16384 px). Split the image first.",
@@ -35,7 +37,8 @@
         "margin": { "label": "Margin", "help": "Empty space around the product on each side." },
         "format": { "label": "Format", "help": "JPG is the usual choice for marketplaces.", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "JPG quality", "help": "90% is sharp and fairly small." },
-        "maxKb": { "label": "Max size per image", "help": "0 = off" }
+        "maxKb": { "label": "Max size per image", "help": "0 = off" },
+        "numbering": { "label": "Number file names", "help": "Prefix 01-, 02- to keep upload order." }
       },
       "faq": [
         ["What size is a Naver Smart Store or Coupang main image?", "A 1000×1000 px square is the commonly recommended size for main (thumbnail) images on Naver Smart Store and Coupang, and Coupang asks for a white background on main images. These rules change, so always check the current guide in each seller center."],
@@ -58,6 +61,7 @@
       "targetExceeded": "용량 초과 {n}/{total}개",
       "downloadTargetOver": "초과 포함 받기",
       "needsRerun": "설정이 바뀌었습니다. 다시 실행하세요.",
+      "nextSplitDetail": "긴 상세이미지 세로 분할하기",
       "errorNoSize": "가로를 1~16384px 로 입력하세요. 세로 0 은 비율 유지입니다.",
       "errorTarget": "0 또는 올바른 양수 용량(KB)을 입력하세요.",
       "errorTooBig": "결과 세로가 너무 깁니다(16384px 초과). 이미지를 나눈 뒤 다시 시도하세요.",
@@ -70,7 +74,8 @@
         "margin": { "label": "여백", "help": "상품 둘레에 남길 빈 공간(한 변 기준)." },
         "format": { "label": "저장 형식", "help": "쇼핑몰 등록에는 보통 JPG를 씁니다.", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "JPG 품질", "help": "90%면 선명하면서 용량도 적당합니다." },
-        "maxKb": { "label": "이미지당 용량 상한", "help": "0 = 사용 안 함" }
+        "maxKb": { "label": "이미지당 용량 상한", "help": "0 = 사용 안 함" },
+        "numbering": { "label": "파일명 순번 붙이기", "help": "01-, 02- 접두어를 붙여 등록 순서를 유지합니다." }
       },
       "faq": [
         ["스마트스토어 대표이미지 사이즈는 얼마인가요?", "스마트스토어 대표이미지·추가이미지는 1000×1000px 정사각형이 일반적으로 권장되는 크기입니다. 정사각형이 아닌 사진은 ‘전체 보이기’로 흰 여백을 넣으면 상품이 잘리지 않습니다. 기준은 바뀔 수 있으니 스마트스토어센터 상품 등록 화면의 안내를 확인하세요."],
@@ -95,6 +100,7 @@
       "targetExceeded": "超出上限：{n}/{total}个",
       "downloadTargetOver": "仍要下载",
       "needsRerun": "设置已更改，请重新运行。",
+      "nextSplitDetail": "纵向分割长详情图",
       "errorNoSize": "请输入宽度（1–16384 像素）。高度 0 表示保持比例。",
       "errorTarget": "请输入0或有效的正数KB上限。",
       "errorTooBig": "结果高度过大（超过 16384 像素）。请先分割图片。",
@@ -107,7 +113,8 @@
         "margin": { "label": "边距", "help": "商品四周每边留出的空白。" },
         "format": { "label": "格式", "help": "电商平台通常使用 JPG。", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "JPG 质量", "help": "90% 清晰且文件较小。" },
-        "maxKb": { "label": "每张图片大小上限", "help": "0 = 关闭" }
+        "maxKb": { "label": "每张图片大小上限", "help": "0 = 关闭" },
+        "numbering": { "label": "文件名添加序号", "help": "添加 01-、02- 前缀以保持上传顺序。" }
       },
       "faq": [
         ["Naver Smart Store 和 Coupang 主图尺寸是多少？", "两者主图通常建议 1000×1000 像素正方形，Coupang 还要求主图为白色背景。规则可能变化，请在各卖家中心确认最新指南。"],
@@ -129,6 +136,7 @@
       "targetExceeded": "容量超過：{n}/{total}枚",
       "downloadTargetOver": "超過を含めて保存",
       "needsRerun": "設定が変わりました。再実行してください。",
+      "nextSplitDetail": "長い詳細画像を縦に分割",
       "errorNoSize": "横幅（1〜16384px）を入力してください。縦 0 は比率維持です。",
       "errorTarget": "0または有効な正の容量（KB）を入力してください。",
       "errorTooBig": "結果の縦が長すぎます（16384px 超）。画像を分割してください。",
@@ -141,7 +149,8 @@
         "margin": { "label": "余白", "help": "商品のまわりに残す空白（一辺あたり）。" },
         "format": { "label": "保存形式", "help": "通販サイトでは通常 JPG を使います。", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "JPG 品質", "help": "90% で鮮明かつ容量も控えめです。" },
-        "maxKb": { "label": "画像ごとの容量上限", "help": "0 = 無効" }
+        "maxKb": { "label": "画像ごとの容量上限", "help": "0 = 無効" },
+        "numbering": { "label": "ファイル名に連番を付ける", "help": "01-、02- を付けてアップロード順を保ちます。" }
       },
       "faq": [
         ["Smart Store や Coupang のメイン画像サイズは？", "どちらもメイン画像は 1000×1000px の正方形が一般的な推奨で、Coupang はメイン画像に白背景を求めています。基準は変わるため、各セラーセンターの最新ガイドを確認してください。"],
@@ -163,6 +172,7 @@
       "targetExceeded": "Exceden el límite: {n}/{total}",
       "downloadTargetOver": "Descargar igual",
       "needsRerun": "Ajustes cambiados. Vuelve a ejecutar.",
+      "nextSplitDetail": "Dividir imagen de detalle larga",
       "errorNoSize": "Introduce un ancho (1–16384 px). Alto 0 mantiene la proporción.",
       "errorTarget": "Introduce 0 o un límite positivo válido en KB.",
       "errorTooBig": "El resultado sería demasiado alto (más de 16384 px). Divide la imagen primero.",
@@ -175,7 +185,8 @@
         "margin": { "label": "Margen", "help": "Espacio vacío alrededor del producto en cada lado." },
         "format": { "label": "Formato", "help": "JPG es lo habitual en marketplaces.", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "Calidad JPG", "help": "90 % es nítido y bastante ligero." },
-        "maxKb": { "label": "Tamaño máximo por imagen", "help": "0 = desactivado" }
+        "maxKb": { "label": "Tamaño máximo por imagen", "help": "0 = desactivado" },
+        "numbering": { "label": "Numerar archivos", "help": "Añade 01-, 02- para mantener el orden." }
       },
       "faq": [
         ["¿Qué tamaño tiene la imagen principal en Smart Store o Coupang?", "En ambos se recomienda habitualmente un cuadrado de 1000×1000 px, y Coupang pide fondo blanco en la imagen principal. Las reglas cambian; consulta la guía actual de cada centro de vendedores."],
@@ -197,6 +208,7 @@
       "targetExceeded": "Acima do limite: {n}/{total}",
       "downloadTargetOver": "Baixar mesmo assim",
       "needsRerun": "Configurações alteradas. Execute novamente.",
+      "nextSplitDetail": "Dividir imagem de detalhe longa",
       "errorNoSize": "Digite uma largura (1–16384 px). Altura 0 mantém a proporção.",
       "errorTarget": "Digite 0 ou um limite positivo válido em KB.",
       "errorTooBig": "O resultado ficaria alto demais (mais de 16384 px). Divida a imagem antes.",
@@ -209,7 +221,8 @@
         "margin": { "label": "Margem", "help": "Espaço vazio em volta do produto em cada lado." },
         "format": { "label": "Formato", "help": "JPG é o comum em marketplaces.", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "Qualidade JPG", "help": "90% é nítido e razoavelmente leve." },
-        "maxKb": { "label": "Tamanho máximo por imagem", "help": "0 = desativado" }
+        "maxKb": { "label": "Tamanho máximo por imagem", "help": "0 = desativado" },
+        "numbering": { "label": "Numerar arquivos", "help": "Adiciona 01-, 02- para manter a ordem." }
       },
       "faq": [
         ["Qual o tamanho da imagem principal no Smart Store ou na Coupang?", "Em ambos costuma-se recomendar um quadrado de 1000×1000 px, e a Coupang pede fundo branco na imagem principal. As regras mudam; confira o guia atual de cada central do vendedor."],
@@ -231,6 +244,7 @@
       "targetExceeded": "Über dem Limit: {n}/{total}",
       "downloadTargetOver": "Trotzdem laden",
       "needsRerun": "Einstellungen geändert. Erneut ausführen.",
+      "nextSplitDetail": "Langes Detailbild teilen",
       "errorNoSize": "Breite eingeben (1–16384 px). Höhe 0 behält das Seitenverhältnis.",
       "errorTarget": "0 oder ein gültiges positives KB-Limit eingeben.",
       "errorTooBig": "Das Ergebnis wäre zu hoch (über 16384 px). Bild zuerst teilen.",
@@ -243,7 +257,8 @@
         "margin": { "label": "Rand", "help": "Freier Raum um das Produkt auf jeder Seite." },
         "format": { "label": "Format", "help": "Marktplätze nutzen meist JPG.", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "JPG-Qualität", "help": "90 % ist scharf und recht klein." },
-        "maxKb": { "label": "Maximale Größe pro Bild", "help": "0 = aus" }
+        "maxKb": { "label": "Maximale Größe pro Bild", "help": "0 = aus" },
+        "numbering": { "label": "Dateinamen nummerieren", "help": "Fügt 01-, 02- für die Reihenfolge hinzu." }
       },
       "faq": [
         ["Wie groß ist das Hauptbild bei Smart Store oder Coupang?", "Üblich empfohlen ist bei beiden ein Quadrat von 1000×1000 px; Coupang verlangt für Hauptbilder einen weißen Hintergrund. Die Regeln ändern sich – prüfe den aktuellen Leitfaden im Seller Center."],
@@ -265,6 +280,7 @@
       "targetExceeded": "Limite dépassée : {n}/{total}",
       "downloadTargetOver": "Télécharger quand même",
       "needsRerun": "Réglages modifiés. Relancez le traitement.",
+      "nextSplitDetail": "Découper une longue image produit",
       "errorNoSize": "Saisissez une largeur (1–16384 px). Hauteur 0 garde les proportions.",
       "errorTarget": "Saisissez 0 ou une limite positive valide en Ko.",
       "errorTooBig": "Le résultat serait trop haut (plus de 16384 px). Découpez l’image d’abord.",
@@ -277,7 +293,8 @@
         "margin": { "label": "Marge", "help": "Espace vide autour du produit de chaque côté." },
         "format": { "label": "Format", "help": "Le JPG est l’usage courant sur les marketplaces.", "choices": { "jpg": "JPG", "png": "PNG" } },
         "quality": { "label": "Qualité JPG", "help": "90 % est net et assez léger." },
-        "maxKb": { "label": "Taille maximale par image", "help": "0 = désactivé" }
+        "maxKb": { "label": "Taille maximale par image", "help": "0 = désactivé" },
+        "numbering": { "label": "Numéroter les fichiers", "help": "Ajoute 01-, 02- pour garder l’ordre." }
       },
       "faq": [
         ["Quelle taille pour l’image principale sur Smart Store ou Coupang ?", "Un carré de 1000×1000 px est la taille couramment recommandée sur les deux, et Coupang exige un fond blanc pour l’image principale. Les règles évoluent : consultez le guide actuel de chaque espace vendeur."],

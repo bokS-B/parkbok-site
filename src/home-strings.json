@@ -8,6 +8,7 @@
     "categories": "도구 분류",
     "chips": [
       "전체",
+      "셀러",
       "HWP",
       "PDF",
       "이미지",
@@ -16,6 +17,7 @@
       "가이드"
     ],
     "groups": [
+      "온라인 셀러 스튜디오",
       "문서와 PDF",
       "이미지",
       "색상",
@@ -32,6 +34,7 @@
     "categories": "Tool categories",
     "chips": [
       "All",
+      "Seller",
       "HWP",
       "PDF",
       "Images",
@@ -40,6 +43,7 @@
       "Guides"
     ],
     "groups": [
+      "Seller Studio",
       "Documents & PDFs",
       "Images",
       "Colors",
@@ -56,6 +60,7 @@
     "categories": "ツールの分類",
     "chips": [
       "すべて",
+      "EC出品者",
       "HWP",
       "PDF",
       "画像",
@@ -64,6 +69,7 @@
       "ガイド"
     ],
     "groups": [
+      "EC出品者スタジオ",
       "文書とPDF",
       "画像",
       "色",
@@ -80,6 +86,7 @@
     "categories": "工具分类",
     "chips": [
       "全部",
+      "卖家",
       "HWP",
       "PDF",
       "图片",
@@ -88,6 +95,7 @@
       "指南"
     ],
     "groups": [
+      "电商卖家工具",
       "文档与PDF",
       "图片",
       "颜色",
@@ -104,6 +112,7 @@
     "categories": "Categorías de herramientas",
     "chips": [
       "Todas",
+      "Vendedores",
       "HWP",
       "PDF",
       "Imágenes",
@@ -112,6 +121,7 @@
       "Guías"
     ],
     "groups": [
+      "Estudio para vendedores",
       "Documentos y PDF",
       "Imágenes",
       "Colores",
@@ -128,6 +138,7 @@
     "categories": "Categorias de ferramentas",
     "chips": [
       "Todas",
+      "Vendedores",
       "HWP",
       "PDF",
       "Imagens",
@@ -136,6 +147,7 @@
       "Guias"
     ],
     "groups": [
+      "Estúdio para vendedores",
       "Documentos e PDFs",
       "Imagens",
       "Cores",
@@ -152,6 +164,7 @@
     "categories": "Werkzeugkategorien",
     "chips": [
       "Alle",
+      "Händler",
       "HWP",
       "PDF",
       "Bilder",
@@ -160,6 +173,7 @@
       "Anleitungen"
     ],
     "groups": [
+      "Händler-Studio",
       "Dokumente & PDFs",
       "Bilder",
       "Farben",
@@ -176,6 +190,7 @@
     "categories": "Catégories d’outils",
     "chips": [
       "Tous",
+      "Vendeurs",
       "HWP",
       "PDF",
       "Images",
@@ -184,6 +199,7 @@
       "Guides"
     ],
     "groups": [
+      "Studio vendeurs",
       "Documents et PDF",
       "Images",
       "Couleurs",

@@ -1,0 +1,337 @@
+{
+  "id": "detail-image-split",
+  "order": 10,
+  "icon": "detail-image-split",
+  "cat": "image",
+  "next": [
+    "product-image-size",
+    "image-compress",
+    "image-watermark",
+    "image-resize"
+  ],
+  "strings": {
+    "en": {
+      "title": "Split Tall Product Detail Image – Vertical Image Slicer | PARKBOK",
+      "h1": "Split tall detail image",
+      "line": "Slice long vertical product detail images into numbered JPG or PNG strips.",
+      "description": "Split tall e-commerce product detail images vertically by pixel height while fitting Smart Store (860 px) or Coupang (780 px) widths. Auto-numbered filenames, JPG KB limit and ZIP download. Runs in your browser – nothing is uploaded.",
+      "buttonText": "Select tall detail images",
+      "runText": "Split image",
+      "resultName": "detail-slices",
+      "noteSplit": "Created {slices} slice(s) from {files} image(s).",
+      "targetLimit": "Each JPG: ≤{kb} KB.",
+      "targetExceeded": "Over limit: {n}/{total} slices",
+      "downloadTargetOver": "Download anyway",
+      "needsRerun": "Settings changed. Run again.",
+      "errorNoSize": "Enter a valid width (1–16384 px).",
+      "errorBadSlice": "Enter a slice height between 200 and 16384 px.",
+      "errorTooManySlices": "Too many slices (over 200 per image). Increase the slice height.",
+      "errorTarget": "Enter 0 or a valid positive KB limit.",
+      "options": {
+        "preset": {
+          "label": "Detail width",
+          "help": "Fit width first, then cut vertically by the slice height.",
+          "choices": {
+            "naver_860": "Smart Store / general detail · 860 px wide",
+            "coupang_780": "Coupang detail image · 780 px wide",
+            "keep_width": "Keep original width",
+            "custom": "Custom width"
+          }
+        },
+        "width": { "label": "Width", "help": "px" },
+        "sliceHeight": { "label": "Max height per slice", "help": "2000–3000 px loads fast on mobile marketplaces." },
+        "prefix": { "label": "Filename prefix", "help": "Optional (e.g. summer-shirt)" },
+        "format": { "label": "Format", "help": "JPG keeps detail pages light.", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "JPG quality", "help": "90% balances sharpness and file size." },
+        "maxKb": { "label": "Max size per slice", "help": "0 = off" }
+      },
+      "faq": [
+        ["Why split a tall product detail image?", "Very tall single images (10,000+ px) can fail marketplace upload limits, get blurry due to automatic re-compression on mobile apps, or load slowly. Splitting every 2,000–3,000 px keeps text crisp and uploads smoothly."],
+        ["Are the output files numbered in order?", "Yes. Slices are named 01, 02, 03… so multi-file uploaders on Smart Store, Coupang and open markets keep the exact top-to-bottom order."],
+        ["Are my images uploaded?", "No. Your images are processed locally inside your browser and never sent to a server."]
+      ]
+    },
+    "ko": {
+      "title": "상세페이지 긴 이미지 자르기 – 스마트스토어·쿠팡 세로 분할 무료 | PARKBOK",
+      "h1": "상세페이지 긴 이미지 분할",
+      "line": "세로로 긴 쇼핑몰 상세페이지 이미지를 원하는 높이마다 순서대로 잘라 ZIP으로 저장합니다.",
+      "description": "스마트스토어(가로 860px)·쿠팡(가로 780px) 상세페이지의 통짜 긴 이미지를 화질 저하 없이 지정 세로 길이(예: 2500px)마다 자동으로 나눠 번호순(01, 02…) 저장합니다. JPG 용량 상한 지정 및 일괄 ZIP 다운로드 지원. 서버 업로드 없이 내 브라우저에서만 안전하게 처리됩니다.",
+      "buttonText": "상세페이지 이미지 선택",
+      "runText": "순서대로 분할하기",
+      "resultName": "상세페이지-분할",
+      "noteSplit": "원본 {files}장을 총 {slices}조각으로 순서대로 나눴습니다.",
+      "targetLimit": "조각당 JPG 상한 {kb} KB.",
+      "targetExceeded": "용량 초과 {n}/{total}조각",
+      "downloadTargetOver": "초과 포함 받기",
+      "needsRerun": "설정이 바뀌었습니다. 다시 실행하세요.",
+      "errorNoSize": "가로를 1~16384px 사이로 입력하세요.",
+      "errorBadSlice": "조각당 세로 높이를 200~16384px 사이로 입력하세요.",
+      "errorTooManySlices": "조각 수가 너무 많습니다(이미지당 최대 200조각). 분할 높이를 늘려 주세요.",
+      "errorTarget": "0 또는 올바른 양수 용량(KB)을 입력하세요.",
+      "options": {
+        "preset": {
+          "label": "상세페이지 가로 폭",
+          "help": "가로를 먼저 규격에 맞춘 뒤 세로를 지정 높이마다 자릅니다.",
+          "choices": {
+            "naver_860": "스마트스토어·일반 상세 · 가로 860px (권장)",
+            "coupang_780": "쿠팡 상세이미지 · 가로 780px (권장)",
+            "keep_width": "원본 가로 크기 유지",
+            "custom": "가로 직접 입력"
+          }
+        },
+        "width": { "label": "가로 크기", "help": "px" },
+        "sliceHeight": { "label": "조각당 최대 세로 길이", "help": "보통 2000~3000px 로 나누면 모바일 로딩이 빠르고 업로드 제한을 피할 수 있습니다." },
+        "prefix": { "label": "파일명 접두어(선택)", "help": "예: 여름셔츠상세 (비우면 원본 파일명 사용)" },
+        "format": { "label": "저장 형식", "help": "쇼핑몰 상세페이지는 용량이 가벼운 JPG를 주로 씁니다.", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "JPG 품질", "help": "90%면 글자도 선명하고 용량도 알맞습니다." },
+        "maxKb": { "label": "조각당 용량 상한", "help": "0 = 사용 안 함" }
+      },
+      "faq": [
+        ["왜 통짜 긴 상세페이지를 여러 장으로 나눠 올리나요?", "세로가 10,000px 이상으로 지나치게 긴 이미지 한 장을 그대로 올리면 오픈마켓 업로드 제한에 걸리거나, 모바일 앱에서 강제 리사이즈되면서 상세페이지 속 글자가 흐릿하게 깨지는 현상이 자주 생깁니다. 2000~3000px 단위로 나눠 올리면 화질이 선명하게 유지되고 로딩도 빨라집니다."],
+        ["다운로드하면 파일 순서가 섞이지 않나요?", "섞이지 않습니다. 자동으로 01, 02, 03… 자리 맞춤 번호를 앞에 붙여 저장하므로 스마트스토어나 쿠팡 에디터에 전체 선택해 한 번에 끌어다 놓아도 위에서 아래 순서 그대로 들어갑니다."],
+        ["마지막 조각 높이가 남으면 어떻게 되나요?", "남은 세로 길이만큼만 빈 여백 없이 딱 맞춰 잘라 주므로, 쇼핑몰 상세페이지에서 위아래 이미지를 이어 붙였을 때 이음새가 자연스럽게 이어집니다."],
+        ["미공개 신상품 사진인데 서버에 남지 않나요?", "네, 전혀 남지 않습니다. 모든 분할·압축 작업은 내 컴퓨터·휴대폰 브라우저 안에서만 실행되며 외부 서버로 파일을 전송하지 않습니다."]
+      ]
+    },
+    "zh": {
+      "title": "电商详情页长图分割 – 自动按高度切图编号 | PARKBOK",
+      "h1": "详情页长图分割",
+      "line": "将竖向超长商品详情图按指定高度切分并自动编号打包下载。",
+      "description": "将电商商品详情长图调整为 Smart Store（宽 860 像素）或 Coupang（宽 780 像素）推荐宽度，并按设定高度自动切分为 01、02 顺序编号图片，支持 JPG 大小上限与 ZIP 下载。浏览器本地处理，不上传文件。",
+      "buttonText": "选择详情长图",
+      "runText": "开始切图",
+      "resultName": "详情切图",
+      "noteSplit": "已将 {files} 张图片切分为 {slices} 段。",
+      "targetLimit": "每段 JPG 上限：{kb} KB。",
+      "targetExceeded": "超出上限：{n}/{total}段",
+      "downloadTargetOver": "仍要下载",
+      "needsRerun": "设置已更改，请重新运行。",
+      "errorNoSize": "请输入有效宽度（1–16384 像素）。",
+      "errorBadSlice": "切片高度需在 200–16384 像素之间。",
+      "errorTooManySlices": "切片数量过多（单图最多 200 段），请调大切片高度。",
+      "errorTarget": "请输入 0 或有效的正数 KB 上限。",
+      "options": {
+        "preset": {
+          "label": "详情图宽度",
+          "help": "先调整宽度，再按高度纵向切分。",
+          "choices": {
+            "naver_860": "Smart Store / 通用详情 · 宽 860 像素",
+            "coupang_780": "Coupang 详情图 · 宽 780 像素",
+            "keep_width": "保持原图宽度",
+            "custom": "自定义宽度"
+          }
+        },
+        "width": { "label": "宽度", "help": "像素" },
+        "sliceHeight": { "label": "每段最大高度", "help": "建议 2000–3000 像素。" },
+        "prefix": { "label": "文件名前缀", "help": "可选" },
+        "format": { "label": "格式", "help": "详情图常用 JPG。", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "JPG 质量", "help": "90% 清晰且体积适中。" },
+        "maxKb": { "label": "每段大小上限", "help": "0 = 关闭" }
+      },
+      "faq": [
+        ["为什么要切分详情页长图？", "超长单图容易超出平台上传限制或在手机端被压缩变糊。按 2000–3000 像素切分可保持文字清晰并加快加载。"],
+        ["图片会上传到服务器吗？", "不会，所有切图均在本地浏览器内完成。"]
+      ]
+    },
+    "ja": {
+      "title": "商品詳細ページの縦長画像を分割 – Smart Store・Coupang 対応 | PARKBOK",
+      "h1": "縦長の詳細画像を分割",
+      "line": "縦に長い商品詳細ページ画像を指定の高さごとに順番通り分割して ZIP 保存。",
+      "description": "Smart Store（横 860px）や Coupang（横 780px）向けの縦長商品詳細画像を、指定した高さ（例：2500px）ごとに分割し、01・02…の連番付きで一括保存します。JPG 容量上限・ZIP 対応。ブラウザー内処理で送信なし。",
+      "buttonText": "縦長画像を選択",
+      "runText": "順番に分割する",
+      "resultName": "詳細画像分割",
+      "noteSplit": "{files} 枚の画像を合計 {slices} 枚に分割しました。",
+      "targetLimit": "1 枚あたり上限：{kb} KB。",
+      "targetExceeded": "容量超過：{n}/{total}枚",
+      "downloadTargetOver": "超過を含めて保存",
+      "needsRerun": "設定が変わりました。再実行してください。",
+      "errorNoSize": "横幅（1〜16384px）を入力してください。",
+      "errorBadSlice": "分割の高さは 200〜16384px で入力してください。",
+      "errorTooManySlices": "分割数が多すぎます（最大 200 枚）。分割高さを大きくしてください。",
+      "errorTarget": "0 または有効な正の容量（KB）を入力してください。",
+      "options": {
+        "preset": {
+          "label": "詳細画像の横幅",
+          "help": "横幅を合わせてから縦に分割します。",
+          "choices": {
+            "naver_860": "Smart Store・一般詳細 · 横 860px",
+            "coupang_780": "Coupang 詳細画像 · 横 780px",
+            "keep_width": "元の横幅を維持",
+            "custom": "横幅を指定"
+          }
+        },
+        "width": { "label": "横幅", "help": "px" },
+        "sliceHeight": { "label": "1 枚あたりの最大縦幅", "help": "2000〜3000px がモバイル表示に適しています。" },
+        "prefix": { "label": "ファイル名プレフィックス", "help": "任意" },
+        "format": { "label": "保存形式", "help": "詳細ページには JPG が一般的です。", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "JPG 品質", "help": "90% で文字も鮮明に保てます。" },
+        "maxKb": { "label": "1 枚あたりの容量上限", "help": "0 = 無効" }
+      },
+      "faq": [
+        ["なぜ縦長画像を分割するのですか？", "極端に長い 1 枚画像はアップロード制限にかかったりスマートフォン表示でぼやけたりすることがあります。2000〜3000px ごとに分割すると鮮明で読み込みも速くなります。"],
+        ["画像はサーバーに送信されますか？", "いいえ。すべてお使いの端末のブラウザー内で処理されます。"]
+      ]
+    },
+    "es": {
+      "title": "Dividir imagen larga de detalle de producto – Cortar verticalmente | PARKBOK",
+      "h1": "Dividir imagen larga de detalle",
+      "line": "Corta imágenes verticales largas de producto en partes numeradas listas para subir.",
+      "description": "Divide imágenes largas de páginas de producto por altura en píxeles ajustando el ancho para Smart Store (860 px) o Coupang (780 px). Nombres numerados (01, 02…), límite en KB y descarga ZIP en tu navegador sin subir archivos.",
+      "buttonText": "Elegir imágenes largas",
+      "runText": "Dividir imagen",
+      "resultName": "detalle-dividido",
+      "noteSplit": "Se crearon {slices} partes a partir de {files} imagen(es).",
+      "targetLimit": "Cada JPG: ≤{kb} KB.",
+      "targetExceeded": "Exceden el límite: {n}/{total}",
+      "downloadTargetOver": "Descargar igual",
+      "needsRerun": "Ajustes cambiados. Vuelve a ejecutar.",
+      "errorNoSize": "Introduce un ancho válido (1–16384 px).",
+      "errorBadSlice": "Introduce una altura de corte entre 200 y 16384 px.",
+      "errorTooManySlices": "Demasiadas partes (máx. 200 por imagen). Aumenta la altura de corte.",
+      "errorTarget": "Introduce 0 o un límite positivo válido en KB.",
+      "options": {
+        "preset": {
+          "label": "Ancho de detalle",
+          "help": "Ajusta primero el ancho y luego corta verticalmente.",
+          "choices": {
+            "naver_860": "Smart Store / detalle general · 860 px",
+            "coupang_780": "Coupang detalle · 780 px",
+            "keep_width": "Mantener ancho original",
+            "custom": "Ancho personalizado"
+          }
+        },
+        "width": { "label": "Ancho", "help": "px" },
+        "sliceHeight": { "label": "Altura máxima por parte", "help": "2000–3000 px carga rápido en móvil." },
+        "prefix": { "label": "Prefijo de archivo", "help": "Opcional" },
+        "format": { "label": "Formato", "help": "JPG es ligero.", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "Calidad JPG", "help": "90 % mantiene nitidez." },
+        "maxKb": { "label": "Tamaño máx. por parte", "help": "0 = desactivado" }
+      },
+      "faq": [
+        ["¿Por qué dividir una imagen muy alta?", "Las imágenes de más de 10.000 px pueden fallar al subir o perder nitidez en móvil. Cortarlas cada 2000–3000 px conserva la calidad."],
+        ["¿Se suben mis imágenes?", "No. Tus imágenes se procesan localmente en tu navegador y nunca se envían a un servidor."]
+      ]
+    },
+    "pt": {
+      "title": "Dividir imagem longa de página de produto – Corte vertical | PARKBOK",
+      "h1": "Dividir imagem longa de detalhe",
+      "line": "Corte imagens verticais longas de produtos em fatias numeradas prontas para envio.",
+      "description": "Divida imagens longas de páginas de detalhes por altura em pixels ajustando a largura para Smart Store (860 px) ou Coupang (780 px). Numeração automática (01, 02…), limite em KB e ZIP direto no navegador sem upload.",
+      "buttonText": "Escolher imagens longas",
+      "runText": "Dividir imagem",
+      "resultName": "detalhe-dividido",
+      "noteSplit": "{slices} partes criadas de {files} imagem(ns).",
+      "targetLimit": "Cada JPG: ≤{kb} KB.",
+      "targetExceeded": "Acima do limite: {n}/{total}",
+      "downloadTargetOver": "Baixar mesmo assim",
+      "needsRerun": "Configurações alteradas. Execute novamente.",
+      "errorNoSize": "Digite uma largura válida (1–16384 px).",
+      "errorBadSlice": "Digite uma altura de fatia entre 200 e 16384 px.",
+      "errorTooManySlices": "Muitas fatias (máx. 200 por imagem). Aumente a altura da fatia.",
+      "errorTarget": "Digite 0 ou um limite positivo válido em KB.",
+      "options": {
+        "preset": {
+          "label": "Largura do detalhe",
+          "help": "Ajusta a largura primeiro e depois corta na vertical.",
+          "choices": {
+            "naver_860": "Smart Store / geral · 860 px",
+            "coupang_780": "Coupang detalhe · 780 px",
+            "keep_width": "Manter largura original",
+            "custom": "Largura personalizada"
+          }
+        },
+        "width": { "label": "Largura", "help": "px" },
+        "sliceHeight": { "label": "Altura máxima por fatia", "help": "2000–3000 px carrega rápido no celular." },
+        "prefix": { "label": "Prefixo do arquivo", "help": "Opcional" },
+        "format": { "label": "Formato", "help": "JPG é padrão.", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "Qualidade JPG", "help": "90% mantém boa nitidez." },
+        "maxKb": { "label": "Tamanho máx. por fatia", "help": "0 = desativado" }
+      },
+      "faq": [
+        ["Por que dividir uma imagem muito longa?", "Imagens muito altas podem exceder limites do marketplace ou ficar borradas no celular. Dividir a cada 2000–3000 px mantém o texto nítido."],
+        ["Minhas imagens são enviadas?", "Não. Suas imagens são processadas localmente no seu navegador e nunca vão para um servidor."]
+      ]
+    },
+    "de": {
+      "title": "Lange Produktdetailbilder teilen – Vertikaler Bildteiler | PARKBOK",
+      "h1": "Langes Detailbild teilen",
+      "line": "Lange vertikale Produktbilder in nummerierte Streifen für Marktplätze schneiden.",
+      "description": "Teilt hohe Produktdetailbilder vertikal nach Pixelhöhe und passt die Breite auf Smart Store (860 px) oder Coupang (780 px) an. Nummerierte Dateinamen (01, 02…), KB-Limit und ZIP-Download direkt im Browser ohne Upload.",
+      "buttonText": "Lange Detailbilder wählen",
+      "runText": "Bild teilen",
+      "resultName": "detail-teile",
+      "noteSplit": "{slices} Teile aus {files} Bild(ern) erstellt.",
+      "targetLimit": "Pro JPG: ≤{kb} KB.",
+      "targetExceeded": "Über dem Limit: {n}/{total}",
+      "downloadTargetOver": "Trotzdem laden",
+      "needsRerun": "Einstellungen geändert. Erneut ausführen.",
+      "errorNoSize": "Gültige Breite eingeben (1–16384 px).",
+      "errorBadSlice": "Schnitthöhe zwischen 200 und 16384 px eingeben.",
+      "errorTooManySlices": "Zu viele Teile (max. 200 pro Bild). Schnitthöhe erhöhen.",
+      "errorTarget": "0 oder ein gültiges positives KB-Limit eingeben.",
+      "options": {
+        "preset": {
+          "label": "Detailbreite",
+          "help": "Breite anpassen und anschließend vertikal teilen.",
+          "choices": {
+            "naver_860": "Smart Store / Detail · 860 px breit",
+            "coupang_780": "Coupang Detailbild · 780 px breit",
+            "keep_width": "Originalbreite behalten",
+            "custom": "Eigene Breite"
+          }
+        },
+        "width": { "label": "Breite", "help": "px" },
+        "sliceHeight": { "label": "Max. Höhe pro Teil", "help": "2000–3000 px lädt mobil schnell." },
+        "prefix": { "label": "Dateinamen-Präfix", "help": "Optional" },
+        "format": { "label": "Format", "help": "JPG hält Dateien klein.", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "JPG-Qualität", "help": "90 % ist scharf und kompakt." },
+        "maxKb": { "label": "Max. Größe pro Teil", "help": "0 = aus" }
+      },
+      "faq": [
+        ["Warum lange Detailbilder teilen?", "Überlange Einzelbilder überschreiten oft Upload-Grenzen oder wirken mobil unscharf. Streifen von 2000–3000 px bleiben gestochen scharf."],
+        ["Werden meine Bilder hochgeladen?", "Nein. Deine Bilder werden lokal in deinem Browser verarbeitet und nie an einen Server gesendet."]
+      ]
+    },
+    "fr": {
+      "title": "Découper une longue image de fiche produit – Découpe verticale | PARKBOK",
+      "h1": "Découper une longue image détail",
+      "line": "Découpez les longues images verticales de fiches produit en tranches numérotées.",
+      "description": "Découpe verticalement les longues images de fiches produit par hauteur en pixels tout en ajustant la largeur pour Smart Store (860 px) ou Coupang (780 px). Numérotation 01, 02…, limite en Ko et ZIP dans votre navigateur sans envoi.",
+      "buttonText": "Choisir de longues images",
+      "runText": "Découper l’image",
+      "resultName": "tranches-detail",
+      "noteSplit": "{slices} tranche(s) créée(s) à partir de {files} image(s).",
+      "targetLimit": "Chaque JPG : ≤{kb} Ko.",
+      "targetExceeded": "Limite dépassée : {n}/{total}",
+      "downloadTargetOver": "Télécharger quand même",
+      "needsRerun": "Réglages modifiés. Relancez le traitement.",
+      "errorNoSize": "Saisissez une largeur valide (1–16384 px).",
+      "errorBadSlice": "Saisissez une hauteur de tranche entre 200 et 16384 px.",
+      "errorTooManySlices": "Trop de tranches (max. 200 par image). Augmentez la hauteur.",
+      "errorTarget": "Saisissez 0 ou une limite positive valide en Ko.",
+      "options": {
+        "preset": {
+          "label": "Largeur de détail",
+          "help": "Ajuste d’abord la largeur puis découpe verticalement.",
+          "choices": {
+            "naver_860": "Smart Store / détail · 860 px",
+            "coupang_780": "Coupang détail · 780 px",
+            "keep_width": "Garder la largeur d’origine",
+            "custom": "Largeur personnalisée"
+          }
+        },
+        "width": { "label": "Largeur", "help": "px" },
+        "sliceHeight": { "label": "Hauteur max. par tranche", "help": "2000–3000 px charge vite sur mobile." },
+        "prefix": { "label": "Préfixe de fichier", "help": "Facultatif" },
+        "format": { "label": "Format", "help": "JPG est léger.", "choices": { "jpg": "JPG", "png": "PNG" } },
+        "quality": { "label": "Qualité JPG", "help": "90 % garde un texte net." },
+        "maxKb": { "label": "Taille max. par tranche", "help": "0 = désactivé" }
+      },
+      "faq": [
+        ["Pourquoi découper une image très longue ?", "Les images dépassant 10 000 px peuvent bloquer l’envoi ou devenir floues sur mobile. Les tranches de 2000–3000 px restent nettes."],
+        ["Mes images sont-elles envoyées ?", "Non. Vos images sont traitées localement dans votre navigateur et ne partent jamais vers un serveur."]
+      ]
+    }
+  }
+}

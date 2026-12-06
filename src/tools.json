@@ -1231,6 +1231,177 @@
     ]
   },
   {
+    "id": "detail-image-split",
+    "cat": "image",
+    "section": "image",
+    "status": "live",
+    "order": 54,
+    "url": "/image/detail-image-split/",
+    "icon": "detail-image-split",
+    "name": {
+      "ko": "상세페이지 긴 이미지 분할",
+      "en": "Split tall detail image"
+    },
+    "line": {
+      "ko": "긴 상세 이미지를 세로 순서대로 자르기",
+      "en": "Slice tall detail images into numbered strips"
+    },
+    "langs": [
+      "en",
+      "ko",
+      "zh",
+      "ja",
+      "es",
+      "pt",
+      "de",
+      "fr"
+    ]
+  },
+  {
+    "id": "seller-studio",
+    "cat": "seller",
+    "section": "seller",
+    "status": "live",
+    "order": 1,
+    "url": "/seller/",
+    "icon": "product-image-size",
+    "name": {
+      "ko": "온라인 셀러 스튜디오"
+    },
+    "line": {
+      "ko": "상품 이미지 규격·상세분할·마진 계산 한곳에"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "margin-calculator",
+    "cat": "seller",
+    "section": "seller",
+    "status": "live",
+    "order": 2,
+    "url": "/seller/margin-calculator/",
+    "icon": "margin-calculator",
+    "name": {
+      "ko": "스마트스토어·쿠팡 마진 계산기"
+    },
+    "line": {
+      "ko": "수수료·택배비·부가세·손익분기 ROAS 계산"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-smartstore-image",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 16,
+    "url": "/guide/smartstore-coupang-image-size.html",
+    "icon": "guide",
+    "name": {
+      "ko": "스마트스토어·쿠팡 이미지 규격"
+    },
+    "line": {
+      "ko": "대표 1000×1000·상세 가로 사이즈 정리"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-detail-split",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 17,
+    "url": "/guide/split-tall-detail-image.html",
+    "icon": "guide",
+    "name": {
+      "ko": "상세페이지 긴 이미지 분할법"
+    },
+    "line": {
+      "ko": "화질 깨짐 없이 세로로 나누는 기준"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-transparent-stamp",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 18,
+    "url": "/guide/transparent-stamp-for-pdf.html",
+    "icon": "guide",
+    "name": {
+      "ko": "투명 전자도장 만들고 PDF 찍기"
+    },
+    "line": {
+      "ko": "종이 도장 배경 제거부터 계약서 날인까지"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-passport-size",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 19,
+    "url": "/guide/passport-id-photo-size-limit.html",
+    "icon": "guide",
+    "name": {
+      "ko": "여권·이력서 사진 규격과 용량"
+    },
+    "line": {
+      "ko": "413×531px 픽셀과 500KB·100KB 맞추기"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-attachment-limit",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 20,
+    "url": "/guide/reduce-attachment-file-size.html",
+    "icon": "guide",
+    "name": {
+      "ko": "관공서 첨부파일 용량 줄이기"
+    },
+    "line": {
+      "ko": "정부24·홈택스 이미지·PDF 초과 해결"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
+    "id": "guide-mask-id",
+    "cat": "guide",
+    "section": "guide",
+    "status": "live",
+    "order": 21,
+    "url": "/guide/mask-id-card-personal-info.html",
+    "icon": "guide",
+    "name": {
+      "ko": "신분증 사본 주민번호 가리기"
+    },
+    "line": {
+      "ko": "서버 전송 없이 뒷자리 검은 마스킹"
+    },
+    "langs": [
+      "ko"
+    ]
+  },
+  {
     "id": "exif",
     "cat": "image",
     "section": "image",

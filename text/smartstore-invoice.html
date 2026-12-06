@@ -34,7 +34,7 @@
   --err:#b91c1c;--ok:#16a34a;--info-bg:#eff6ff;--info-border:#2563eb;--badge-new:#eff6ff;
   --control-line:var(--line);--focus:var(--accent);--selection-line:var(--accent);--drop-line:var(--muted);--preview-check-a:#d9dee6;--preview-check-b:#f3f5f8;
   --statistics-bg:#fff;--statistics-ink:#172033;--statistics-line:#cbd5e1;--statistics-control:#94a3b8;--statistics-hover:#f1f5f9;--statistics-muted:#475569;
-  --cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
+  --cat-seller:#0284c7;--cat-hwp:#2563eb;--cat-text:#10b981;--cat-guide:#64748b;--cat-pdf:#ef4444;--cat-image:#f59e0b;--cat-color:#ec4899;
   --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
   --fs-body:16px;--lh-body:24px;--fs-h1:32px;--lh-h1:40px;--fs-lead:18px;--lh-lead:28px;--fs-h1-compact:20px;--lh-h1-compact:28px;
@@ -280,6 +280,32 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 .dispatch-panel li {margin-top:10px;overflow-wrap:anywhere;}
 .dispatch details summary {cursor:pointer;min-height:40px;}
 .dispatch-panel :empty {margin:0;padding:0;}
+.pb-tool-ad {
+  margin: 3rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
 </style>
 </head>
 <body>
@@ -297,7 +323,7 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-<main class="wrap dispatch">
+<main class="wrap dispatch" google-side-rail-overlap="false">
 <h1>스마트스토어 송장 엑셀 검사</h1>
 <p class="lead">일괄발송 전에 엑셀 한 장으로 고칠 행을 찾으세요.</p>
 <section class="dispatch-panel" aria-label="발송처리 파일 검사">
@@ -311,6 +337,13 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 <p>발송처리 시트, 첫 행의 필수 열 4개, 누락된 값, 중복 상품주문번호, 수식과 지수 표기를 확인해요. 숫자로 저장된 긴 번호는 엑셀이 끝자리를 바꿨을 수 있어 원본 대조가 필요해요.</p>
 <p>합배송은 여러 상품에 같은 송장을 쓸 수 있어요. 방문수령 등 다른 배송방법, 실제 주문·송장의 등록 여부는 판매자센터에서 확인하세요.</p>
 <a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3651" rel="noopener">네이버 공식 일괄발송 안내</a></details>
+<!-- guide-ad -->
+  <section class="pb-tool-ad" id="pb-tool-ad" data-page-path="/text/smartstore-invoice.html" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<script src="/assets/tool-ads.js?v=20c7583ff3" defer></script>
+<!-- /guide-ad -->
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">

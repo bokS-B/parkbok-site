@@ -547,17 +547,23 @@
     select: function(o, row){
       var id = 'opt-' + o.id; labelFor(o, row, id);
       var sel = el('select'); sel.id = id;
-      (o.choices || []).forEach(function(c){ var op = el('option', null, optStr(o.id, null, c)); op.value = c; if (c === o.default) op.selected = true; sel.appendChild(op); });
+      var qv = '';
+      if (!isCompression()) { try { qv = new URLSearchParams(location.search || '').get(o.id) || ''; } catch (e) {} }
+      var def = qv && (o.choices || []).indexOf(qv) >= 0 ? qv : o.default;
+      (o.choices || []).forEach(function(c){ var op = el('option', null, optStr(o.id, null, c)); op.value = c; if (c === def) op.selected = true; sel.appendChild(op); });
       row.appendChild(sel); optUI[o.id] = { get: function(){ return sel.value; } };
     },
     radio: function(o, row){
       labelFor(o, row);
       var g = el('div', 'radio-group'); g.setAttribute('role', 'radiogroup');
+      var qv = '';
+      if (!isCompression()) { try { qv = new URLSearchParams(location.search || '').get(o.id) || ''; } catch (e) {} }
+      var def = qv && (o.choices || []).indexOf(qv) >= 0 ? qv : o.default;
       (o.choices || []).forEach(function(c){
-        var lb = el('label', 'radio'); var inp = el('input'); inp.type = 'radio'; inp.name = 'opt-' + o.id; inp.value = c; inp.checked = c === o.default;
+        var lb = el('label', 'radio'); var inp = el('input'); inp.type = 'radio'; inp.name = 'opt-' + o.id; inp.value = c; inp.checked = c === def;
         lb.appendChild(inp); lb.appendChild(document.createTextNode(optStr(o.id, null, c))); g.appendChild(lb);
       });
-      row.appendChild(g); optUI[o.id] = { get: function(){ var c = g.querySelector('input:checked'); return c ? c.value : o.default; } };
+      row.appendChild(g); optUI[o.id] = { get: function(){ var c = g.querySelector('input:checked'); return c ? c.value : def; } };
     },
     checkbox: function(o, row){
       var lb = el('label', 'check'); var inp = el('input'); inp.type = 'checkbox'; inp.checked = !!o.default;
@@ -865,6 +871,15 @@
         var links = el('div', 'passport-result-links');
         res.links.forEach(function(link){ var a = el('a', 'btn ghost passport-source', t(link.key)); a.href = link.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.appendChild(a); });
         dom.result.appendChild(links);
+      }
+      if (res && res.nextActions && res.nextActions.length) {
+        var nextBox = el('div', 'result-next-actions');
+        res.nextActions.forEach(function(act){
+          var a = el('a', 'btn ghost', t(act.key));
+          a.href = act.href;
+          nextBox.appendChild(a);
+        });
+        dom.result.appendChild(nextBox);
       }
       usageResult = currentUsage.result = { status: usageStatus(res), targetKb: opts.maxKb };
       if (usageRun === currentUsage && currentUsage.started) trackUsage('tool_result', usageResult);

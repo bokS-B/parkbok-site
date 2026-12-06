@@ -16,8 +16,9 @@
   };
   var ORDER = ['naver_main', 'naver_extra', 'coupang_main', 'coupang_detail', 'st11_main', 'gmarket_main', 'detail_860', 'custom'];
   function baseName(n){ return String(n || 'image').replace(/\.[^.]+$/, ''); }
+  function padNum(n, w){ var s = String(n); while (s.length < w) s = '0' + s; return s; }
   function num(v){ var n = parseFloat(v); return isFinite(n) && n > 0 ? Math.round(n) : 0; }
-  // 옵션 → { preset, w, h, fit, bg, margin, format, quality, maxKb, maxBytes, valid }
+  // 옵션 → { preset, w, h, fit, bg, margin, format, quality, maxKb, maxBytes, numbering, valid }
   function parseOpts(opts){
     opts = opts || {};
     var id = PRESETS.hasOwnProperty(opts.preset) ? opts.preset : 'naver_main', p = PRESETS[id];
@@ -30,7 +31,7 @@
     var rawKb = opts.maxKb, kb = rawKb == null || String(rawKb).trim() === '' ? 0 : Number(rawKb);
     var validKb = isFinite(kb) && kb >= 0 && kb <= 51200;
     return { preset: id, w: w, h: h, fit: fit, bg: bg, margin: margin, format: format, quality: q, maxKb: kb,
-      maxBytes: validKb && kb > 0 ? Math.floor(kb * 1024) : null, validKb: validKb, validSize: w > 0 && w <= SIDE_LIMIT && h >= 0 && h <= SIDE_LIMIT };
+      maxBytes: validKb && kb > 0 ? Math.floor(kb * 1024) : null, numbering: !!opts.numbering, validKb: validKb, validSize: w > 0 && w <= SIDE_LIMIT && h >= 0 && h <= SIDE_LIMIT };
   }
   // 원본 w×h → 캔버스 크기와 그릴 위치 { ow, oh, sx, sy, sw, sh, dx, dy, dw, dh }
   function plan(w, h, o){
@@ -94,10 +95,11 @@
       { id: 'margin', type: 'range', min: 0, max: 20, step: 1, default: 0, unit: '%', showIf: { fit: 'contain', preset: ['naver_main', 'naver_extra', 'coupang_main', 'st11_main', 'gmarket_main', 'custom'] } },
       { id: 'format', type: 'select', choices: ['jpg', 'png'], default: 'jpg' },
       { id: 'quality', type: 'range', min: 50, max: 100, step: 1, default: 90, unit: '%', showIf: { format: 'jpg' } },
-      { id: 'maxKb', type: 'number', min: 0, step: 10, default: 0, unit: 'KB', showIf: { format: 'jpg' } }
+      { id: 'maxKb', type: 'number', min: 0, step: 10, default: 0, unit: 'KB', showIf: { format: 'jpg' } },
+      { id: 'numbering', type: 'checkbox', default: false }
     ],
     run: async function(files, opts, ctx){
-      var o = parseOpts(opts), outputs = [], oversized = 0, first = null;
+      var o = parseOpts(opts), outputs = [], oversized = 0, first = null, pad = files.length >= 100 ? 3 : 2;
       if (!o.validSize) throw fail('errorNoSize');
       if (!o.validKb) throw fail('errorTarget');
       // 투명 여백은 PNG 에서만 남는다. JPG 로 저장하면 흰색으로 채운다.
@@ -117,12 +119,15 @@
         if (o.maxBytes !== null && o.format === 'jpg' && blob.size > o.maxBytes) oversized++;
         if (!first) first = { w: P.ow, h: P.oh };
         c.width = c.height = 1;
-        outputs.push({ name: baseName(f.name) + '-' + P.ow + 'x' + P.oh + '.' + o.format, blob: blob, srcSize: f.size });
+        var outName = (o.numbering ? padNum(i + 1, pad) + '-' : '') + baseName(f.name) + '-' + P.ow + 'x' + P.oh + '.' + o.format;
+        outputs.push({ name: outName, blob: blob, srcSize: f.size });
         ctx.progress((i + 1) / files.length);
       }
       var note = files.length === 1 ? ctx.t('noteSize', { w: first.w, h: first.h }) : ctx.t('noteCount', { n: files.length });
       if (o.maxBytes !== null && o.format === 'jpg') note += ' ' + ctx.t('targetLimit', { kb: o.maxKb });
+      var splitUrl = '/image/detail-image-split/' + (ctx.lang && ctx.lang !== 'en' ? ctx.lang + '/' : '');
       return { outputs: outputs, note: note,
+        nextActions: [{ key: 'nextSplitDetail', href: splitUrl }],
         warning: oversized ? { message: ctx.t('targetExceeded', { n: oversized, total: files.length }), downloadText: ctx.t('downloadTargetOver') } : null };
     }
   };
