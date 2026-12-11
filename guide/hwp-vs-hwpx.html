@@ -273,6 +273,7 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.card .pb-tool-ad--top { margin: 1.5rem auto 1.5rem; }
 .pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
 .pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
@@ -317,16 +318,16 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap" google-side-rail-overlap="false">
+<article class="card">
+<h1>HWP와 HWPX의 차이, 무엇을 써야 할까</h1>
+
+<p>한글 문서를 받다 보면 <strong>.hwp</strong>와 <strong>.hwpx</strong> 두 가지 확장자를 보게 됩니다. 둘 다 한글과컴퓨터의 문서이지만 안쪽 구조가 완전히 다릅니다.</p>
 <!-- page-ad-top -->
   <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/guide/hwp-vs-hwpx.html" data-ad-pos="top" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
   </section>
 <!-- /page-ad-top -->
-<article class="card">
-<h1>HWP와 HWPX의 차이, 무엇을 써야 할까</h1>
-
-<p>한글 문서를 받다 보면 <strong>.hwp</strong>와 <strong>.hwpx</strong> 두 가지 확장자를 보게 됩니다. 둘 다 한글과컴퓨터의 문서이지만 안쪽 구조가 완전히 다릅니다.</p>
 <h2>HWP: 2000년대부터 쓰인 바이너리 형식</h2>
 <p>HWP 5.0은 한글 2002부터 지금까지 쓰이는 형식입니다. 마이크로소프트의 복합 문서(OLE) 컨테이너 안에 압축된 바이너리 데이터가 들어 있습니다. 한글과컴퓨터가 2010년 명세를 공개해서 외부 프로그램도 읽을 수 있게 됐지만, 구조가 복잡해 완벽하게 구현한 무료 프로그램은 드뭅니다.</p>
 <!-- page-ad-mid -->

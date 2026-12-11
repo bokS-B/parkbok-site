@@ -186,12 +186,17 @@ for (const p of pages) {
   if (ads.adAfterHelp) {
     s = s.replace(/<main\b([^>]*)>/, (m, attrs) => {
       const open = attrs.includes('google-side-rail-overlap') ? m : '<main' + attrs + ads.railProtection + '>';
-      return open + '\n<!-- page-ad-top -->' + ads.adTop + '\n<!-- /page-ad-top -->';
+      return rel.startsWith('guide/') ? open : open + '\n<!-- page-ad-top -->' + ads.adTop + '\n<!-- /page-ad-top -->';
     });
     if (rel.startsWith('guide/')) {
       s = s.replace(/<article\b[\s\S]*?<\/article>/, (art) => {
         let h2Count = 0;
-        return art.replace(/<h2\b/g, (m) => ++h2Count === 2 ? '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m : m);
+        return art.replace(/<h2\b/g, (m) => {
+          h2Count++;
+          if (h2Count === 1) return '<!-- page-ad-top -->' + ads.adTop + '\n<!-- /page-ad-top -->\n' + m;
+          if (h2Count === 2) return '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m;
+          return m;
+        });
       });
     } else {
       s = s.replace(/<main\b[\s\S]*?<\/main>/, (mn) =>

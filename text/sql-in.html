@@ -307,14 +307,18 @@ body.busy .actions .btn{opacity:.6;pointer-events:none}
 @media (min-width:960px){
   body.type-text main.wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;align-items:start}
   body.type-text main.wrap>*{margin:0}
-  .type-text .tool-head{grid-column:1/-1;grid-row:1}
-  .type-text .stage-in{grid-column:1;grid-row:2}
-  .type-text .stage-out{grid-column:2;grid-row:2}
+  .type-text .pb-tool-ad{grid-column:1/-1;width:100%;max-width:970px;justify-self:center}
+  .type-text .pb-tool-ad--top{grid-row:1;margin-bottom:4px}
+  .type-text .tool-head{grid-column:1/-1;grid-row:2}
+  .type-text .stage-in{grid-column:1;grid-row:3}
+  .type-text .stage-out{grid-column:2;grid-row:3}
   body.type-text:not(.has-input) .stage-in{grid-column:1/-1}
-  .type-text .ad{grid-column:1/-1;grid-row:3}
-  .type-text .opts{grid-column:1/-1;grid-row:4}
-  .type-text nav.next{grid-column:1/-1;grid-row:5}
-  .type-text details.about{grid-column:1/-1;grid-row:6}
+  .type-text .ad{grid-column:1/-1;grid-row:4}
+  .type-text .opts{grid-column:1/-1;grid-row:5}
+  .type-text nav.next{grid-column:1/-1;grid-row:6}
+  .type-text .pb-tool-ad--mid{grid-row:7;margin:16px 0 8px}
+  .type-text details.about{grid-column:1/-1;grid-row:8}
+  .type-text .pb-tool-ad--bottom{grid-row:9;margin-top:24px}
   .type-text .tt-grid textarea,.type-text .result textarea{min-height:360px}
 }
 

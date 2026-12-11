@@ -223,21 +223,24 @@ test('generated pages carry three OP.GG-style units only where the rule allows i
         '" data-ad-pos="' + pos + '" hidden aria-label="' + adLabels[page.lang] + '">\n    <p class="pb-tool-ad__label">' + adLabels[page.lang] + '</p>'), route + ' ' + pos);
     }
     assert.ok(markup.includes('<html lang="' + (page.lang === 'zh' ? 'zh-Hans' : page.lang) + '"'), route);
-    assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*(?:<!-- page-ad-top -->\s*)?<section class="pb-tool-ad pb-tool-ad--top"/, route);
+    assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">/, route);
     assert.match(markup, /<script src="\/assets\/tool-ads\.js\?v=[\da-f]{10}" defer>/, route);
     // Mid unit stays outside input/options/output controls, and bottom unit is last inside <main>.
     assert.doesNotMatch(markup, /<div class="ad"><\/div>/, route);
     if (section === 'guide') {
-      assert.match(markup, /<h1[\s\S]*?<h2[\s\S]*?<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"[\s\S]*?<h2/, route);
+      assert.match(markup, /<h1[\s\S]*?<!-- page-ad-top -->\s*<section class="pb-tool-ad pb-tool-ad--top"[\s\S]*?<h2[\s\S]*?<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"[\s\S]*?<h2/, route);
       assert.match(markup, /<\/article>[\s\S]*?<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
     } else if (section === 'seller' || section === 'text') {
+      assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*<!-- page-ad-top -->\s*<section class="pb-tool-ad pb-tool-ad--top"/, route);
       assert.match(markup, /<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"[\s\S]*?<details\b/, route);
       assert.match(markup, /<\/details>\s*<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
     } else if (name === 'palette') {
       // The palette studio has no help section; its bottom unit follows the related-tool links.
+      assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*<section class="pb-tool-ad pb-tool-ad--top"/, route);
       assert.match(markup, /id="pb-tool-ad-mid"[\s\S]*?<nav class="chips next"/, route);
       assert.match(markup, /<nav class="chips next"[^>]*>.*<\/nav>\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
     } else {
+      assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*<section class="pb-tool-ad pb-tool-ad--top"/, route);
       assert.match(markup, /id="pb-tool-ad-mid"[\s\S]*?<nav class="chips next"/, route);
       assert.match(markup, /<\/details>\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
     }

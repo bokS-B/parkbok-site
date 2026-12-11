@@ -277,6 +277,7 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.card .pb-tool-ad--top { margin: 1.5rem auto 1.5rem; }
 .pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
 .pb-tool-ad--bottom { margin: 3rem auto 0; }
 .pb-tool-ad__label {
@@ -321,12 +322,6 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
 <main class="wrap" google-side-rail-overlap="false">
-<!-- page-ad-top -->
-  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/guide/split-tall-detail-image.html" data-ad-pos="top" hidden aria-label="광고">
-    <p class="pb-tool-ad__label">광고</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
-  </section>
-<!-- /page-ad-top -->
 <article class="card">
 <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/guide/">가이드</a></li><li aria-current="page">상세페이지 긴 이미지 분할법</li></ol></nav>
 <h1>쇼핑몰 상세페이지 긴 이미지 안 깨지게 자동 분할·저장하는 법</h1>
@@ -335,6 +330,12 @@ article p{margin:0 0 14px}article ul,article ol{padding-left:22px}article li{mar
 
 <p style="margin:18px 0"><a class="btn" href="/image/detail-image-split/ko/">지금 긴 상세페이지 자동 분할하기 →</a></p>
 
+<!-- page-ad-top -->
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/guide/split-tall-detail-image.html" data-ad-pos="top" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+  </section>
+<!-- /page-ad-top -->
 <h2>왜 상세페이지를 2,000 ~ 3,000px 단위로 나눠 올려야 할까?</h2>
 <ul>
   <li><strong>모바일 가독성 유지:</strong> 스마트폰 브라우저와 쇼핑 앱은 단일 이미지의 세로 픽셀이 지나치게 크면 GPU 텍스처 한계 때문에 해상도를 낮춰 렌더링합니다. 적당한 길이로 쪼개 올리면 작은 성분표·사이즈표 글씨까지 선명하게 보입니다.</li>
