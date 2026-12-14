@@ -40,15 +40,30 @@ const adCss = `
   .pb-tool-ad > .adsbygoogle { height: 100px; }
   .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
+.pb-tool-ad--rail {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  max-width: 160px;
+  margin: 0;
+  z-index: 20;
+}
+.pb-tool-ad--rail-left { left: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail-right { right: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail > .adsbygoogle { width: 160px; height: 600px; }
+@media (max-width: 1559.98px) {
+  .pb-tool-ad--rail { display: none !important; }
+}
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
 `;
 
 function renderUnit(pagePath, slot, label, pos, id) {
+  const format = pos === 'bottom' ? 'auto' : 'horizontal';
   return `
   <section class="pb-tool-ad pb-tool-ad--${pos}" id="${id}" data-page-path="${pagePath}" data-ad-pos="${pos}" hidden aria-label="${label}">
     <p class="pb-tool-ad__label">${label}</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="${slot}"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="${slot}" data-ad-format="${format}" data-full-width-responsive="true"></ins>
   </section>`;
 }
 

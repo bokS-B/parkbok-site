@@ -52,19 +52,18 @@
 <script src="/image/tools/{{toolId}}.js?v={{toolVersion}}" defer></script>{{pageScript}}
 <!-- tool:end -->
 <!-- hub:start -->
-<main class="wrap">
+<main class="wrap"{{railProtection}}>{{adTop}}
   {{crumbs}}
   <div class="tool-head"><h1>{{h1}}</h1><p class="lead">{{line}}</p></div>
-  <div class="grid tools-grid">{{cards}}</div>{{guideLink}}
-  <div class="ad"></div>
+  <div class="grid tools-grid">{{cards}}</div>{{guideLink}}{{adMid}}
   <details class="about">
     <summary>{{aboutTitle}}</summary>
     <p>{{aboutLine}}</p>
-  </details>
+  </details>{{adAfterHelp}}
 </main>
 {{shell_footer}}
 <script>window.IMGT_STRINGS={{strings}};window.IMGT_TOOL={{tool}};</script>
-<script src="/image/img-tools.js?v={{engineVersion}}" defer></script>
+<script src="/image/img-tools.js?v={{engineVersion}}" defer></script>{{pageScript}}
 <!-- hub:end -->
 </body>
 </html>

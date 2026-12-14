@@ -636,6 +636,20 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   .pb-tool-ad > .adsbygoogle { height: 100px; }
   .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
+.pb-tool-ad--rail {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  max-width: 160px;
+  margin: 0;
+  z-index: 20;
+}
+.pb-tool-ad--rail-left { left: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail-right { right: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail > .adsbygoogle { width: 160px; height: 600px; }
+@media (max-width: 1559.98px) {
+  .pb-tool-ad--rail { display: none !important; }
+}
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
 </style>
@@ -659,7 +673,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 <main class="wrap image-workspace" google-side-rail-overlap="false">
   <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/image/jpg-to-webp/es/" data-ad-pos="top" hidden aria-label="Publicidad">
     <p class="pb-tool-ad__label">Publicidad</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li><a href="/image/es/">Herramientas de imagen</a></li><li aria-current="page">JPG a WebP</li></ol></nav>
   <div class="tool-head"><h1>JPG a WebP</h1><p class="lead">JPG y PNG en WebP</p></div>
@@ -685,7 +699,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   </div>
   <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/image/jpg-to-webp/es/" data-ad-pos="mid" hidden aria-label="Publicidad">
     <p class="pb-tool-ad__label">Publicidad</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="chips next" aria-label="Siguientes herramientas"><span class="next-label">Siguientes herramientas</span><a class="chip" href="/image/webp-to-jpg/es/">WebP a JPG</a><a class="chip" href="/image/image-compress/es/">Comprimir imagen</a><a class="chip" href="/image/png-to-jpg/es/">PNG a JPG</a><a class="chip" href="/image/jpg-to-png/es/">JPG a PNG</a><a class="chip" href="/image/heic-to-jpg/es/">HEIC a JPG</a></nav>
   <details class="about">
@@ -695,7 +709,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   </details>
   <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/image/jpg-to-webp/es/" data-ad-pos="bottom" hidden aria-label="Publicidad">
     <p class="pb-tool-ad__label">Publicidad</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </section>
 </main>
 <!-- shell:footer -->
@@ -722,6 +736,6 @@ Creadas por PARKBOK Studio.</p>
 <script src="/image/img-tools.js?v=730092cdb1" defer></script>
 
 <script src="/image/tools/jpg-to-webp.js?v=d1b2d99084" defer></script>
-<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
+<script src="/assets/tool-ads.js?v=8fd42906f3" defer></script>
 </body>
 </html>

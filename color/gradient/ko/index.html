@@ -363,7 +363,57 @@ button.c-preview{cursor:pointer}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .swatches a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}
 .swatches a:hover{border-color:var(--ink)}
-.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}</style>
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
+.pb-tool-ad {
+  margin: 2.5rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.card .pb-tool-ad--top { margin: 1.5rem auto 1.5rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .35rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
+}
+.pb-tool-ad--rail {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  max-width: 160px;
+  margin: 0;
+  z-index: 20;
+}
+.pb-tool-ad--rail-left { left: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail-right { right: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail > .adsbygoogle { width: 160px; height: 600px; }
+@media (max-width: 1559.98px) {
+  .pb-tool-ad--rail { display: none !important; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"그라데이션 생성기","url":"https://parkbok.com/color/gradient/ko/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"색 2~6개와 각도(또는 원형)를 정해 미리 보고 CSS를 복사하거나 1920×1080 PNG로 내려받으세요. 프리셋 12개. 무료, 설치 없이 브라우저 처리."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://parkbok.com/"},{"@type":"ListItem","position":2,"name":"색상 도구","item":"https://parkbok.com/color/ko/"},{"@type":"ListItem","position":3,"name":"그라데이션 생성기","item":"https://parkbok.com/color/gradient/ko/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CSS 코드는 어떻게 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"복사한 한 줄을 body 나 .hero 같은 CSS 규칙 안에 붙여 넣으면 됩니다. 표준 linear-gradient·radial-gradient 만 쓰므로 최신 브라우저 모두에서 동작합니다."}},{"@type":"Question","name":"PNG 크기는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"1920×1080 픽셀이며 미리보기와 같은 색·각도로 브라우저 안에서 그립니다. 업로드는 없습니다."}}]}]</script>
 </head>
 <body class="page-color">
@@ -381,16 +431,28 @@ button.c-preview{cursor:pointer}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-<main class="wrap">
+<main class="wrap" google-side-rail-overlap="false">
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/color/gradient/ko/" data-ad-pos="top" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+  </section>
   <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/color/ko/">색상 도구</a></li><li aria-current="page">그라데이션 생성기</li></ol></nav>
   <div class="tool-head"><h1>그라데이션 생성기</h1><p class="lead">색 2~6개와 각도를 고르고 그라데이션 CSS를 복사하거나 PNG로 저장하세요.</p></div>
   <section class="tool" id="app"></section>
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/color/gradient/ko/" data-ad-pos="mid" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+  </section>
   <nav class="chips next" aria-label="다음 도구"><a class="chip" href="/color/palette/ko/">색 조합</a><a class="chip" href="/color/picker/ko/">이미지 색상 추출</a><a class="chip" href="/color/contrast/ko/">색 대비 검사</a><a class="chip" href="/color/converter/ko/">색상 변환기</a></nav>
   <details class="about">
     <summary>어떻게 동작하나요</summary>
     <p>색상 계산과 이미지 처리는 브라우저 안에서 이루어지며 이미지는 서버로 전송되지 않습니다.</p>
     <dl class="faq"><dt>CSS 코드는 어떻게 쓰나요?</dt><dd>복사한 한 줄을 body 나 .hero 같은 CSS 규칙 안에 붙여 넣으면 됩니다. 표준 linear-gradient·radial-gradient 만 쓰므로 최신 브라우저 모두에서 동작합니다.</dd><dt>PNG 크기는 얼마인가요?</dt><dd>1920×1080 픽셀이며 미리보기와 같은 색·각도로 브라우저 안에서 그립니다. 업로드는 없습니다.</dd></dl>
   </details>
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/color/gradient/ko/" data-ad-pos="bottom" hidden aria-label="광고">
+    <p class="pb-tool-ad__label">광고</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </section>
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">
@@ -416,5 +478,6 @@ button.c-preview{cursor:pointer}
 <script src="/color/color.js" defer></script>
 <script src="/color/color-ui.js" defer></script>
 <script src="/color/tools/gradient.js" defer></script>
+<script src="/assets/tool-ads.js?v=8fd42906f3" defer></script>
 </body>
 </html>

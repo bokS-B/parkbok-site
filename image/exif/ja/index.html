@@ -636,6 +636,20 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   .pb-tool-ad > .adsbygoogle { height: 100px; }
   .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
+.pb-tool-ad--rail {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  max-width: 160px;
+  margin: 0;
+  z-index: 20;
+}
+.pb-tool-ad--rail-left { left: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail-right { right: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail > .adsbygoogle { width: 160px; height: 600px; }
+@media (max-width: 1559.98px) {
+  .pb-tool-ad--rail { display: none !important; }
+}
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
 </style>
@@ -659,7 +673,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 <main class="wrap image-workspace" google-side-rail-overlap="false">
   <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/image/exif/ja/" data-ad-pos="top" hidden aria-label="広告">
     <p class="pb-tool-ad__label">広告</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/">ホーム</a></li><li><a href="/image/ja/">画像ツール</a></li><li aria-current="page">Exif 編集・削除</li></ol></nav>
   <div class="tool-head"><h1>Exif 編集・削除</h1><p class="lead">写真情報の確認・変更・削除</p></div>
@@ -685,7 +699,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   </div>
   <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/image/exif/ja/" data-ad-pos="mid" hidden aria-label="広告">
     <p class="pb-tool-ad__label">広告</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="chips next" aria-label="次のツール"><span class="next-label">次のツール</span><a class="chip" href="/image/image-compress/ja/">画像圧縮</a><a class="chip" href="/image/image-rotate/ja/">画像回転</a><a class="chip" href="/image/heic-to-jpg/ja/">HEIC JPG 変換</a><a class="chip" href="/image/png-to-jpg/ja/">PNG JPG 変換</a><a class="chip" href="/image/jpg-to-png/ja/">JPG PNG 変換</a></nav>
   <details class="about">
@@ -695,7 +709,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   </details>
   <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/image/exif/ja/" data-ad-pos="bottom" hidden aria-label="広告">
     <p class="pb-tool-ad__label">広告</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </section>
 </main>
 <!-- shell:footer -->
@@ -722,6 +736,6 @@ PARKBOK Studioがお届けします。</p>
 <script src="/image/img-tools.js?v=730092cdb1" defer></script>
 
 <script src="/image/tools/exif.js?v=b7b49568ce" defer></script>
-<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
+<script src="/assets/tool-ads.js?v=8fd42906f3" defer></script>
 </body>
 </html>

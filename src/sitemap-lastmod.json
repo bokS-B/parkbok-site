@@ -8,8 +8,8 @@
   "lastmod": "2026-11-09"
  },
  "/color/": {
-  "hash": "c0ad81c8e311f1bf",
-  "lastmod": "2026-12-01"
+  "hash": "10245547a92f085b",
+  "lastmod": "2026-12-14"
  },
  "/color/contrast/": {
   "hash": "e829b3dfc13e4727",
@@ -76,16 +76,16 @@
   "lastmod": "2026-12-06"
  },
  "/color/de/": {
-  "hash": "d2007added58bd8d",
-  "lastmod": "2026-12-01"
+  "hash": "7e8231490a5a3335",
+  "lastmod": "2026-12-14"
  },
  "/color/es/": {
-  "hash": "c810deb504561b15",
-  "lastmod": "2026-12-01"
+  "hash": "d6248593f7726885",
+  "lastmod": "2026-12-14"
  },
  "/color/fr/": {
-  "hash": "3c067a38731a145b",
-  "lastmod": "2026-12-01"
+  "hash": "a1a95444a0b71d87",
+  "lastmod": "2026-12-14"
  },
  "/color/gradient/": {
   "hash": "739f6ef7bbab9ce1",
@@ -824,12 +824,12 @@
   "lastmod": "2026-11-03"
  },
  "/color/ja/": {
-  "hash": "84d302356e4ba35c",
-  "lastmod": "2026-12-01"
+  "hash": "75aceee7f3aba1a4",
+  "lastmod": "2026-12-14"
  },
  "/color/ko/": {
-  "hash": "df7cf3a7db6b2d54",
-  "lastmod": "2026-12-01"
+  "hash": "ec41742c7e2f9ac5",
+  "lastmod": "2026-12-14"
  },
  "/color/palette/": {
   "hash": "b98c27e912052fe5",
@@ -896,12 +896,12 @@
   "lastmod": "2026-12-06"
  },
  "/color/pt/": {
-  "hash": "bc3eb146c5cc5f07",
-  "lastmod": "2026-12-01"
+  "hash": "b37f08896a5045cf",
+  "lastmod": "2026-12-14"
  },
  "/color/zh/": {
-  "hash": "d5bcbc02da771cc3",
-  "lastmod": "2026-12-01"
+  "hash": "6bd6ae829527d11c",
+  "lastmod": "2026-12-14"
  },
  "/de/": {
   "hash": "f13b12908ae9ff7f",
@@ -920,8 +920,8 @@
   "lastmod": "2026-12-06"
  },
  "/guide/": {
-  "hash": "de67c618273cd120",
-  "lastmod": "2026-12-06"
+  "hash": "89fee73bb81b773a",
+  "lastmod": "2026-12-14"
  },
  "/guide/hwp-to-pdf.html": {
   "hash": "c2d205f14458f0b6",
@@ -968,8 +968,8 @@
   "lastmod": "2026-12-06"
  },
  "/guide/photo-signature-size-india.html": {
-  "hash": "c82b46549bbf270e",
-  "lastmod": "2026-11-06"
+  "hash": "3b3f8f3f25781d79",
+  "lastmod": "2026-12-14"
  },
  "/guide/reduce-attachment-file-size.html": {
   "hash": "13ed943bd26121c8",
@@ -996,8 +996,8 @@
   "lastmod": "2026-11-20"
  },
  "/image/": {
-  "hash": "bacfa5be6cfc5992",
-  "lastmod": "2026-12-06"
+  "hash": "b1cdabd24cff7f1e",
+  "lastmod": "2026-12-14"
  },
  "/image/blur/": {
   "hash": "cd47558b00790205",
@@ -1032,8 +1032,8 @@
   "lastmod": "2026-12-06"
  },
  "/image/de/": {
-  "hash": "97a9138db640da40",
-  "lastmod": "2026-12-06"
+  "hash": "482b8acbd45af64e",
+  "lastmod": "2026-12-14"
  },
  "/image/detail-image-split/": {
   "hash": "8cbf87d2596be116",
@@ -1068,8 +1068,8 @@
   "lastmod": "2026-12-06"
  },
  "/image/es/": {
-  "hash": "876627be37a3d875",
-  "lastmod": "2026-12-06"
+  "hash": "2e4ccf5d7765c94b",
+  "lastmod": "2026-12-14"
  },
  "/image/exif/": {
   "hash": "134e602874e5ae10",
@@ -1136,8 +1136,8 @@
   "lastmod": "2026-12-06"
  },
  "/image/fr/": {
-  "hash": "c8269cdad0e1cb97",
-  "lastmod": "2026-12-06"
+  "hash": "a2c262a22568fb02",
+  "lastmod": "2026-12-14"
  },
  "/image/heic-to-jpg/": {
   "hash": "1344ebaae7102fb6",
@@ -1332,8 +1332,8 @@
   "lastmod": "2026-12-06"
  },
  "/image/ja/": {
-  "hash": "d15e5a770e2a4adb",
-  "lastmod": "2026-12-06"
+  "hash": "667e1ad487e174d9",
+  "lastmod": "2026-12-14"
  },
  "/image/jpg-to-png/": {
   "hash": "b34f284d23e632a9",
@@ -1400,8 +1400,8 @@
   "lastmod": "2026-12-06"
  },
  "/image/ko/": {
-  "hash": "305a9a99c5bd0860",
-  "lastmod": "2026-12-06"
+  "hash": "d10b2619b2627a00",
+  "lastmod": "2026-12-14"
  },
  "/image/meme/": {
   "hash": "875e932e8179edac",
@@ -1532,8 +1532,8 @@
   "lastmod": "2026-12-06"
  },
  "/image/pt/": {
-  "hash": "c358a92e3de7d0ef",
-  "lastmod": "2026-12-06"
+  "hash": "0c5ba7b451a7694f",
+  "lastmod": "2026-12-14"
  },
  "/image/signature-resize/": {
   "hash": "5e1d82696eec4b89",
@@ -1664,16 +1664,16 @@
   "lastmod": "2026-12-06"
  },
  "/image/zh/": {
-  "hash": "bb08950c799dcd69",
-  "lastmod": "2026-12-06"
+  "hash": "13a7fcaa460ed6b3",
+  "lastmod": "2026-12-14"
  },
  "/ja/": {
   "hash": "e8715ff1cae99940",
   "lastmod": "2026-12-06"
  },
  "/pdf/": {
-  "hash": "aabddf6158edf31e",
-  "lastmod": "2026-11-03"
+  "hash": "55b7a2dfc4404dbd",
+  "lastmod": "2026-12-14"
  },
  "/pdf/compress/": {
   "hash": "1fe9b3b30db846ed",
@@ -1740,12 +1740,12 @@
   "lastmod": "2026-12-06"
  },
  "/pdf/de/": {
-  "hash": "1e38635ba50f9bfc",
-  "lastmod": "2026-11-03"
+  "hash": "833cbdd275f7a1b3",
+  "lastmod": "2026-12-14"
  },
  "/pdf/es/": {
-  "hash": "a1361719fec7db1d",
-  "lastmod": "2026-11-03"
+  "hash": "31ac8b06002b453a",
+  "lastmod": "2026-12-14"
  },
  "/pdf/extract-pages/": {
   "hash": "454a5dc2675f214c",
@@ -1780,12 +1780,12 @@
   "lastmod": "2026-12-06"
  },
  "/pdf/fr/": {
-  "hash": "2ed72b4c9d6002ae",
-  "lastmod": "2026-11-03"
+  "hash": "f4e237e2f87f5bb0",
+  "lastmod": "2026-12-14"
  },
  "/pdf/ja/": {
-  "hash": "51123455785e004b",
-  "lastmod": "2026-11-03"
+  "hash": "e99701669410a780",
+  "lastmod": "2026-12-14"
  },
  "/pdf/jpg-to-pdf/": {
   "hash": "1bd870bcc8906fd3",
@@ -1820,8 +1820,8 @@
   "lastmod": "2026-12-06"
  },
  "/pdf/ko/": {
-  "hash": "7cc5b0f99b0a55a4",
-  "lastmod": "2026-11-06"
+  "hash": "e29eb5e5e77eca20",
+  "lastmod": "2026-12-14"
  },
  "/pdf/merge/": {
   "hash": "07ac68fa28598089",
@@ -1952,8 +1952,8 @@
   "lastmod": "2026-12-06"
  },
  "/pdf/pt/": {
-  "hash": "1f963af340479e52",
-  "lastmod": "2026-11-03"
+  "hash": "763ee336dbb5636b",
+  "lastmod": "2026-12-14"
  },
  "/pdf/remove-pages/": {
   "hash": "f7213847e563b79d",
@@ -2148,16 +2148,16 @@
   "lastmod": "2026-12-06"
  },
  "/pdf/zh/": {
-  "hash": "54bd27195b68c95f",
-  "lastmod": "2026-11-03"
+  "hash": "0b469898f2ce28cc",
+  "lastmod": "2026-12-14"
  },
  "/photo-select/": {
   "hash": "f7241072401ea2b6",
   "lastmod": "2026-11-20"
  },
  "/privacy.html": {
-  "hash": "23d7235eeaccab26",
-  "lastmod": "2026-12-06"
+  "hash": "b6d7763e8fbd822c",
+  "lastmod": "2026-12-14"
  },
  "/pt/": {
   "hash": "4d391c80b5b499be",
@@ -2176,20 +2176,20 @@
   "lastmod": "2026-11-09"
  },
  "/text/": {
-  "hash": "231e06e822cf2d91",
-  "lastmod": "2026-11-20"
+  "hash": "b54f1d04b7d75138",
+  "lastmod": "2026-12-14"
  },
  "/text/char-count.html": {
   "hash": "1dcab8d4979bc9c6",
   "lastmod": "2026-12-06"
  },
  "/text/dedupe-lines.html": {
-  "hash": "c0d214aab7a3274b",
-  "lastmod": "2026-11-03"
+  "hash": "d5c252a9cdc14254",
+  "lastmod": "2026-12-14"
  },
  "/text/list-to-line.html": {
-  "hash": "0910b60bdf9c4eca",
-  "lastmod": "2026-11-06"
+  "hash": "20b373100ae9d66d",
+  "lastmod": "2026-12-14"
  },
  "/text/photo-ledger-check.html": {
   "hash": "ecb281287e01044c",
@@ -2204,8 +2204,8 @@
   "lastmod": "2026-11-20"
  },
  "/text/sql-in.html": {
-  "hash": "2b246e7bfa157950",
-  "lastmod": "2026-11-06"
+  "hash": "22ad1616599942b0",
+  "lastmod": "2026-12-14"
  },
  "/text/takeout-date-check.html": {
   "hash": "2b8922051a687e0a",

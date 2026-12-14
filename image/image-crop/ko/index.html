@@ -636,6 +636,20 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   .pb-tool-ad > .adsbygoogle { height: 100px; }
   .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
+.pb-tool-ad--rail {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  max-width: 160px;
+  margin: 0;
+  z-index: 20;
+}
+.pb-tool-ad--rail-left { left: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail-right { right: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail > .adsbygoogle { width: 160px; height: 600px; }
+@media (max-width: 1559.98px) {
+  .pb-tool-ad--rail { display: none !important; }
+}
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
 </style>
@@ -659,7 +673,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 <main class="wrap image-workspace" google-side-rail-overlap="false">
   <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/image/image-crop/ko/" data-ad-pos="top" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/image/ko/">이미지 도구</a></li><li aria-current="page">이미지 자르기</li></ol></nav>
   <div class="tool-head"><h1>이미지 자르기</h1><p class="lead">사진 위를 드래그해 영역을 정하고 비율을 골라 잘라낸 이미지를 내려받으세요.</p></div>
@@ -685,7 +699,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   </div>
   <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/image/image-crop/ko/" data-ad-pos="mid" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="chips next" aria-label="다음 도구"><span class="next-label">다음 도구</span><a class="chip" href="/image/image-resize/ko/">이미지 크기 조절</a><a class="chip" href="/image/image-rotate/ko/">이미지 회전</a><a class="chip" href="/image/image-compress/ko/">이미지 압축</a><a class="chip" href="/image/stamp-background/ko/">도장 배경 제거</a><a class="chip" href="/image/png-to-jpg/ko/">PNG JPG 변환</a></nav>
   <details class="about">
@@ -695,7 +709,7 @@ body[data-image-tool="image-compress"] .target-select{display:none}
   </details>
   <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/image/image-crop/ko/" data-ad-pos="bottom" hidden aria-label="광고">
     <p class="pb-tool-ad__label">광고</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </section>
 </main>
 <!-- shell:footer -->
@@ -722,6 +736,6 @@ body[data-image-tool="image-compress"] .target-select{display:none}
 <script src="/image/img-tools.js?v=730092cdb1" defer></script>
 
 <script src="/image/tools/image-crop.js?v=5bbe976e95" defer></script>
-<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
+<script src="/assets/tool-ads.js?v=8fd42906f3" defer></script>
 </body>
 </html>

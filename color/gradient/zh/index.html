@@ -363,7 +363,57 @@ button.c-preview{cursor:pointer}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .swatches a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}
 .swatches a:hover{border-color:var(--ink)}
-.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}</style>
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
+.pb-tool-ad {
+  margin: 2.5rem auto 0;
+  max-width: 970px;
+  background: var(--card);
+  border-radius: var(--r-big);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pb-tool-ad--top { margin: 0 auto 1.25rem; }
+.card .pb-tool-ad--top { margin: 1.5rem auto 1.5rem; }
+.pb-tool-ad--mid { margin: 2rem auto 1.5rem; }
+.pb-tool-ad--bottom { margin: 3rem auto 0; }
+.pb-tool-ad__label {
+  margin: 0;
+  padding: .35rem .75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.pb-tool-ad > .adsbygoogle {
+  width: 100%;
+  height: 280px;
+}
+.pb-tool-ad--top > .adsbygoogle,
+.pb-tool-ad--mid > .adsbygoogle {
+  height: 90px;
+}
+@media (max-width: 1023px) {
+  .pb-tool-ad { width: min(100%, 320px); }
+  .pb-tool-ad__label { padding-block: .25rem; }
+  .pb-tool-ad > .adsbygoogle { height: 100px; }
+  .pb-tool-ad--top > .adsbygoogle { height: 50px; }
+}
+.pb-tool-ad--rail {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  max-width: 160px;
+  margin: 0;
+  z-index: 20;
+}
+.pb-tool-ad--rail-left { left: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail-right { right: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail > .adsbygoogle { width: 160px; height: 600px; }
+@media (max-width: 1559.98px) {
+  .pb-tool-ad--rail { display: none !important; }
+}
+.pb-tool-ad[hidden],
+.pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"渐变生成器","url":"https://parkbok.com/color/gradient/zh/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh-Hans","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"免费 CSS 渐变生成器。添加 2 到 6 个色标，设置角度或改为径向，大图预览，一键复制 background CSS 或下载 1920×1080 PNG。内置 12 个预设。全部在浏览器中完成。"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://parkbok.com/"},{"@type":"ListItem","position":2,"name":"颜色工具","item":"https://parkbok.com/color/zh/"},{"@type":"ListItem","position":3,"name":"渐变生成器","item":"https://parkbok.com/color/gradient/zh/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CSS 代码怎么用？","acceptedAnswer":{"@type":"Answer","text":"把复制的一行粘贴到任意 CSS 规则里，例如 body 或 .hero。只用标准的 linear-gradient 和 radial-gradient，所有现代浏览器都支持。"}},{"@type":"Question","name":"PNG 有多大？","acceptedAnswer":{"@type":"Answer","text":"1920×1080 像素，与预览使用相同的颜色和角度，在浏览器中绘制，不会上传。"}}]}]</script>
 </head>
 <body class="page-color">
@@ -381,16 +431,28 @@ button.c-preview{cursor:pointer}
 // 모바일 메뉴: 현재 분류를 가운데로 스크롤(최초·창 크기 변경 시). 끝까지 스크롤되면 .end(오른쪽 페이드 끔), scrollLeft>0 이면 .start(왼쪽 페이드 켬). 좌표는 getBoundingClientRect 차이라 어떤 CSS 에서도 같다
 (function(){var n=document.querySelector('nav.menu');if(!n)return;var f=function(){var l=n.scrollLeft;n.classList.toggle('start',l>0);n.classList.toggle('end',l+n.clientWidth>=n.scrollWidth-1)};var c=function(){var o=n.querySelector('a.on');if(o&&n.scrollWidth>n.clientWidth){var r=n.getBoundingClientRect(),b=o.getBoundingClientRect();n.scrollLeft+=b.left-r.left-(n.clientWidth-b.width)/2}f()};var t,d=function(){f();clearTimeout(t);t=setTimeout(c,120)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',d);if(window.ResizeObserver)new ResizeObserver(d).observe(n);c()})();</script></header>
 <!-- /shell:header -->
-<main class="wrap">
+<main class="wrap" google-side-rail-overlap="false">
+  <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/color/gradient/zh/" data-ad-pos="top" hidden aria-label="广告">
+    <p class="pb-tool-ad__label">广告</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+  </section>
   <nav class="crumbs" aria-label="导航路径"><ol><li><a href="/">首页</a></li><li><a href="/color/zh/">颜色工具</a></li><li aria-current="page">渐变生成器</li></ol></nav>
   <div class="tool-head"><h1>渐变生成器</h1><p class="lead">选好颜色和角度，一键复制 CSS 或保存 1920×1080 PNG</p></div>
   <section class="tool" id="app"></section>
+  <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/color/gradient/zh/" data-ad-pos="mid" hidden aria-label="广告">
+    <p class="pb-tool-ad__label">广告</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+  </section>
   <nav class="chips next" aria-label="更多工具"><a class="chip" href="/color/palette/zh/">配色生成器</a><a class="chip" href="/color/picker/zh/">图片取色</a><a class="chip" href="/color/contrast/zh/">对比度检查</a><a class="chip" href="/color/converter/zh/">颜色转换器</a></nav>
   <details class="about">
     <summary>工作原理</summary>
     <p>颜色计算和图片处理都在您的浏览器中完成，图片不会上传到任何服务器。</p>
     <dl class="faq"><dt>CSS 代码怎么用？</dt><dd>把复制的一行粘贴到任意 CSS 规则里，例如 body 或 .hero。只用标准的 linear-gradient 和 radial-gradient，所有现代浏览器都支持。</dd><dt>PNG 有多大？</dt><dd>1920×1080 像素，与预览使用相同的颜色和角度，在浏览器中绘制，不会上传。</dd></dl>
   </details>
+  <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/color/gradient/zh/" data-ad-pos="bottom" hidden aria-label="广告">
+    <p class="pb-tool-ad__label">广告</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </section>
 </main>
 <!-- shell:footer -->
 <footer class="foot"><div class="wrap">
@@ -416,5 +478,6 @@ button.c-preview{cursor:pointer}
 <script src="/color/color.js" defer></script>
 <script src="/color/color-ui.js" defer></script>
 <script src="/color/tools/gradient.js" defer></script>
+<script src="/assets/tool-ads.js?v=8fd42906f3" defer></script>
 </body>
 </html>

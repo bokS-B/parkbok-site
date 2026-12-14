@@ -261,3 +261,7 @@ Google의 인증 메시지 제공은 [공식 CMP 안내](https://support.google.
 
 - 2026-12-06 2차 확장(313쪽 → 318쪽): 실무 해결 한국어 가이드 5편 추가 (`online-seller-margin-guide`, `smartstore-invoice-excel-errors`, `iphone-heic-to-jpg-batch`, `pdf-copy-remove-line-breaks`, `phone-photo-to-scan-pdf`, 총 16편). `privacy.html` 한·영 가이드 편수 갱신 완료.
 - 2026-12-06 3차 확장(페이지당 수동 1슬롯 → OP.GG형 상·중·하 3슬롯): `tools/tool-ads.js`, `assets/tool-ads.js`, `pdf/image/color` 템플릿, `tools/build-site.js` 갱신 (`pb-tool-ad-top` 970×90/320×50, `pb-tool-ad-mid` 970×90/320×100, `pb-tool-ad` 970×280/320×100 + 와이드 자동 사이드 레일). 도구 작업 영역 내부(`#in`~`#out`)에는 배치하지 않음.
+- 2026-12-14 4차 확장(최대 노출 구성 — 318쪽 → 374쪽 + 와이드 1560px+ 좌·우 수동 스티키 사이드 레일 `160×600` 추가):
+  - `assets/tool-ads.js`, `tools/tool-ads.js`, `tools/build-{pdf,image,color,site}.js`, `pdf/image/color/src/template.html` 갱신
+  - 홈 8쪽, PDF/이미지/색상 허브 24쪽, 색상 `gradient`/`contrast` 16쪽, 텍스트 도구·허브 +4쪽, 셀러 허브 +1쪽, `photo-select/` +1쪽, 가이드 허브 + `photo-signature-size-india` +2쪽 포함 총 374쪽 (`/hwp/`, `/color/hex/`, `/color/random/`, 소개·약관·방침은 무광고 유지)
+  - 모든 수동 슬롯에 반응형 `data-ad-format` + `data-full-width-responsive="true"` 추가 및 `1560px` 이상에서 좌·우 고정 `160×600` 사이드 레일(`#pb-tool-ad-rail-left`, `#pb-tool-ad-rail-right`) 동적 마운트

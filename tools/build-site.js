@@ -179,6 +179,11 @@ for (const p of pages) {
   s = s.replace(/<\/head>/, () => shell.head({ og: rel === 'hwp/index.html' ? 'assets/brand/hwp-share-v2.png' : 'og.png', home: !!isHome, adsenseVerification: !rel.startsWith('hwp/') }) + '\n</head>');
   const pageCss = isHome ? PAGE_CSS['index.html'] : PAGE_CSS[rel];
   const css = pageCss ? [].concat(pageCss).map(f => fs.readFileSync(path.join(root, f), 'utf8').trim()).join('\n') : '';
+  const gridCfg = isHome ? GRIDS['index.html'] : GRIDS[rel];
+  if (gridCfg) {
+    if (!/<!-- grid:start -->[\s\S]*?<!-- grid:end -->/.test(s)) console.warn(rel + ': grid 마커가 없어 그리드를 넣지 못했습니다');
+    else s = s.replace(/<!-- grid:start -->[\s\S]*?<!-- grid:end -->/, () => gridHtml(rel, gridCfg, lang));
+  }
   const ads = toolAds(pagePath(rel), css);
   if (ads.css) {
     s = s.replace(/<\/head>/, () => '<style id="page-css">\n' + ads.css.trim() + '\n</style>\n</head>');
@@ -189,7 +194,8 @@ for (const p of pages) {
       return rel.startsWith('guide/') ? open : open + '\n<!-- page-ad-top -->' + ads.adTop + '\n<!-- /page-ad-top -->';
     });
     if (rel.startsWith('guide/')) {
-      s = s.replace(/<article\b[\s\S]*?<\/article>/, (art) => {
+      const targetRe = /<article\b[\s\S]*?<\/article>/.test(s) ? /<article\b[\s\S]*?<\/article>/ : /<main\b[\s\S]*?<\/main>/;
+      s = s.replace(targetRe, (art) => {
         let h2Count = 0;
         return art.replace(/<h2\b/g, (m) => {
           h2Count++;
@@ -198,6 +204,17 @@ for (const p of pages) {
           return m;
         });
       });
+    } else if (isHome) {
+      s = s.replace(/<main\b[\s\S]*?<\/main>/, (mn) =>
+        mn.replace(/<section class="tool-group" data-group="image"/, (m) => '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m));
+    } else if (rel === 'seller/index.html') {
+      s = s.replace(/<main\b[\s\S]*?<\/main>/, (mn) => {
+        let h2Count = 0;
+        return mn.replace(/<h2\b/g, (m) => ++h2Count === 2 ? '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m : m);
+      });
+    } else if (rel === 'photo-select/index.html') {
+      s = s.replace(/<main\b[\s\S]*?<\/main>/, (mn) =>
+        mn.replace(/<p class="hint privacy-note">/, (m) => '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m));
     } else {
       s = s.replace(/<main\b[\s\S]*?<\/main>/, (mn) =>
         mn.replace(/<details\b/, (m) => '<!-- page-ad-mid -->' + ads.adMid + '\n<!-- /page-ad-mid -->\n' + m));
@@ -205,11 +222,6 @@ for (const p of pages) {
     s = s.replace(/<div class="ad"><\/div>\r?\n?/, '')
       .replace('</main>', () =>
         '<!-- guide-ad -->' + ads.adAfterHelp + ads.pageScript + '\n<!-- /guide-ad -->\n</main>');
-  }
-  const gridCfg = isHome ? GRIDS['index.html'] : GRIDS[rel];
-  if (gridCfg) {
-    if (!/<!-- grid:start -->[\s\S]*?<!-- grid:end -->/.test(s)) console.warn(rel + ': grid 마커가 없어 그리드를 넣지 못했습니다');
-    else s = s.replace(/<!-- grid:start -->[\s\S]*?<!-- grid:end -->/, () => gridHtml(rel, gridCfg, lang));
   }
   const header = shell.header({ lang, home: !!isHome, section: sectionOf(rel), pdfHome: shell.sectionHome('pdf', lang), imageHome: shell.sectionHome('image', lang), colorHome: shell.sectionHome('color', lang) });
   s = shell.replaceBlock(s, 'header', header, /<header class="top">[\s\S]*?<\/header>/);

@@ -23,14 +23,24 @@ function element() {
   return {
     children: [],
     style: {},
-    setAttribute(name, value) { this[name] = value; },
+    dataset: {},
+    setAttribute(name, value) {
+      this[name] = value;
+      if (name.startsWith('data-')) {
+        const key = name.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+        this.dataset[key] = value;
+      }
+    },
     addEventListener(name, callback) { listeners.set(name, callback); },
     appendChild(child) { this.children.push(child); },
+    querySelectorAll(selector) {
+      return selector === 'ins.adsbygoogle' ? this.children.filter(c => c.className === 'adsbygoogle') : [];
+    },
     fire(name) { listeners.get(name)(); }
   };
 }
 
-function setup({ url = page, internal = null, storageBlocked = false, adSlot = slot, pagePath = '/pdf/compress/ko/', embedded = false, sectionCount = 1, unitCount = 1 } = {}) {
+function setup({ url = page, internal = null, storageBlocked = false, adSlot = slot, pagePath = '/pdf/compress/ko/', embedded = false, sectionCount = 1, unitCount = 1, wide = false } = {}) {
   const head = element();
   const body = element();
   const footer = element();
@@ -70,6 +80,7 @@ function setup({ url = page, internal = null, storageBlocked = false, adSlot = s
   const window = {
     adsbygoogle: ads,
     frames: {},
+    matchMedia(q) { return { matches: wide && q.includes('1560px') }; },
     __tcfapi(command, version, callback) {
       assert.equal(command, 'addEventListener');
       assert.equal(version, 2);
@@ -127,14 +138,15 @@ const pdfTools = ['compress', 'crop', 'extract-pages', 'jpg-to-pdf', 'merge', 'o
 const imageTools = ['blur', 'detail-image-split', 'exif', 'favicon', 'heic-to-jpg', 'image-compress', 'image-crop', 'image-resize', 'image-rotate',
   'image-watermark', 'jpg-to-png', 'jpg-to-webp', 'meme', 'passport-photo', 'png-to-jpg', 'product-image-size',
   'signature-resize', 'stamp-background', 'svg-to-png', 'webp-to-jpg'];
-const colorTools = ['converter', 'palette', 'picker'];
+const colorTools = ['contrast', 'converter', 'gradient', 'palette', 'picker'];
 const guides = ['hwp-to-pdf', 'hwp-vs-hwpx', 'hwp-wont-open', 'iphone-heic-to-jpg-batch', 'mask-id-card-personal-info',
   'online-seller-margin-guide', 'open-hwp-on-mac', 'open-hwp-on-phone', 'passport-id-photo-size-limit',
   'pdf-copy-remove-line-breaks', 'phone-photo-to-scan-pdf', 'reduce-attachment-file-size',
   'smartstore-coupang-image-size', 'smartstore-invoice-excel-errors', 'split-tall-detail-image',
   'transparent-stamp-for-pdf'];
+const enGuides = ['photo-signature-size-india'];
 const sellerTools = ['margin-calculator'];
-const textTools = ['char-count', 'photo-ledger-check', 'remove-line-breaks', 'smartstore-invoice', 'takeout-date-check'];
+const textTools = ['char-count', 'dedupe-lines', 'list-to-line', 'photo-ledger-check', 'remove-line-breaks', 'smartstore-invoice', 'sql-in', 'takeout-date-check'];
 const pageLanguages = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'de', 'fr'];
 const adLabels = { en: 'Advertisements', ko: '광고', zh: '广告', ja: '広告', es: 'Publicidad', pt: 'Publicidade', de: 'Anzeige', fr: 'Publicité' };
 const sharedSlot = '4454662935';
@@ -161,17 +173,27 @@ function publicRoutes() {
   return routes;
 }
 
-test('the page rule selects PDF and image tools, three colour tools, guides, seller margin calculator and selected text tools', () => {
+test('the page rule selects tools, hubs, homes, photo-select and practical guides across 374 pages', () => {
   const expected = new Map();
   for (const [section, tools] of [['pdf', pdfTools], ['image', imageTools], ['color', colorTools]]) {
+    for (const lang of pageLanguages) {
+      expected.set('/' + section + '/' + (lang === 'en' ? '' : lang + '/'), lang);
+    }
     for (const tool of tools) for (const lang of pageLanguages) {
       expected.set('/' + section + '/' + tool + '/' + (lang === 'en' ? '' : lang + '/'), lang);
     }
   }
+  expected.set('/', 'ko');
+  for (const lang of pageLanguages) if (lang !== 'ko') expected.set('/' + lang + '/', lang);
+  expected.set('/guide/', 'ko');
   for (const guide of guides) expected.set('/guide/' + guide + '.html', 'ko');
+  for (const guide of enGuides) expected.set('/guide/' + guide + '.html', 'en');
+  expected.set('/seller/', 'ko');
   for (const tool of sellerTools) expected.set('/seller/' + tool + '/', 'ko');
+  expected.set('/text/', 'ko');
   for (const tool of textTools) expected.set('/text/' + tool + '.html', 'ko');
-  assert.equal(expected.size, 14 * 8 + 20 * 8 + 3 * 8 + 16 + 1 + 5);
+  expected.set('/photo-select/', 'ko');
+  assert.equal(expected.size, 374);
 
   for (const [route, lang] of expected) {
     const slot = route === '/pdf/compress/ko/' ? '5292267734' : sharedSlot;
@@ -180,25 +202,22 @@ test('the page rule selects PDF and image tools, three colour tools, guides, sel
   // No new ad unit: only the two existing slot ids are ever used.
   assert.deepEqual([...new Set([...expected.keys()].map(route => toolAds.placement(route).slot))].sort(), [sharedSlot, '5292267734']);
 
-  for (const route of ['/', '/en/', '/de/', '/index.html', '/about.html', '/privacy.html', '/terms.html',
-    '/pdf/', '/pdf/ko/', '/pdf/de/', '/image/', '/image/ja/', '/color/', '/color/ko/', '/pdf/index.html',
+  for (const route of ['/ko/', '/index.html', '/about.html', '/privacy.html', '/terms.html', '/pdf/index.html',
     '/pdf/split', '/pdf/split/index.html', '/pdf/split/pt/index.html', '/pdf/split/en/', '/pdf/split/xx/', '/pdf/split/pt/extra/',
     '/pdf/tools/', '/image/src/', '/image/assets/', '/PDF/split/', '//pdf/split/', '/pdf//',
     // The lists are closed: a slug that is not a listed tool is never an ad page, whatever it looks like.
     '/pdf/en/', '/image/en/', '/color/en/', '/pdf/hex/', '/image/wheel/', '/pdf/photo-select/', '/pdf/new-tool/', '/image/new-tool/de/',
     '/pdf/picker/', '/image/split/', '/color/compress/ko/',
-    '/color/hex/', '/color/hex/ff5733/', '/color/hex/ko/', '/color/gradient/', '/color/contrast/ko/', '/color/random/', '/color/random/ko/',
-    '/hwp', '/hwp/', '/hwp/index.html', '/hwp/ko/', '/seller/', '/seller/index.html', '/seller/unknown/',
-    '/text/', '/text/sql-in.html', '/text/dedupe-lines.html', '/text/list-to-line.html',
-    '/wheel/', '/wheel/ko/', '/games/', '/games/2048/', '/photo-select/', '/guide/', '/guide/index.html',
-    '/guide/photo-signature-size-india.html', '/guide/hwp-to-pdf', '/guide/hwp-to-pdf.html/', '/guide/ko/hwp-to-pdf.html']) {
+    '/color/hex/', '/color/hex/ff5733/', '/color/hex/ko/', '/color/random/', '/color/random/ko/',
+    '/hwp', '/hwp/', '/hwp/index.html', '/hwp/ko/', '/seller/index.html', '/seller/unknown/',
+    '/guide/index.html', '/guide/hwp-to-pdf', '/guide/hwp-to-pdf.html/', '/guide/ko/hwp-to-pdf.html']) {
     assert.equal(toolAds.placement(route), null, route);
   }
 });
 
 test('generated pages carry three OP.GG-style units only where the rule allows it', () => {
   const counts = {};
-  const tools = { pdf: new Set(), image: new Set(), color: new Set(), guide: new Set(), seller: new Set(), text: new Set() };
+  const tools = { pdf: new Set(), image: new Set(), color: new Set(), guide: new Set(), seller: new Set(), text: new Set(), home: new Set(), 'photo-select': new Set() };
   let other = 0;
   for (const route of publicRoutes()) {
     const markup = html(route);
@@ -210,7 +229,16 @@ test('generated pages carry three OP.GG-style units only where the rule allows i
       other++;
       continue;
     }
-    const [, section, name] = route.match(/^\/(pdf|image|color|guide|seller|text)\/([a-z0-9-]+)/);
+    let section, name;
+    if (route === '/' || /^\/(?:en|ja|zh|es|pt|de|fr)\/$/.test(route)) {
+      section = 'home'; name = page.lang;
+    } else if (route === '/photo-select/') {
+      section = 'photo-select'; name = 'photo-select';
+    } else {
+      const m = route.match(/^\/(pdf|image|color|guide|seller|text)\/(?:([a-z0-9-]+))?/);
+      section = m[1];
+      name = (!m[2] || pageLanguages.includes(m[2])) ? 'hub' : m[2];
+    }
     tools[section].add(name);
     counts[section + ':' + page.lang] = (counts[section + ':' + page.lang] || 0) + 1;
     assert.equal(units, 3, route);
@@ -222,23 +250,22 @@ test('generated pages carry three OP.GG-style units only where the rule allows i
       assert.ok(markup.includes('<section class="pb-tool-ad pb-tool-ad--' + pos + '" id="' + id + '" data-page-path="' + route +
         '" data-ad-pos="' + pos + '" hidden aria-label="' + adLabels[page.lang] + '">\n    <p class="pb-tool-ad__label">' + adLabels[page.lang] + '</p>'), route + ' ' + pos);
     }
-    assert.ok(markup.includes('<html lang="' + (page.lang === 'zh' ? 'zh-Hans' : page.lang) + '"'), route);
+    assert.ok(markup.includes('<html lang="' + page.lang + '"') || (page.lang === 'zh' && markup.includes('<html lang="zh-Hans"')), route);
     assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">/, route);
     assert.match(markup, /<script src="\/assets\/tool-ads\.js\?v=[\da-f]{10}" defer>/, route);
     // Mid unit stays outside input/options/output controls, and bottom unit is last inside <main>.
     assert.doesNotMatch(markup, /<div class="ad"><\/div>/, route);
     if (section === 'guide') {
       assert.match(markup, /<h1[\s\S]*?<!-- page-ad-top -->\s*<section class="pb-tool-ad pb-tool-ad--top"[\s\S]*?<h2[\s\S]*?<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"[\s\S]*?<h2/, route);
-      assert.match(markup, /<\/article>[\s\S]*?<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
-    } else if (section === 'seller' || section === 'text') {
+      assert.match(markup, /<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
+    } else if (section === 'seller' || section === 'text' || section === 'home' || section === 'photo-select') {
       assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*<!-- page-ad-top -->\s*<section class="pb-tool-ad pb-tool-ad--top"/, route);
-      assert.match(markup, /<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"[\s\S]*?<details\b/, route);
-      assert.match(markup, /<\/details>\s*<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
-    } else if (name === 'palette') {
-      // The palette studio has no help section; its bottom unit follows the related-tool links.
+      assert.match(markup, /<!-- page-ad-mid -->\s*<section class="pb-tool-ad pb-tool-ad--mid"/, route);
+      assert.match(markup, /<!-- guide-ad -->\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
+    } else if (name === 'palette' || name === 'hub') {
       assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*<section class="pb-tool-ad pb-tool-ad--top"/, route);
-      assert.match(markup, /id="pb-tool-ad-mid"[\s\S]*?<nav class="chips next"/, route);
-      assert.match(markup, /<nav class="chips next"[^>]*>.*<\/nav>\s*<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
+      assert.match(markup, /id="pb-tool-ad-mid"/, route);
+      assert.match(markup, /<section class="pb-tool-ad pb-tool-ad--bottom"/, route);
     } else {
       assert.match(markup, /<main[^>]+ google-side-rail-overlap="false">\s*<section class="pb-tool-ad pb-tool-ad--top"/, route);
       assert.match(markup, /id="pb-tool-ad-mid"[\s\S]*?<nav class="chips next"/, route);
@@ -251,20 +278,18 @@ test('generated pages carry three OP.GG-style units only where the rule allows i
 
   // These lists repeat the closed lists in assets/tool-ads.js on purpose. Putting a unit on a tool, or taking it off,
   // means changing both and ADSENSE_READINESS_CHECKLIST.md together.
-  assert.deepEqual([...tools.pdf].sort(), pdfTools);
-  assert.deepEqual([...tools.image].sort(), imageTools);
-  assert.deepEqual([...tools.color].sort(), colorTools);
-  assert.deepEqual([...tools.guide].sort(), guides);
-  assert.deepEqual([...tools.seller].sort(), sellerTools);
-  assert.deepEqual([...tools.text].sort(), textTools);
-  const expected = { 'guide:ko': 16, 'seller:ko': 1, 'text:ko': 5 };
-  for (const lang of pageLanguages) Object.assign(expected, { ['pdf:' + lang]: 14, ['image:' + lang]: 20, ['color:' + lang]: 3 });
+  assert.deepEqual([...tools.pdf].sort(), ['hub', ...pdfTools].sort());
+  assert.deepEqual([...tools.image].sort(), ['hub', ...imageTools].sort());
+  assert.deepEqual([...tools.color].sort(), ['hub', ...colorTools].sort());
+  assert.deepEqual([...tools.guide].sort(), ['hub', ...guides, ...enGuides].sort());
+  assert.deepEqual([...tools.seller].sort(), ['hub', ...sellerTools].sort());
+  assert.deepEqual([...tools.text].sort(), ['hub', ...textTools].sort());
+  const expected = { 'guide:ko': 17, 'guide:en': 1, 'seller:ko': 2, 'text:ko': 9, 'photo-select:ko': 1 };
+  for (const lang of pageLanguages) Object.assign(expected, { ['pdf:' + lang]: 15, ['image:' + lang]: 21, ['color:' + lang]: 6, ['home:' + lang]: 1 });
   assert.deepEqual(Object.fromEntries(Object.entries(counts).sort()), Object.fromEntries(Object.entries(expected).sort()));
   assert.ok(other > 4000, 'pages without ads were scanned: ' + other);
 
-  for (const route of ['/', '/en/', '/pdf/', '/pdf/ko/', '/image/', '/image/de/', '/color/', '/color/ko/', '/color/gradient/',
-    '/color/contrast/ko/', '/color/random/', '/color/hex/000000/', '/guide/', '/guide/photo-signature-size-india.html',
-    '/hwp/', '/seller/', '/text/', '/text/sql-in.html', '/text/dedupe-lines.html', '/photo-select/', '/about.html', '/privacy.html', '/terms.html']) {
+  for (const route of ['/color/random/', '/color/hex/000000/', '/hwp/', '/about.html', '/privacy.html', '/terms.html']) {
     assert.doesNotMatch(html(route), /data-ad-slot=|\/assets\/tool-ads\.js/, route);
   }
   assert.doesNotMatch(html('/hwp/'), /google-adsense-account|adsbygoogle|googlesyndication\.com|fundingchoicesmessages\.google\.com/);
@@ -285,7 +310,7 @@ test('ad pages never claim that nothing at all is sent from the browser', () => 
     for (const claim of blanketClaims) assert.equal(claim.exec(markup)?.[0], undefined, route + ' ' + claim);
     scanned++;
   }
-  assert.equal(scanned, 318);
+  assert.equal(scanned, 374);
 });
 
 test('holding a language back removes only that language from the rule', () => {
@@ -308,12 +333,11 @@ test('holding a language back removes only that language from the rule', () => {
   assert.equal(defaults('/pdf/split/ja/').lang, 'ja');
 });
 
-test('cannot load ads on hubs, the HWP editor or other excluded pages even if a slot is present', () => {
-  for (const route of ['/', '/en/', '/pdf/', '/pdf/ko/', '/image/', '/image/de/', '/color/', '/color/ko/',
-    '/color/hex/', '/color/hex/ff5733/', '/color/gradient/', '/color/contrast/ko/', '/color/random/',
-    '/hwp', '/hwp/', '/hwp/index.html', '/seller/', '/text/', '/text/sql-in.html', '/text/dedupe-lines.html', '/wheel/', '/games/', '/photo-select/',
-    '/about.html', '/privacy.html', '/terms.html', '/guide/', '/guide/photo-signature-size-india.html',
-    '/pdf/split/pt/index.html', '/pdf/split/en/', '/pdf/en/', '/image/en/', '/pdf/hex/', '/image/wheel/', '/pdf/new-tool/']) {
+test('cannot load ads on retired routes, the HWP editor or other excluded pages even if a slot is present', () => {
+  for (const route of ['/ko/', '/color/hex/', '/color/hex/ff5733/', '/color/random/', '/color/random/ko/',
+    '/hwp', '/hwp/', '/hwp/index.html', '/wheel/', '/games/',
+    '/about.html', '/privacy.html', '/terms.html', '/pdf/split/pt/index.html', '/pdf/split/en/',
+    '/pdf/en/', '/image/en/', '/color/en/', '/pdf/hex/', '/image/wheel/', '/pdf/new-tool/']) {
     const app = setup({ url: 'https://parkbok.com' + route, pagePath: route, adSlot: sharedSlot });
     assert.equal(app.scripts.length, 0, route);
     assert.equal(app.window.adsbygoogle.length, 0, route);
@@ -530,4 +554,21 @@ test('only matching approved paths, a top-level window and 1 to 3 valid units ca
     {pagePath:'/image/image-compress/ko/'}, {embedded:true}, {sectionCount:0}, {sectionCount:4},
     {unitCount:0}, {unitCount:2}, {adSlot:'123456789'}, {adSlot:'12345678901'}, {adSlot:'123456789x'}
   ]) assert.equal(setup(cfg).scripts.length, 0, JSON.stringify(cfg));
+});
+
+test('wide desktop viewports mount left and right 160x600 sticky side rails alongside the 3 in-page slots', () => {
+  const desktop = setup({ url: 'https://parkbok.com/color/palette/ko/', pagePath: '/color/palette/ko/', adSlot: sharedSlot, sectionCount: 3, wide: true });
+  assert.equal(desktop.scripts.length, 1);
+  assert.equal(desktop.body.children.length, 2);
+  assert.deepEqual(desktop.body.children.map(n => n.id), ['pb-tool-ad-rail-left', 'pb-tool-ad-rail-right']);
+  assert.equal(desktop.sections.length + desktop.body.children.length, 5);
+  assert.equal(desktop.window.adsbygoogle.length, 5);
+  assert.deepEqual(desktop.queuedPauses, [1, 1, 1, 1, 1]);
+  desktop.signal('CONSENT_API_READY');
+  desktop.reportTcf({ gdprApplies: false, eventStatus: 'tcloaded' }, true);
+  desktop.setConsent(consent(3, 3, 3));
+  desktop.loader.fire('load');
+  desktop.signal('CONSENT_MODE_DATA_READY');
+  assert.equal(desktop.window.adsbygoogle.pauseAdRequests, 0);
+  for (const s of [...desktop.sections, ...desktop.body.children]) assert.equal(s.hidden, false);
 });

@@ -421,6 +421,20 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
   .pb-tool-ad > .adsbygoogle { height: 100px; }
   .pb-tool-ad--top > .adsbygoogle { height: 50px; }
 }
+.pb-tool-ad--rail {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  max-width: 160px;
+  margin: 0;
+  z-index: 20;
+}
+.pb-tool-ad--rail-left { left: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail-right { right: max(8px, calc(50% - 776px)); }
+.pb-tool-ad--rail > .adsbygoogle { width: 160px; height: 600px; }
+@media (max-width: 1559.98px) {
+  .pb-tool-ad--rail { display: none !important; }
+}
 .pb-tool-ad[hidden],
 .pb-tool-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
 </style>
@@ -444,7 +458,7 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
 <main class="wrap" google-side-rail-overlap="false">
   <section class="pb-tool-ad pb-tool-ad--top" id="pb-tool-ad-top" data-page-path="/pdf/extract-pages/pt/" data-ad-pos="top" hidden aria-label="Publicidade">
     <p class="pb-tool-ad__label">Publicidade</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="/">Início</a></li><li><a href="/pdf/pt/">Ferramentas PDF</a></li><li aria-current="page">Extrair páginas de PDF</li></ol></nav>
   <div class="tool-head"><h1>Extrair páginas de PDF</h1><p class="lead">Escolha páginas e salve como novo PDF.</p></div>
@@ -467,7 +481,7 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
   </section>
   <section class="pb-tool-ad pb-tool-ad--mid" id="pb-tool-ad-mid" data-page-path="/pdf/extract-pages/pt/" data-ad-pos="mid" hidden aria-label="Publicidade">
     <p class="pb-tool-ad__label">Publicidade</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
   </section>
   <nav class="chips next" aria-label="Próximas ferramentas"><a class="chip" href="/pdf/remove-pages/pt/">Remover páginas PDF</a><a class="chip" href="/pdf/split/pt/">Dividir PDF</a><a class="chip" href="/pdf/organize/pt/">Organizar PDF</a><a class="chip" href="/pdf/merge/pt/">Juntar PDF</a><a class="chip" href="/pdf/compress/pt/">Comprimir PDF</a></nav>
   <details class="about">
@@ -477,7 +491,7 @@ body.busy .stage-in .drop{opacity:.6;pointer-events:none}
   </details>
   <section class="pb-tool-ad pb-tool-ad--bottom" id="pb-tool-ad" data-page-path="/pdf/extract-pages/pt/" data-ad-pos="bottom" hidden aria-label="Publicidade">
     <p class="pb-tool-ad__label">Publicidade</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1415309581345613" data-ad-slot="4454662935" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </section>
 </main>
 <!-- shell:footer -->
@@ -503,6 +517,6 @@ Feitas pelo PARKBOK Studio.</p>
 <script>window.PDFT_STRINGS={"name":"Português","dir":"ltr","selectFiles":"Escolher PDF","selectImages":"Escolher imagens","dropText":"ou arraste os arquivos para cá · colar também funciona","addMore":"Adicionar mais","remove":"Remover","filesCount":"{n} arquivos","fileCount":"1 arquivo","processing":"Processando…","done":"Pronto","download":"Baixar","downloadAll":"Baixar ZIP","startOver":"Recomeçar","errorType":"Só são aceitos arquivos {type}.","errorEncrypted":"Este PDF tem senha. Remova a senha primeiro.","errorBroken":"O arquivo está danificado ou não é um PDF válido.","errorEmpty":"Escolha pelo menos {n} arquivo(s).","errorGeneric":"Algo deu errado. Tente com outro arquivo.","pages":"{n} páginas","page":"Página","selectAll":"Selecionar tudo","clearAll":"Limpar seleção","moveLeft":"Mover para a esquerda","moveRight":"Mover para a direita","moveUp":"Subir","moveDown":"Descer","rotate":"Girar","delete":"Excluir","restore":"Restaurar","drawHere":"Desenhe sua assinatura aqui","upload":"Enviar PNG","clear":"Apagar","language":"Idioma","loadingLib":"Carregando…","selected":"{n} selecionadas","morePages":"+{n} páginas (sem prévia)","pageN":"Página {n}","preview":"Prévia","aboutLine":"Seus arquivos são processados no seu dispositivo e nunca são enviados a um servidor.","aboutTitle":"Como funciona","nextTools":"Próximas ferramentas","nextCompressPdf":"Comprimir PDF","nextSignPdf":"Assinar ou carimbar PDF"};window.PDFT_TOOL={"id":"extract-pages","lang":"pt","langUrls":{"en":"/pdf/extract-pages/","ko":"/pdf/extract-pages/ko/","zh":"/pdf/extract-pages/zh/","ja":"/pdf/extract-pages/ja/","es":"/pdf/extract-pages/es/","pt":"/pdf/extract-pages/pt/","de":"/pdf/extract-pages/de/","fr":"/pdf/extract-pages/fr/"},"next":[{"id":"remove-pages","url":"/pdf/remove-pages/pt/","h1":"Remover páginas PDF"},{"id":"split","url":"/pdf/split/pt/","h1":"Dividir PDF"},{"id":"organize","url":"/pdf/organize/pt/","h1":"Organizar PDF"},{"id":"merge","url":"/pdf/merge/pt/","h1":"Juntar PDF"},{"id":"compress","url":"/pdf/compress/pt/","h1":"Comprimir PDF"}],"strings":{"title":"Extrair páginas PDF – Salvar páginas escolhidas em novo PDF","h1":"Extrair páginas de PDF","line":"Escolha páginas e salve como novo PDF.","description":"Extraia páginas de um PDF grátis. Toque nas páginas que quiser ou digite intervalos como 1-3,5 e baixe um novo PDF. Roda no navegador: nada é enviado.","buttonText":"Escolher PDF","runText":"Extrair","resultName":"paginas","options":{"mode":{"label":"Escolher páginas por","choices":{"pages":"Tocar nas páginas","ranges":"Digitar intervalos"}},"pages":{"label":"Páginas a extrair"},"ranges":{"label":"Páginas","help":"ex.: 1-3,5,8-"},"keepOrder":{"label":"Manter a ordem original"}},"errorRanges":"Digite intervalos como 1-3,5.","errorNoPages":"Selecione pelo menos uma página.","faq":[["Como escolho as páginas?","Toque nas miniaturas que quiser ou mude para Digitar intervalos e escreva 1-3,5,8- (páginas 1 a 3, página 5 e da 8 até o fim)."],["Posso mudar a ordem das páginas?","Desligue Manter a ordem original: as páginas ficam na ordem digitada e uma página pode se repetir."],["O arquivo original é alterado?","Não. É criado um novo PDF só com as páginas escolhidas; o original continua igual."],["Meus arquivos são enviados?","Não. O PDF é lido e processado no seu dispositivo e nunca vai para um servidor."]]}};</script>
 <script src="/pdf/pdf-tools.js" defer></script>
 <script src="/pdf/tools/extract-pages.js" defer></script>
-<script src="/assets/tool-ads.js?v=c46a79db01" defer></script>
+<script src="/assets/tool-ads.js?v=8fd42906f3" defer></script>
 </body>
 </html>

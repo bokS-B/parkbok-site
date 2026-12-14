@@ -101,7 +101,7 @@ for (const lang of langs) {
   const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: H.h1, url: canonical, inLanguage: HREFLANG[lang] || lang, description: H.description,
     hasPart: activeTools.map(tl => ({ '@type': 'WebApplication', name: tstr(tl, lang).h1, url: SITE + url(lang, tl.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any' })) }, crumbs.jsonld];
   const vars = { crumbs: crumbs.html, lang: HTMLLANG[lang] || lang, dir: S[lang].dir || 'ltr', title: esc(H.title), description: esc(H.description), canonical, hreflangs: hreflangs(''),
-    h1: esc(H.h1), line: esc(H.line), cards, colors: colorsBlock(H), aboutTitle: esc(S[lang].aboutTitle), aboutLine: esc(S[lang].aboutLine), css, jsonld: safeJson(jsonld),
+    h1: esc(H.h1), line: esc(H.line), cards, colors: colorsBlock(H), aboutTitle: esc(S[lang].aboutTitle), aboutLine: esc(S[lang].aboutLine), ...toolAds(url(lang, ''), css), jsonld: safeJson(jsonld),
     strings: safeJson(common(lang)), tool: safeJson({ id: 'hub', lang, langUrls: langUrls(''), strings: {}, next: [] }) };
   urls.push(finish(hubTpl, lang, '', vars)); count++;
 }

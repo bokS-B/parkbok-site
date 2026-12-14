@@ -29,21 +29,20 @@
 {{toolAssets}}<script src="/color/tools/{{toolId}}.js" defer></script>{{pageScript}}
 <!-- tool:end -->
 <!-- hub:start -->
-<main class="wrap">
+<main class="wrap"{{railProtection}}>{{adTop}}
   {{crumbs}}
   <div class="tool-head"><h1>{{h1}}</h1><p class="lead">{{line}}</p></div>
-  <div class="grid tools-grid">{{cards}}</div>
+  <div class="grid tools-grid">{{cards}}</div>{{adMid}}
 {{colors}}
-  <div class="ad"></div>
   <details class="about">
     <summary>{{aboutTitle}}</summary>
     <p>{{aboutLine}}</p>
-  </details>
+  </details>{{adAfterHelp}}
 </main>
 {{shell_footer}}
 <script>window.COLOR_STRINGS={{strings}};window.COLOR_TOOL={{tool}};</script>
 <script src="/color/color.js" defer></script>
-<script src="/color/color-ui.js" defer></script>
+<script src="/color/color-ui.js" defer></script>{{pageScript}}
 <!-- hub:end -->
 </body>
 </html>

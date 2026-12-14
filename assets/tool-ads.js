@@ -1,4 +1,4 @@
-// Manual AdSense placement: up to three units per page (top, mid-page and bottom) on selected tool pages and practical guides.
+// Manual AdSense placement: up to three in-page units (top, mid-page, bottom) plus two 160x600 sticky side rails on wide screens (1560px+).
 (function () {
   'use strict';
 
@@ -13,7 +13,7 @@
     image: ['blur', 'detail-image-split', 'exif', 'favicon', 'heic-to-jpg', 'image-compress', 'image-crop', 'image-resize', 'image-rotate',
       'image-watermark', 'jpg-to-png', 'jpg-to-webp', 'meme', 'passport-photo', 'png-to-jpg', 'product-image-size',
       'signature-resize', 'stamp-background', 'svg-to-png', 'webp-to-jpg'],
-    color: ['picker', 'palette', 'converter']
+    color: ['contrast', 'converter', 'gradient', 'palette', 'picker']
   };
   // Page languages held back from ads, e.g. ['de', 'fr']; 'en' names the pages without a language segment.
   const heldLanguages = [];
@@ -24,8 +24,9 @@
     'reduce-attachment-file-size', 'smartstore-coupang-image-size', 'smartstore-invoice-excel-errors',
     'split-tall-detail-image', 'transparent-stamp-for-pdf'
   ];
+  const enGuides = ['photo-signature-size-india'];
   const sellerTools = ['margin-calculator'];
-  const textTools = ['char-count', 'photo-ledger-check', 'remove-line-breaks', 'smartstore-invoice', 'takeout-date-check'];
+  const textTools = ['char-count', 'dedupe-lines', 'list-to-line', 'photo-ledger-check', 'remove-line-breaks', 'smartstore-invoice', 'sql-in', 'takeout-date-check'];
   const sharedSlot = '4454662935';
   const ownSlots = { '/pdf/compress/ko/': '5292267734' };
   // [ad label, footer control for reviewing the advertising choice]
@@ -40,27 +41,46 @@
     fr: ['Publicité', 'Réglages de confidentialité des publicités']
   };
 
-  // Returns { lang, slot } for an ad page, or null. Hubs (/pdf/, /pdf/ko/, /seller/, /text/), /hwp/,
-  // /color/hex/, the home pages and every path outside the rule return null.
+  // Returns { lang, slot } for an ad page, or null. /hwp/, /color/hex/, /color/random/,
+  // /about.html, /privacy.html, /terms.html and paths outside the closed rule return null.
   function placement(pathname) {
-    const guide = /^\/guide\/([a-z0-9-]+)\.html$/.exec(pathname);
+    const pathStr = String(pathname);
+    if (pathStr === '/') {
+      return heldLanguages.includes('ko') ? null : { lang: 'ko', slot: ownSlots[pathStr] || sharedSlot };
+    }
+    const home = /^\/([a-z]{2})\/$/.exec(pathStr);
+    if (home && home[1] !== 'ko' && (home[1] === 'en' || languages.includes(home[1]))) {
+      return heldLanguages.includes(home[1]) ? null : { lang: home[1], slot: ownSlots[pathStr] || sharedSlot };
+    }
+    if (pathStr === '/seller/' || pathStr === '/guide/' || pathStr === '/text/' || pathStr === '/photo-select/') {
+      return heldLanguages.includes('ko') ? null : { lang: 'ko', slot: ownSlots[pathStr] || sharedSlot };
+    }
+    const guide = /^\/guide\/([a-z0-9-]+)\.html$/.exec(pathStr);
     if (guide) {
-      return guides.includes(guide[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathname] || sharedSlot } : null;
+      if (guides.includes(guide[1])) return heldLanguages.includes('ko') ? null : { lang: 'ko', slot: ownSlots[pathStr] || sharedSlot };
+      if (enGuides.includes(guide[1])) return heldLanguages.includes('en') ? null : { lang: 'en', slot: ownSlots[pathStr] || sharedSlot };
+      return null;
     }
-    const seller = /^\/seller\/([a-z0-9-]+)\/$/.exec(pathname);
+    const seller = /^\/seller\/([a-z0-9-]+)\/$/.exec(pathStr);
     if (seller) {
-      return sellerTools.includes(seller[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathname] || sharedSlot } : null;
+      return sellerTools.includes(seller[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathStr] || sharedSlot } : null;
     }
-    const text = /^\/text\/([a-z0-9-]+)\.html$/.exec(pathname);
+    const text = /^\/text\/([a-z0-9-]+)\.html$/.exec(pathStr);
     if (text) {
-      return textTools.includes(text[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathname] || sharedSlot } : null;
+      return textTools.includes(text[1]) && !heldLanguages.includes('ko') ? { lang: 'ko', slot: ownSlots[pathStr] || sharedSlot } : null;
     }
-    const page = /^\/(pdf|image|color)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:([a-z]{2})\/)?$/.exec(String(pathname));
+    const hub = /^\/(pdf|image|color)\/(?:([a-z]{2})\/)?$/.exec(pathStr);
+    if (hub) {
+      const lang = hub[2] || 'en';
+      if (hub[2] && !languages.includes(lang)) return null;
+      return heldLanguages.includes(lang) ? null : { lang, slot: ownSlots[pathStr] || sharedSlot };
+    }
+    const page = /^\/(pdf|image|color)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:([a-z]{2})\/)?$/.exec(pathStr);
     if (!page) return null;
     const section = page[1], tool = page[2], lang = page[3] || 'en';
     if (page[3] && !languages.includes(lang)) return null;
     if (!sectionTools[section].includes(tool) || heldLanguages.includes(lang)) return null;
-    return { lang, slot: ownSlots[pathname] || sharedSlot };
+    return { lang, slot: ownSlots[pathStr] || sharedSlot };
   }
 
   if (typeof module === 'object' && module.exports) {
@@ -82,6 +102,36 @@
         units[0].dataset.adClient !== client || !/^\d{10}$/.test(units[0].dataset.adSlot || '')) return;
   }
   const section = sections[sections.length - 1];
+  const wideScreen = typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1560px)').matches;
+  if (wideScreen && document.body && typeof document.body.appendChild === 'function') {
+    const labelText = (copy[page.lang] && copy[page.lang][0]) || 'Advertisements';
+    ['left', 'right'].forEach(function (side) {
+      const railId = 'pb-tool-ad-rail-' + side;
+      if (document.getElementById(railId)) return;
+      const rail = document.createElement('section');
+      rail.className = 'pb-tool-ad pb-tool-ad--rail pb-tool-ad--rail-' + side;
+      rail.id = railId;
+      rail.hidden = true;
+      rail.setAttribute('data-page-path', location.pathname);
+      rail.setAttribute('data-ad-pos', 'rail-' + side);
+      rail.setAttribute('aria-label', labelText);
+      const p = document.createElement('p');
+      p.className = 'pb-tool-ad__label';
+      p.textContent = labelText;
+      const ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.style.width = '160px';
+      ins.style.height = '600px';
+      ins.setAttribute('data-ad-client', client);
+      ins.setAttribute('data-ad-slot', page.slot);
+      ins.setAttribute('data-ad-format', 'vertical');
+      rail.appendChild(p);
+      rail.appendChild(ins);
+      document.body.appendChild(rail);
+      sections.push(rail);
+    });
+  }
   const sectionStyles = sections.map(s => s.style.cssText);
 
   const query = new URLSearchParams(location.search);
