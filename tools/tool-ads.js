@@ -8,6 +8,7 @@ const script = fs.readFileSync(path.join(__dirname, '../assets/tool-ads.js'), 'u
 const revision = createHash('sha256').update(script).digest('hex').slice(0, 10);
 const adCss = `
 .pb-tool-ad {
+  width: 100%;
   margin: 2.5rem auto 0;
   max-width: 970px;
   background: var(--card);
